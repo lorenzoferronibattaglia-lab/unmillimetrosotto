@@ -1,0 +1,71 @@
+{
+ "id": "77_sciacquone_coperchio",
+ "paragraphs": [
+  {
+   "text": "Ogni volta che tiri lo sciacquone col coperchio alzato, succede questo.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title_delay": 1.6,
+    "title": [
+     "COPERCHIO",
+     "ALZATO?"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "toilet"
+    },
+    "stamp": {
+     "text": "1,5 METRI",
+     "at": "questo"
+    }
+   }
+  },
+  {
+   "text": "Un'università americana l'ha filmato col laser: una nuvola di goccioline sale a un metro e mezzo in otto secondi. Quindi chiudi il coperchio, e lo spazzolino tienilo lontano.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "IN 8",
+     "SECONDI"
+    ],
+    "card": {
+     "main": "goccioline",
+     "sub": "fino a 1,5 m",
+     "at": "nuvola"
+    },
+    "big": {
+     "text": "CHIUDI IL COPERCHIO",
+     "at": "chiudi",
+     "size": 96
+    }
+   }
+  },
+  {
+   "text": "Mandalo a chi lo lascia sempre alzato.",
+   "scene": {
+    "type": "end",
+    "line": "CHIUDI IL COPERCHIO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Tirare lo sciacquone col coperchio alzato 🚽 Gli ingegneri dell'Università del Colorado Boulder hanno illuminato con un laser verde un WC mentre veniva tirato lo sciacquone: una nuvola di microgoccioline sale a circa 2 metri al secondo e arriva a 1,5 m d'altezza in 8 secondi. Le più piccole restano sospese nell'aria anche per minuti e possono trasportare batteri e virus (Scientific Reports, 2022).\n\nLo studio è stato fatto su un WC da bagno pubblico, senza coperchio: a casa basta chiuderlo.\n\n• chiudi il coperchio prima di tirare\n• tieni lo spazzolino lontano dal WC e chiuso\n• arieggia il bagno\n\nMandalo a chi lo lascia sempre alzato 👇\n\n#casa #bagno #igiene #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "CU Boulder Today: CU scientists shine light on what comes up when you flush",
+   "url": "https://www.colorado.edu/today/2022/12/08/cu-scientists-shine-light-what-comes-when-you-flush"
+  },
+  {
+   "titolo": "Fortune Italia: 2 m/s, 1,5 m in 8 secondi",
+   "url": "https://www.fortuneita.com/?p=294964"
+  },
+  {
+   "titolo": "Physics Today: Crimaldi et al., Sci. Rep. 12, 20493 (2022)",
+   "url": "https://physicstoday.aip.org/news/public-toilets-eject-energetic-aerosol-plumes"
+  }
+ ],
+ "hook_test": "primo_secondo_dinamico",
+ "theme": "cucina_notte"
+}

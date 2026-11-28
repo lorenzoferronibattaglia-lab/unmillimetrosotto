@@ -2474,3 +2474,73 @@ def car_idle_frost(cr, cx, base_y, t=0.0, smoke=1.0, temp="-7°"):
     E.circle(cr, th_x, th_y + 40, 42, (0.25, 0.55, 0.95), lw=6)
     E.outlined_text(cr, temp, th_x - 130, th_y - 60, 64, fill=E.WHITE, lw=8)
     E.outlined_text(cr, "OLIO", th_x - 130, th_y + 10, 40, fill=(0.75, 0.85, 1.0), lw=6)
+
+
+def toilet_plume(cr, cx, base_y, t=0.0, plume=1.0, lid_open=True):
+    """WC visto di lato con coperchio alzato e nuvola di goccioline che sale fino a 1,5 m."""
+    # pavimento
+    E.rounded_rect(cr, 80, base_y - 10, 920, 30, 12); cr.set_source_rgb(0.80, 0.84, 0.90); cr.fill()
+    x0 = cx - 60
+    # base
+    cr.move_to(x0 - 120, base_y); cr.line_to(x0 - 90, base_y - 200); cr.line_to(x0 + 110, base_y - 200); cr.line_to(x0 + 140, base_y); cr.close_path()
+    cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    # tazza
+    E.rounded_rect(cr, x0 - 230, base_y - 290, 460, 110, 50)
+    cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, x0 - 190, base_y - 300, 380, 34, 16); cr.set_source_rgb(0.55, 0.75, 0.95); cr.fill()
+    # cassetta
+    E.rounded_rect(cr, x0 + 170, base_y - 620, 150, 360, 24)
+    cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.circle(cr, x0 + 245, base_y - 560, 26, (0.75, 0.78, 0.85), lw=5)
+    # coperchio alzato
+    if lid_open:
+        E.rounded_rect(cr, x0 + 130, base_y - 660, 40, 380, 18)
+        cr.set_source_rgb(0.92, 0.93, 0.97); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    # pennacchio di goccioline
+    rnd = random.Random(21)
+    n = int(70 * plume)
+    for i in range(n):
+        ph = (t * 0.45 + rnd.random()) % 1.0
+        h = 600 * ph * (0.6 + 0.4 * plume)
+        x = x0 + rnd.uniform(-1, 1) * (60 + 260 * ph)
+        y = base_y - 300 - h
+        E.circle(cr, x, y, rnd.uniform(5, 11), (0.35, 0.95, 0.45), lw=0, alpha=0.85 * (1 - 0.6 * ph))
+    # metro 1,5 m
+    mx = 150
+    cr.set_source_rgb(1, 1, 1); cr.set_line_width(5)
+    cr.move_to(mx, base_y); cr.line_to(mx, base_y - 900); cr.stroke()
+    for k in range(4):
+        y = base_y - k * 900 / 3
+        cr.move_to(mx - 20, y); cr.line_to(mx + 20, y); cr.stroke()
+    E.outlined_text(cr, "1,5 m", mx + 30, base_y - 880, 54, fill=E.WHITE, lw=7, alpha=min(1.0, plume * 1.5))
+
+
+def shoes_floor(cr, cx, base_y, t=0.0, germs=1.0):
+    """Paio di scarpe sul pavimento di casa con impronte e germi che si spargono."""
+    # pavimento in parquet
+    for k in range(5):
+        E.rounded_rect(cr, 80, base_y - 60 - k * 70, 920, 64, 8)
+        cr.set_source_rgb(0.72 - 0.03 * (k % 2), 0.52, 0.32); cr.fill()
+    def shoe(x, y, flip):
+        cr.save(); cr.translate(x, y); cr.scale(flip, 1)
+        cr.move_to(-150, 0); cr.line_to(-150, -110); cr.curve_to(-140, -170, -60, -170, -40, -120)
+        cr.curve_to(20, -100, 120, -90, 160, -40); cr.curve_to(175, -15, 170, 0, 150, 0); cr.close_path()
+        cr.set_source_rgb(0.20, 0.45, 0.85); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+        E.rounded_rect(cr, -160, -12, 330, 30, 12); cr.set_source_rgb(0.95, 0.95, 0.95); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+        for j in range(3):
+            cr.move_to(-90 + j * 35, -125 + j * 6); cr.line_to(-60 + j * 35, -118 + j * 6)
+            cr.set_source_rgb(1, 1, 1); cr.set_line_width(6); cr.stroke()
+        cr.restore()
+    shoe(cx - 170, base_y - 120, 1)
+    shoe(cx + 170, base_y - 150, 1)
+    # impronte sporche che avanzano
+    steps = int(5 * germs) + 1
+    for k in range(steps):
+        x = cx - 380 + k * 160; y = base_y - 330 - (k % 2) * 40
+        cr.save(); cr.translate(x, y); cr.scale(1.0, 0.5)
+        E.circle(cr, 0, 0, 34, (0.35, 0.25, 0.15), lw=0, alpha=0.55); cr.restore()
+    rnd = random.Random(6)
+    for i in range(int(12 * germs)):
+        x = cx + rnd.uniform(-360, 360); y = base_y - 420 - rnd.uniform(0, 320) + 10 * math.sin(t * 2 + i)
+        virus(cr, x, y, r=rnd.uniform(22, 38), t=t, alpha=0.95)
