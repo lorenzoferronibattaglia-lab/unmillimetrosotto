@@ -42,16 +42,16 @@
    }
   },
   {
-   "text": "Mandalo a chi lo lascia sempre alzato.",
+   "text": "E tu lo chiudi o lo lasci alzato? Scrivilo nei commenti.",
    "scene": {
     "type": "end",
-    "line": "CHIUDI IL COPERCHIO",
-    "follow_at": "Mandalo",
-    "stamp": "MANDALO!"
+    "line": "TU LO CHIUDI?",
+    "follow_at": "commenti",
+    "stamp": "COMMENTA!"
    }
   }
  ],
- "caption": "Tirare lo sciacquone col coperchio alzato 🚽 Gli ingegneri dell'Università del Colorado Boulder hanno illuminato con un laser verde un WC mentre veniva tirato lo sciacquone: una nuvola di microgoccioline sale a circa 2 metri al secondo e arriva a 1,5 m d'altezza in 8 secondi. Le più piccole restano sospese nell'aria anche per minuti e possono trasportare batteri e virus (Scientific Reports, 2022).\n\nLo studio è stato fatto su un WC da bagno pubblico, senza coperchio: a casa basta chiuderlo.\n\n• chiudi il coperchio prima di tirare\n• tieni lo spazzolino lontano dal WC e chiuso\n• arieggia il bagno\n\nMandalo a chi lo lascia sempre alzato 👇\n\n#casa #bagno #igiene #curiosità #unmillimetrosotto",
+ "caption": "Tirare lo sciacquone col coperchio alzato 🚽 Gli ingegneri dell'Università del Colorado Boulder hanno illuminato con un laser verde un WC mentre veniva tirato lo sciacquone: una nuvola di microgoccioline sale a circa 2 metri al secondo e arriva a 1,5 m d'altezza in 8 secondi. Le più piccole restano sospese nell'aria anche per minuti e possono trasportare batteri e virus (Scientific Reports, 2022).\n\nLo studio è stato fatto su un WC da bagno pubblico, senza coperchio: a casa basta chiuderlo.\n\n• chiudi il coperchio prima di tirare\n• tieni lo spazzolino lontano dal WC e chiuso\n• arieggia il bagno\n\nE tu lo chiudi o lo lasci alzato? Scrivilo nei commenti 👇\n\n#casa #bagno #igiene #curiosità #unmillimetrosotto",
  "sources": [
   {
    "titolo": "CU Boulder Today: CU scientists shine light on what comes up when you flush",
