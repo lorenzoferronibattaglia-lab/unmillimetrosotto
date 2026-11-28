@@ -945,7 +945,27 @@
    "ora": "20:00",
    "stato": "programmato",
    "vidiq_post_id": "1f93d03d",
-   "hook_test": "ma_quindi_southpark"
+   "hook_test": "ma_quindi_southpark",
+   "cta": "commenta",
+   "nota": "video sostituito 18:20 con chiusura commenta"
+  },
+  {
+   "id": "78_scarpe_casa",
+   "data": "2026-11-28",
+   "ora": "19:15",
+   "stato": "programmato",
+   "vidiq_post_id": "36bdd481",
+   "hook_test": "primo_secondo_dinamico",
+   "cta": "commenta"
+  },
+  {
+   "id": "77_sciacquone_coperchio",
+   "data": "2026-11-28",
+   "ora": "21:30",
+   "stato": "programmato",
+   "vidiq_post_id": "72cfab2d",
+   "hook_test": "primo_secondo_dinamico",
+   "cta": "commenta"
   }
  ],
  "lezioni": [
@@ -1091,6 +1111,7 @@
   }
  ],
  "note_test": [
-  "28/11: A/B hook — 75 domanda (11:00) vs 76 ma/quindi (20:00). Confrontare views e skip."
+  "28/11: A/B hook — 75 domanda (11:00) vs 76 ma/quindi (20:00). Confrontare views e skip.",
+  "28/11 sera: da ora chiusure con invito a commentare (richiesta Lorenzo). 77-78 primo secondo dinamico + title_delay."
  ]
 }
