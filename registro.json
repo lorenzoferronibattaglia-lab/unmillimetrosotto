@@ -961,9 +961,9 @@
   {
    "id": "77_sciacquone_coperchio",
    "data": "2026-11-28",
-   "ora": "21:30",
+   "ora": "23:00",
    "stato": "programmato",
-   "vidiq_post_id": "72cfab2d",
+   "vidiq_post_id": "72cfab2d (pub 6884bf8d)",
    "hook_test": "primo_secondo_dinamico",
    "cta": "commenta"
   }
@@ -1112,6 +1112,7 @@
  ],
  "note_test": [
   "28/11: A/B hook — 75 domanda (11:00) vs 76 ma/quindi (20:00). Confrontare views e skip.",
-  "28/11 sera: da ora chiusure con invito a commentare (richiesta Lorenzo). 77-78 primo secondo dinamico + title_delay."
+  "28/11 sera: da ora chiusure con invito a commentare (richiesta Lorenzo). 77-78 primo secondo dinamico + title_delay.",
+  "28/11: test orario notturno (ipotesi Lorenzo: doomscroll notte) — 77 alle 23:00."
  ]
 }
