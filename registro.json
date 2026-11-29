@@ -986,6 +986,42 @@
    "watched_pct": 29.6,
    "skip": 54.6,
    "comments": 0
+  },
+  {
+   "id": "82_jeans_lavati",
+   "data": "2026-11-29",
+   "ora": "13:00",
+   "stato": "programmato",
+   "vidiq_post_id": "94425529",
+   "hook_test": "ma_quindi_numero",
+   "cta": "mandalo"
+  },
+  {
+   "id": "81_caricabatterie_presa",
+   "data": "2026-11-29",
+   "ora": "17:00",
+   "stato": "programmato",
+   "vidiq_post_id": "66b1a7a2",
+   "hook_test": "ma_quindi_numero",
+   "cta": "commenta"
+  },
+  {
+   "id": "79_panni_in_casa",
+   "data": "2026-11-29",
+   "ora": "20:00",
+   "stato": "programmato",
+   "vidiq_post_id": "c842f2e1",
+   "hook_test": "ma_quindi_numero",
+   "cta": "mandalo"
+  },
+  {
+   "id": "80_finestra_socchiusa",
+   "data": "2026-11-29",
+   "ora": "22:30",
+   "stato": "programmato",
+   "vidiq_post_id": "46b03503",
+   "hook_test": "ma_quindi_numero",
+   "cta": "commenta"
   }
  ],
  "lezioni": [
