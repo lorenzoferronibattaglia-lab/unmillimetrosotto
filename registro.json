@@ -935,37 +935,57 @@
    "id": "75_denti_sciacquo",
    "data": "2026-11-28",
    "ora": "11:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "da7131cd",
-   "hook_test": "domanda"
+   "hook_test": "domanda",
+   "views_29_11": 1459,
+   "shares": 4,
+   "watched_pct": 42.6,
+   "skip": 52.3,
+   "comments": 0
   },
   {
    "id": "76_motore_freddo",
    "data": "2026-11-28",
    "ora": "20:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "1f93d03d",
    "hook_test": "ma_quindi_southpark",
    "cta": "commenta",
-   "nota": "video sostituito 18:20 con chiusura commenta"
+   "nota": "video sostituito 18:20 con chiusura commenta",
+   "views_29_11": 2889,
+   "shares": 1,
+   "watched_pct": 43.3,
+   "skip": 48.9,
+   "comments": 0
   },
   {
    "id": "78_scarpe_casa",
    "data": "2026-11-28",
    "ora": "19:15",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "36bdd481",
    "hook_test": "primo_secondo_dinamico",
-   "cta": "commenta"
+   "cta": "commenta",
+   "views_29_11": 1565,
+   "shares": 18,
+   "watched_pct": 24.9,
+   "skip": 58.9,
+   "comments": 0
   },
   {
    "id": "77_sciacquone_coperchio",
    "data": "2026-11-28",
    "ora": "23:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "72cfab2d (pub 6884bf8d)",
    "hook_test": "primo_secondo_dinamico",
-   "cta": "commenta"
+   "cta": "commenta",
+   "views_29_11": 1542,
+   "shares": 7,
+   "watched_pct": 29.6,
+   "skip": 54.6,
+   "comments": 0
   }
  ],
  "lezioni": [
@@ -998,7 +1018,8 @@
   "21/11: 4 reel/giorno = più views totali (5,1k vs 2,8k) ma il più debole affonda (carote 193). Hook in movimento: skip 44-46% invece di 61%. TV vicina 1 share/100. I più forti a 08:45 e 20:00.",
   "22/11: doccia col temporale (mito VERO + pericolo) 19,9k views e 235 condivisioni (1,18/100), +43 follower. Dita/forno/scottatura sotto 240: i miti già sfatati da tutti non partono. Nuova serie 'La mamma aveva ragione'.",
   "23/11: doccia 55,7k views e 1570 condivisioni; +161 follower. Parte 2 flop (204, skip 60%): il seguito da solo non eredita il pubblico. Argomenti universali (riso, candeggina, telefono, cane) ~1,7-2,4k; di nicchia (stufetta a gas, miele neonati) <260. Filtro: gesto che fanno quasi tutti.",
-  "24/11: i reel 'collegati' al virale (parte 2: 225, risposta tubi: 171) non funzionano: smettere di inseguire la doccia. Spugna 631 con skip 65%: hook statico. Cane 3,4k e in crescita: animali domestici funzionano (1 a settimana). Voce ElevenLabs esaurita dal 23/11 (10k/mese ≈ 4 giorni a 6 reel/giorno)."
+  "24/11: i reel 'collegati' al virale (parte 2: 225, risposta tubi: 171) non funzionano: smettere di inseguire la doccia. Spugna 631 con skip 65%: hook statico. Cane 3,4k e in crescita: animali domestici funzionano (1 a settimana). Voce ElevenLabs esaurita dal 23/11 (10k/mese ≈ 4 giorni a 6 reel/giorno).",
+  "29/11: ma/quindi (motore 2.889) batte hook a domanda (denti 1.459). Primo secondo dinamico NON abbassa lo skip (scarpe 58,9%, sciacquone 54,6%). CTA 'commenta' = 0 commenti; le scarpe però 18 condivisioni. Orario 23:00 non decisivo. Vince: situazione quotidiana + ma che ribalta + numero concreto."
  ],
  "voce_attuale": {
   "nome": "Francesco - Natural, Warm and Confident",
@@ -1108,6 +1129,10 @@
   {
    "data": "2026-11-28",
    "follower": 900
+  },
+  {
+   "data": "2026-11-29",
+   "follower": 924
   }
  ],
  "note_test": [

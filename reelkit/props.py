@@ -2544,3 +2544,73 @@ def shoes_floor(cr, cx, base_y, t=0.0, germs=1.0):
     for i in range(int(12 * germs)):
         x = cx + rnd.uniform(-360, 360); y = base_y - 420 - rnd.uniform(0, 320) + 10 * math.sin(t * 2 + i)
         virus(cr, x, y, r=rnd.uniform(22, 38), t=t, alpha=0.95)
+
+
+def drying_rack(cr, cx, base_y, t=0.0, vapor=1.0, mold=0.0):
+    """Stendino con panni bagnati che gocciolano vapore verso il soffitto; muffa che compare nell'angolo."""
+    # parete e angolo con muffa
+    if mold > 0.01:
+        rnd = random.Random(12)
+        for i in range(int(26 * mold)):
+            E.circle(cr, 860 + rnd.uniform(-90, 120), 470 + rnd.uniform(-40, 160), rnd.uniform(8, 22), (0.22, 0.30, 0.20), lw=0, alpha=0.8)
+    # gambe
+    cr.set_source_rgb(*E.INK); cr.set_line_width(9)
+    cr.move_to(cx - 330, base_y); cr.line_to(cx + 330, base_y - 420); cr.stroke()
+    cr.move_to(cx + 330, base_y); cr.line_to(cx - 330, base_y - 420); cr.stroke()
+    # barra superiore
+    E.rounded_rect(cr, cx - 380, base_y - 440, 760, 22, 10); cr.set_source_rgb(0.85, 0.87, 0.92); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    cols = [(0.95, 0.45, 0.40), (0.35, 0.65, 0.95), (0.98, 0.82, 0.30), (0.45, 0.80, 0.55)]
+    for k in range(4):
+        x = cx - 300 + k * 200
+        sway = 6 * math.sin(t * 2 + k)
+        cr.save(); cr.translate(x + sway, base_y - 430)
+        if k % 2 == 0:  # maglietta
+            cr.move_to(-70, 0); cr.line_to(70, 0); cr.line_to(95, 50); cr.line_to(65, 60); cr.line_to(60, 200)
+            cr.line_to(-60, 200); cr.line_to(-65, 60); cr.line_to(-95, 50); cr.close_path()
+        else:  # asciugamano
+            E.rounded_rect(cr, -70, 0, 140, 230, 10)
+        cr.set_source_rgb(*cols[k]); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+        cr.restore()
+        # gocce
+        ph = (t * 1.2 + k * 0.3) % 1.0
+        E.circle(cr, x + sway, base_y - 220 + 160 * ph, 9, (0.45, 0.75, 1.0), lw=0, alpha=1 - ph)
+    # vapore che sale
+    rnd = random.Random(31)
+    for i in range(int(40 * vapor)):
+        ph = (t * 0.35 + rnd.random()) % 1.0
+        x = cx + rnd.uniform(-360, 360) + 30 * math.sin(t + i)
+        y = base_y - 470 - 520 * ph
+        E.circle(cr, x, y, 10 + 22 * ph, (0.80, 0.90, 1.0), lw=0, alpha=0.55 * (1 - ph))
+
+
+def window_tilt(cr, cx, cy, t=0.0, heat=1.0):
+    """Finestra a vasistas socchiusa: frecce rosse di calore che escono per ore, orologio che gira."""
+    w, h = 440, 560
+    x0, y0 = cx - w / 2, cy - h / 2
+    E.rounded_rect(cr, x0, y0, w, h, 16); cr.set_source_rgb(0.30, 0.42, 0.62); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(10); cr.stroke()
+    # anta inclinata in alto (vasistas)
+    cr.move_to(x0 + 20, y0 + h - 20); cr.line_to(x0 + w - 20, y0 + h - 20); cr.line_to(x0 + w - 5, y0 + 50); cr.line_to(x0 + 5, y0 + 50); cr.close_path()
+    cr.set_source_rgba(0.80, 0.92, 1.0, 0.55); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # fessura in alto
+    cr.rectangle(x0 + 5, y0 + 10, w - 10, 40); cr.set_source_rgb(0.08, 0.10, 0.18); cr.fill()
+    # calore che esce dalla fessura
+    for i in range(6):
+        ph = (t * 0.7 + i / 6) % 1.0
+        x = x0 + 60 + i * 65
+        y = y0 + 30 - 220 * ph
+        cr.save(); cr.translate(x, y)
+        cr.move_to(0, 0); cr.curve_to(-18, -30, 18, -60, 0, -90)
+        cr.set_source_rgba(1.0, 0.40, 0.25, 0.9 * (1 - ph) * heat); cr.set_line_width(10); cr.stroke()
+        cr.restore()
+    # orologio che gira
+    ox, oy = cx + 330, cy + 230
+    E.circle(cr, ox, oy, 90, (1, 1, 1), lw=7)
+    a = t * 2.5
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8)
+    cr.move_to(ox, oy); cr.line_to(ox + 62 * math.sin(a), oy - 62 * math.cos(a)); cr.stroke()
+    cr.set_line_width(10)
+    cr.move_to(ox, oy); cr.line_to(ox + 40 * math.sin(a / 12), oy - 40 * math.cos(a / 12)); cr.stroke()
+    # termosifone sotto che lavora
+    radiator(cr, cx - 40, cy + h / 2 + 40, t=t, w=420, h=200)
