@@ -2614,3 +2614,58 @@ def window_tilt(cr, cx, cy, t=0.0, heat=1.0):
     cr.move_to(ox, oy); cr.line_to(ox + 40 * math.sin(a / 12), oy - 40 * math.cos(a / 12)); cr.stroke()
     # termosifone sotto che lavora
     radiator(cr, cx - 40, cy + h / 2 + 40, t=t, w=420, h=200)
+
+
+def charger_socket(cr, cx, base_y, t=0.0, meter=1.0):
+    """Presa a muro con caricabatterie inserito senza telefono e contatore che gira lentissimo."""
+    # placca
+    E.rounded_rect(cr, cx - 260, base_y - 640, 300, 380, 30); cr.set_source_rgb(0.96, 0.96, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # caricabatterie
+    E.rounded_rect(cr, cx - 190, base_y - 560, 160, 200, 26); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, cx - 135, base_y - 380, 50, 26, 6); cr.set_source_rgb(0.75, 0.76, 0.80); cr.fill()
+    # cavo che penzola senza telefono
+    cr.move_to(cx - 110, base_y - 355)
+    cr.curve_to(cx - 110 + 20 * math.sin(t * 2), base_y - 220, cx - 40, base_y - 120, cx - 20 + 10 * math.sin(t * 2), base_y - 80)
+    cr.set_source_rgb(*E.INK); cr.set_line_width(10); cr.stroke()
+    E.rounded_rect(cr, cx - 40 + 10 * math.sin(t * 2), base_y - 90, 40, 50, 8); cr.set_source_rgb(0.85, 0.85, 0.88); cr.fill()
+    # contatore
+    mx, my = cx + 250, base_y - 470
+    E.circle(cr, mx, my, 150, (1, 1, 1), lw=8)
+    for k in range(9):
+        a = math.pi * (0.75 + 1.5 * k / 8)
+        cr.move_to(mx + 120 * math.cos(a), my + 120 * math.sin(a)); cr.line_to(mx + 140 * math.cos(a), my + 140 * math.sin(a))
+        cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    a = math.pi * (0.78 + 0.02 * math.sin(t * 3)) 
+    cr.move_to(mx, my); cr.line_to(mx + 115 * math.cos(a), my + 115 * math.sin(a))
+    cr.set_source_rgb(0.90, 0.25, 0.25); cr.set_line_width(10); cr.stroke()
+    E.circle(cr, mx, my, 16, (0.2, 0.2, 0.22), lw=0)
+    E.outlined_text(cr, "0,1 W", mx - 70, my + 215, 56, fill=E.WHITE, lw=7, alpha=meter)
+
+
+def jeans_bacteria(cr, cx, base_y, t=0.0, germs=1.0):
+    """Paio di jeans appeso con calendario che sfoglia i mesi e pochi batteri attorno."""
+    jx, jy = cx - 120, base_y - 700
+    cr.save(); cr.translate(jx, jy); cr.rotate(0.03 * math.sin(t * 1.5))
+    cr.move_to(-170, 0); cr.line_to(170, 0); cr.line_to(190, 560); cr.line_to(30, 560); cr.line_to(0, 160)
+    cr.line_to(-30, 560); cr.line_to(-190, 560); cr.close_path()
+    cr.set_source_rgb(0.22, 0.38, 0.68); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    E.rounded_rect(cr, -175, -10, 350, 50, 8); cr.set_source_rgb(0.18, 0.32, 0.60); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.stroke()
+    E.circle(cr, 0, 15, 12, (0.85, 0.70, 0.30), lw=4)
+    for sx in (-1, 1):
+        cr.move_to(sx * 150, 70); cr.curve_to(sx * 110, 120, sx * 60, 120, sx * 40, 70)
+        cr.set_source_rgb(0.95, 0.75, 0.35); cr.set_line_width(4); cr.stroke()
+    cr.restore()
+    # calendario
+    kx, ky = cx + 300, base_y - 620
+    E.rounded_rect(cr, kx - 130, ky - 120, 260, 250, 22); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, kx - 130, ky - 120, 260, 70, 22); cr.set_source_rgb(0.90, 0.30, 0.30); cr.fill()
+    month = min(15, 1 + int(t * 2.2))
+    E.outlined_text(cr, str(month), kx - (40 if month < 10 else 70), ky + 90, 120, fill=E.INK, lw=0)
+    E.outlined_text(cr, "MESI", kx - 70, ky - 65, 44, fill=E.WHITE, lw=0)
+    rnd = random.Random(15)
+    for i in range(int(6 * germs)):
+        x = jx + rnd.uniform(-260, 260); y = jy + rnd.uniform(60, 520) + 10 * math.sin(t * 2 + i)
+        virus(cr, x, y, r=rnd.uniform(20, 30), t=t, alpha=0.9)
