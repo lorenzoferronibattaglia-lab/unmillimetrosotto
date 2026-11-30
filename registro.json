@@ -991,37 +991,66 @@
    "id": "82_jeans_lavati",
    "data": "2026-11-29",
    "ora": "13:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "94425529",
    "hook_test": "ma_quindi_numero",
-   "cta": "mandalo"
+   "cta": "mandalo",
+   "views_30_11": 81246,
+   "shares": 271,
+   "comments": 18,
+   "watched_pct": 46.2,
+   "skip": 44.8
   },
   {
    "id": "81_caricabatterie_presa",
    "data": "2026-11-29",
    "ora": "17:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "66b1a7a2",
    "hook_test": "ma_quindi_numero",
-   "cta": "commenta"
+   "cta": "commenta",
+   "views_30_11": 1574,
+   "shares": 0,
+   "comments": 0,
+   "watched_pct": 31.5,
+   "skip": 56.0
   },
   {
    "id": "79_panni_in_casa",
    "data": "2026-11-29",
    "ora": "20:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "c842f2e1",
    "hook_test": "ma_quindi_numero",
-   "cta": "mandalo"
+   "cta": "mandalo",
+   "views_30_11": 40117,
+   "shares": 135,
+   "comments": 2,
+   "watched_pct": 25.3,
+   "skip": 71.6
   },
   {
    "id": "80_finestra_socchiusa",
    "data": "2026-11-29",
    "ora": "22:30",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "46b03503",
    "hook_test": "ma_quindi_numero",
-   "cta": "commenta"
+   "cta": "commenta",
+   "views_30_11": 2163,
+   "shares": 6,
+   "comments": 0,
+   "watched_pct": 33.1,
+   "skip": 53.1
+  },
+  {
+   "id": "83_letto_sfatto",
+   "data": "2026-11-30",
+   "ora": "16:15",
+   "stato": "pubblicato",
+   "vidiq_post_id": "8429ced8",
+   "hook_test": "ma_quindi_numero",
+   "cta": "mandalo"
   }
  ],
  "lezioni": [
@@ -1055,7 +1084,8 @@
   "22/11: doccia col temporale (mito VERO + pericolo) 19,9k views e 235 condivisioni (1,18/100), +43 follower. Dita/forno/scottatura sotto 240: i miti già sfatati da tutti non partono. Nuova serie 'La mamma aveva ragione'.",
   "23/11: doccia 55,7k views e 1570 condivisioni; +161 follower. Parte 2 flop (204, skip 60%): il seguito da solo non eredita il pubblico. Argomenti universali (riso, candeggina, telefono, cane) ~1,7-2,4k; di nicchia (stufetta a gas, miele neonati) <260. Filtro: gesto che fanno quasi tutti.",
   "24/11: i reel 'collegati' al virale (parte 2: 225, risposta tubi: 171) non funzionano: smettere di inseguire la doccia. Spugna 631 con skip 65%: hook statico. Cane 3,4k e in crescita: animali domestici funzionano (1 a settimana). Voce ElevenLabs esaurita dal 23/11 (10k/mese ≈ 4 giorni a 6 reel/giorno).",
-  "29/11: ma/quindi (motore 2.889) batte hook a domanda (denti 1.459). Primo secondo dinamico NON abbassa lo skip (scarpe 58,9%, sciacquone 54,6%). CTA 'commenta' = 0 commenti; le scarpe però 18 condivisioni. Orario 23:00 non decisivo. Vince: situazione quotidiana + ma che ribalta + numero concreto."
+  "29/11: ma/quindi (motore 2.889) batte hook a domanda (denti 1.459). Primo secondo dinamico NON abbassa lo skip (scarpe 58,9%, sciacquone 54,6%). CTA 'commenta' = 0 commenti; le scarpe però 18 condivisioni. Orario 23:00 non decisivo. Vince: situazione quotidiana + ma che ribalta + numero concreto.",
+  "30/11: VIRALI jeans 81k (13:00) e panni 40k (20:00), entrambi chiusura 'mandalo'. 'Commenta' = 0 commenti -> si torna a 'mandalo' sempre. Schema vincente: gesto di tutti + schifo/sorpresa + 'permesso' (puoi fare di meno). Superati i 1.000 follower."
  ],
  "voce_attuale": {
   "nome": "Francesco - Natural, Warm and Confident",
@@ -1169,6 +1199,10 @@
   {
    "data": "2026-11-29",
    "follower": 924
+  },
+  {
+   "data": "2026-11-30",
+   "follower": 1003
   }
  ],
  "note_test": [
