@@ -2669,3 +2669,99 @@ def jeans_bacteria(cr, cx, base_y, t=0.0, germs=1.0):
     for i in range(int(6 * germs)):
         x = jx + rnd.uniform(-260, 260); y = jy + rnd.uniform(60, 520) + 10 * math.sin(t * 2 + i)
         virus(cr, x, y, r=rnd.uniform(20, 30), t=t, alpha=0.9)
+
+
+def mite(cr, x, y, r=18, t=0.0, alpha=1.0):
+    """Acaro stilizzato: corpo ovale beige con 8 zampette."""
+    cr.save(); cr.translate(x, y); cr.rotate(0.3 * math.sin(t * 3 + x))
+    cr.set_source_rgba(0.35, 0.25, 0.18, alpha); cr.set_line_width(3)
+    for k in range(4):
+        for s in (-1, 1):
+            a = s * (0.5 + 0.35 * k)
+            cr.move_to(0, -r * 0.4 + k * r * 0.3); cr.line_to(s * r * 1.5, -r * 0.6 + k * r * 0.45 + 2 * math.sin(t * 8 + k)); cr.stroke()
+    cr.save(); cr.scale(1.0, 1.3); cr.arc(0, 0, r, 0, 2 * math.pi); cr.restore()
+    cr.set_source_rgba(0.93, 0.82, 0.62, alpha); cr.fill_preserve()
+    cr.set_source_rgba(0.35, 0.25, 0.18, alpha); cr.stroke()
+    cr.restore()
+
+
+def bed_mites(cr, cx, base_y, t=0.0, made=1.0, mites=1.0):
+    """Letto visto di lato: piumone rifatto (tirato su) o sfatto, acari che compaiono/scompaiono, goccioline di umidità."""
+    # struttura
+    E.rounded_rect(cr, cx - 400, base_y - 200, 800, 120, 18); cr.set_source_rgb(0.55, 0.38, 0.25); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, cx - 430, base_y - 420, 50, 340, 14); cr.set_source_rgb(0.55, 0.38, 0.25); cr.fill_preserve(); cr.stroke()
+    for lx in (cx - 380, cx + 360):
+        E.rounded_rect(cr, lx, base_y - 90, 30, 90, 8); cr.set_source_rgb(0.45, 0.30, 0.20); cr.fill()
+    # materasso + cuscino
+    E.rounded_rect(cr, cx - 380, base_y - 270, 760, 80, 24); cr.set_source_rgb(0.97, 0.97, 1.0); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.rounded_rect(cr, cx - 360, base_y - 340, 200, 80, 34); cr.set_source_rgb(1, 1, 1); cr.fill_preserve(); cr.stroke()
+    # piumone: rifatto = piatto che copre tutto; sfatto = ripiegato verso i piedi
+    m = made
+    x0 = cx - 150 + (1 - m) * 380
+    cr.move_to(x0, base_y - 285); cr.line_to(cx + 395, base_y - 285); cr.line_to(cx + 395, base_y - 170)
+    cr.line_to(x0, base_y - 170 - (1 - m) * 60); cr.close_path()
+    cr.set_source_rgb(0.40, 0.62, 0.92); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    if m < 0.98:
+        E.rounded_rect(cr, x0 - 10, base_y - 360 * (1 - m) - 280 * m, 120, 360 * (1 - m) + 10, 30)
+        cr.set_source_rgb(0.40, 0.62, 0.92); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.stroke()
+    # umidità che esce (solo sfatto) / resta (rifatto)
+    rnd = random.Random(5)
+    for i in range(14):
+        ph = (t * 0.5 + rnd.random()) % 1.0
+        x = cx - 300 + rnd.uniform(0, 600)
+        if m > 0.5:
+            y = base_y - 240 - 30 * math.sin(t * 2 + i)
+            E.circle(cr, x, y, 8, (0.55, 0.80, 1.0), lw=0, alpha=0.7)
+        else:
+            y = base_y - 290 - 420 * ph
+            E.circle(cr, x, y, 8 + 10 * ph, (0.75, 0.88, 1.0), lw=0, alpha=0.6 * (1 - ph))
+    # acari
+    for i in range(int(16 * mites)):
+        x = cx - 330 + rnd.uniform(0, 660); y = base_y - 420 - rnd.uniform(0, 260) + 8 * math.sin(t * 2 + i)
+        mite(cr, x, y, r=rnd.uniform(14, 22), t=t, alpha=min(1.0, mites * 1.2))
+
+
+def towel_germs(cr, cx, base_y, t=0.0, germs=1.0, uses=1):
+    """Asciugamano appeso a un gancio, umido, con germi che aumentano e contatore utilizzi."""
+    E.rounded_rect(cr, cx - 330, base_y - 900, 660, 24, 10); cr.set_source_rgb(0.75, 0.76, 0.80); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    sway = 8 * math.sin(t * 1.5)
+    cr.move_to(cx - 260, base_y - 880); cr.line_to(cx + 260, base_y - 880)
+    cr.line_to(cx + 250 + sway, base_y - 300); cr.line_to(cx - 250 + sway, base_y - 300); cr.close_path()
+    cr.set_source_rgb(0.98, 0.62, 0.55); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    for k in range(2):
+        y = base_y - 400 - k * 30
+        cr.move_to(cx - 245 + sway, y); cr.line_to(cx + 245 + sway, y); cr.set_source_rgb(1, 1, 1); cr.set_line_width(8); cr.stroke()
+    # macchie di umido
+    for k in range(5):
+        E.circle(cr, cx - 150 + k * 75 + sway, base_y - 600 + 40 * math.sin(k), 30, (0.85, 0.48, 0.45), lw=0, alpha=0.6)
+    # gocce
+    for k in range(3):
+        ph = (t * 1.1 + k * 0.33) % 1.0
+        E.circle(cr, cx - 150 + k * 150 + sway, base_y - 290 + 140 * ph, 10, (0.45, 0.75, 1.0), lw=0, alpha=1 - ph)
+    rnd = random.Random(19)
+    for i in range(int(18 * germs)):
+        x = cx + rnd.uniform(-240, 240) + sway; y = base_y - rnd.uniform(340, 860) + 8 * math.sin(t * 2 + i)
+        virus(cr, x, y, r=rnd.uniform(18, 30), t=t, alpha=0.95)
+    # contatore utilizzi
+    E.rounded_rect(cr, cx + 300, base_y - 300, 190, 120, 26); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.outlined_text(cr, f"x{uses}", cx + 330, base_y - 210, 80, fill=(0.90, 0.25, 0.25), lw=0)
+
+
+def shower_calendar(cr, cx, base_y, t=0.0, days=7):
+    """Doccia che scorre e calendario settimanale con 7 crocette che diventano 3."""
+    shower(cr, cx - 180, base_y - 1000, t=t)
+    kx, ky = cx + 250, base_y - 560
+    E.rounded_rect(cr, kx - 170, ky - 170, 340, 330, 24); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, kx - 170, ky - 170, 340, 70, 24); cr.set_source_rgb(0.30, 0.55, 0.95); cr.fill()
+    E.outlined_text(cr, "SETTIMANA", kx - 120, ky - 120, 40, fill=E.WHITE, lw=0)
+    for k in range(7):
+        x = kx - 130 + (k % 4) * 85; y = ky - 40 + (k // 4) * 110
+        E.rounded_rect(cr, x - 30, y - 30, 64, 64, 12); cr.set_source_rgb(0.93, 0.94, 0.97); cr.fill()
+        if k < days:
+            cr.set_source_rgb(0.20, 0.55, 0.95); cr.set_line_width(9)
+            cr.move_to(x - 16, y); cr.line_to(x - 3, y + 14); cr.line_to(x + 18, y - 16); cr.stroke()

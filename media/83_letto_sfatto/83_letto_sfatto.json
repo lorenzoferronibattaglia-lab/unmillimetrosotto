@@ -1,0 +1,82 @@
+{
+ "id": "83_letto_sfatto",
+ "paragraphs": [
+  {
+   "text": "Appena sveglio rifai il letto, così la camera è in ordine. Ma sotto quel piumone tirato su ci sono fino a un milione e mezzo di acari.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "RIFAI IL LETTO",
+     "APPENA SVEGLIO"
+    ],
+    "title_size": 96,
+    "prop": {
+     "appliance": "bed",
+     "unmake_at": "Ma"
+    },
+    "stamp": {
+     "text": "1,5 MILIONI",
+     "at": "milione"
+    }
+   }
+  },
+  {
+   "text": "Di notte sudi, e il letto resta caldo e umido. Gli acari bevono proprio quell'umidità, quindi se lo copri subito gliela chiudi dentro. Ma se lo lasci aperto un paio d'ore, si asciuga e loro si seccano.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "CALDO",
+     "E UMIDO"
+    ],
+    "card": {
+     "main": "umidità",
+     "sub": "è l'acqua degli acari",
+     "at": "bevono"
+    },
+    "big": {
+     "text": "LASCIALO APERTO",
+     "at": "aperto",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "UN PAIO D'ORE",
+      "at": "paio",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ti rimprovera se non rifai il letto.",
+   "scene": {
+    "type": "end",
+    "line": "RIFALLO DOPO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Rifare il letto appena svegli 🛏️ Secondo i ricercatori della Kingston University di Londra (Stephen Pretlove), un letto può ospitare fino a 1,5 milioni di acari della polvere. Gli acari sopravvivono solo assorbendo l'acqua dall'aria: di notte, con il sudore, il letto si riempie di calore e umidità. Se lo rifai subito, la intrappoli sotto il piumone; se lo lasci aperto, lenzuola e materasso si asciugano e gli acari si disidratano.\n\nOnestà: è un modello al computer, non un conteggio in camera da letto, e da solo non sostituisce il lavaggio delle lenzuola.\n\n• appena alzato: scopri il letto e apri la finestra\n• rifallo dopo un paio d'ore, o prima di uscire\n• lenzuola: ogni 1-2 settimane\n\nMandalo a chi ti rimprovera se non rifai il letto 👇\n\n#casa #letto #acari #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Kingston University: un letto può ospitare fino a 1,5 milioni di acari; il letto sfatto li disidrata",
+   "url": "https://kingston.ac.uk/news/archive/2005/january/17-messy-bedroom-could-spell-end-for-creepy-crawlies"
+  },
+  {
+   "titolo": "ZME Science: il modello al computer (Crowther, Pretlove et al., Experimental & Applied Acarology)",
+   "url": "https://www.zmescience.com/other/offbeat-other/clean-bed-mite-14092015"
+  },
+  {
+   "titolo": "Geopop: è vero che non rifare il letto uccide gli acari? Ni, è un mix di fattori",
+   "url": "https://www.geopop.it/e-vero-che-non-rifare-il-letto-uccide-gli-acari-ni-e-un-mix-di-fattori/"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

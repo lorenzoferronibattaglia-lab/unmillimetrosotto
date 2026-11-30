@@ -132,7 +132,7 @@ def hook(cr, t, ctx, par, spec):
         stamp_col = P.GREEN_OK
     if pr.get("appliance") in ("pot_lid", "wine_glass", "water_glass_ice", "bottle_spoon", "oil_pot", "pasta_pot", "microwave2",
                                "thaw_bowl", "pressure_pot", "steak_pan", "rice_bowl", "boiled_egg", "veg_pot",
-                               "soup_pot", "foam_pot", "fridge_tomato", "salad", "washer", "dishwasher", "air_fryer", "radiator", "tv_standby", "shower", "fridge_cold", "fridge_bread", "rice_phone", "vinegar_soda", "potato_pot", "beach", "faucet", "moka", "amaro", "chicken", "window", "moka_new", "eggs", "tv_kid", "fruit", "carrot", "gum", "knuckles", "shower_storm", "burn", "oven_wait", "washer_foam", "dog_cake", "bleach", "heater_bed", "phone_pillow", "honey_baby", "rice_left", "storm_tree_car", "comment_shower", "strips", "sponge", "toast", "book_dark", "tap_bottle", "teeth_rinse", "car_idle", "toilet", "shoes", "rack", "tilt", "charger", "jeans"):
+                               "soup_pot", "foam_pot", "fridge_tomato", "salad", "washer", "dishwasher", "air_fryer", "radiator", "tv_standby", "shower", "fridge_cold", "fridge_bread", "rice_phone", "vinegar_soda", "potato_pot", "beach", "faucet", "moka", "amaro", "chicken", "window", "moka_new", "eggs", "tv_kid", "fruit", "carrot", "gum", "knuckles", "shower_storm", "burn", "oven_wait", "washer_foam", "dog_cake", "bleach", "heater_bed", "phone_pillow", "honey_baby", "rice_left", "storm_tree_car", "comment_shower", "strips", "sponge", "toast", "book_dark", "tap_bottle", "teeth_rinse", "car_idle", "toilet", "shoes", "rack", "tilt", "charger", "jeans", "bed", "towel", "shower_week"):
         if pr["appliance"] == "bleach":
             mx = E.ease(E.clamp((t - s) / 2.5))
             P.bleach_mix(cr, 540, 1340, t=t, mix=0.25 + 0.75 * mx)
@@ -154,6 +154,14 @@ def hook(cr, t, ctx, par, spec):
             P.book_dark(cr, 540, 1380, t=t)
         elif pr["appliance"] == "tap_bottle":
             P.tap_vs_bottle(cr, 540, 1380, t=t)
+        elif pr["appliance"] == "bed":
+            mk = 1.0 - E.ease(E.clamp((t - ctx.at(par, pr.get("unmake_at", 0.6))) / 1.2))
+            P.bed_mites(cr, 540, 1380, t=t, made=mk, mites=0.35 + 0.65 * mk)
+        elif pr["appliance"] == "towel":
+            P.towel_germs(cr, 540, 1420, t=t, germs=0.3 + 0.7 * E.ease(E.clamp((t - s) / 3.0)), uses=1 + min(6, int((t - s) * 1.6)))
+        elif pr["appliance"] == "shower_week":
+            dd = 7 if t < ctx.at(par, pr.get("cut_at", 0.6)) else 3
+            P.shower_calendar(cr, 540, 1420, t=t, days=dd)
         elif pr["appliance"] == "charger":
             P.charger_socket(cr, 540, 1420, t=t, meter=E.ease(E.clamp((t - s - 2.5) / 0.6)))
         elif pr["appliance"] == "jeans":
