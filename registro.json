@@ -1086,6 +1086,38 @@
    "comments": 0,
    "watched_pct": 21.2,
    "skip": 68.7
+  },
+  {
+   "id": "86_farfalline_farina",
+   "data": "2026-12-01",
+   "ora": "13:00",
+   "stato": "programmato",
+   "vidiq_post_id": "7b97896b",
+   "cta": "mandalo"
+  },
+  {
+   "id": "89_telefono_water",
+   "data": "2026-12-01",
+   "ora": "17:00",
+   "stato": "programmato",
+   "vidiq_post_id": "32e6a73f",
+   "cta": "scrivi_numero"
+  },
+  {
+   "id": "88_latte_sportello",
+   "data": "2026-12-01",
+   "ora": "20:00",
+   "stato": "programmato",
+   "vidiq_post_id": "f70ed2df",
+   "cta": "mandalo"
+  },
+  {
+   "id": "87_dita_raggrinzite",
+   "data": "2026-12-01",
+   "ora": "22:30",
+   "stato": "programmato",
+   "vidiq_post_id": "fab6c957",
+   "cta": "mandalo"
   }
  ],
  "lezioni": [
