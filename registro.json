@@ -996,10 +996,11 @@
    "hook_test": "ma_quindi_numero",
    "cta": "mandalo",
    "views_30_11": 81246,
-   "shares": 271,
+   "shares": 306,
    "comments": 18,
-   "watched_pct": 46.2,
-   "skip": 44.8
+   "watched_pct": 46.7,
+   "skip": 44.6,
+   "views_1_12": 87420
   },
   {
    "id": "81_caricabatterie_presa",
@@ -1024,10 +1025,11 @@
    "hook_test": "ma_quindi_numero",
    "cta": "mandalo",
    "views_30_11": 40117,
-   "shares": 135,
-   "comments": 2,
-   "watched_pct": 25.3,
-   "skip": 71.6
+   "shares": 205,
+   "comments": 3,
+   "watched_pct": 28.0,
+   "skip": 69.4,
+   "views_1_12": 62167
   },
   {
    "id": "80_finestra_socchiusa",
@@ -1050,25 +1052,40 @@
    "stato": "pubblicato",
    "vidiq_post_id": "8429ced8",
    "hook_test": "ma_quindi_numero",
-   "cta": "mandalo"
+   "cta": "mandalo",
+   "views_1_12": 1789,
+   "shares": 9,
+   "comments": 0,
+   "watched_pct": 30.7,
+   "skip": 52.8
   },
   {
    "id": "84_doccia_ogni_giorno",
    "data": "2026-11-30",
    "ora": "20:00",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "0617f101",
    "hook_test": "ma_quindi_numero",
-   "cta": "mandalo"
+   "cta": "mandalo",
+   "views_1_12": 7478,
+   "shares": 29,
+   "comments": 0,
+   "watched_pct": 32.6,
+   "skip": 61.3
   },
   {
    "id": "85_asciugamano_doccia",
    "data": "2026-11-30",
    "ora": "22:30",
-   "stato": "programmato",
+   "stato": "pubblicato",
    "vidiq_post_id": "617e8c0d",
    "hook_test": "ma_quindi_numero",
-   "cta": "mandalo"
+   "cta": "mandalo",
+   "views_1_12": 3836,
+   "shares": 13,
+   "comments": 0,
+   "watched_pct": 21.2,
+   "skip": 68.7
   }
  ],
  "lezioni": [
@@ -1103,7 +1120,8 @@
   "23/11: doccia 55,7k views e 1570 condivisioni; +161 follower. Parte 2 flop (204, skip 60%): il seguito da solo non eredita il pubblico. Argomenti universali (riso, candeggina, telefono, cane) ~1,7-2,4k; di nicchia (stufetta a gas, miele neonati) <260. Filtro: gesto che fanno quasi tutti.",
   "24/11: i reel 'collegati' al virale (parte 2: 225, risposta tubi: 171) non funzionano: smettere di inseguire la doccia. Spugna 631 con skip 65%: hook statico. Cane 3,4k e in crescita: animali domestici funzionano (1 a settimana). Voce ElevenLabs esaurita dal 23/11 (10k/mese ≈ 4 giorni a 6 reel/giorno).",
   "29/11: ma/quindi (motore 2.889) batte hook a domanda (denti 1.459). Primo secondo dinamico NON abbassa lo skip (scarpe 58,9%, sciacquone 54,6%). CTA 'commenta' = 0 commenti; le scarpe però 18 condivisioni. Orario 23:00 non decisivo. Vince: situazione quotidiana + ma che ribalta + numero concreto.",
-  "30/11: VIRALI jeans 81k (13:00) e panni 40k (20:00), entrambi chiusura 'mandalo'. 'Commenta' = 0 commenti -> si torna a 'mandalo' sempre. Schema vincente: gesto di tutti + schifo/sorpresa + 'permesso' (puoi fare di meno). Superati i 1.000 follower."
+  "30/11: VIRALI jeans 81k (13:00) e panni 40k (20:00), entrambi chiusura 'mandalo'. 'Commenta' = 0 commenti -> si torna a 'mandalo' sempre. Schema vincente: gesto di tutti + schifo/sorpresa + 'permesso' (puoi fare di meno). Superati i 1.000 follower.",
+  "1/12: 30/11 nessun virale ma base alzata (1,8k-7,5k). Condivisioni/1000 views: letto 5,0, doccia 3,9, asciugamano 3,4. Skip >60% su doccia/asciugamano: il primo secondo resta il punto debole. owner_insights rimosso da vidIQ: usare my_post_analytics/my_account_analytics."
  ],
  "voce_attuale": {
   "nome": "Francesco - Natural, Warm and Confident",
@@ -1221,6 +1239,10 @@
   {
    "data": "2026-11-30",
    "follower": 1003
+  },
+  {
+   "data": "2026-12-01",
+   "follower": 1045
   }
  ],
  "note_test": [

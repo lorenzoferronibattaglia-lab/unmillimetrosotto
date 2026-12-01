@@ -1,0 +1,81 @@
+{
+ "id": "88_latte_sportello",
+ "paragraphs": [
+  {
+   "text": "Metti il latte nello sportello del frigo, perché c'è il posto fatto apposta. Ma è il punto più caldo di tutto il frigo.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "LATTE",
+     "NELLO SPORTELLO"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "milk_door"
+    },
+    "stamp": {
+     "text": "IL PIÙ CALDO",
+     "at": "caldo"
+    }
+   }
+  },
+  {
+   "text": "In una prova sui frigoriferi di casa, lo sportello arrivava a otto gradi, quando il latte fresco dovrebbe stare sotto i quattro. Ogni volta che apri la porta prende aria calda, quindi dura meno. Ma basta metterlo sul ripiano centrale.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "8 GRADI",
+     "NELLA PORTA"
+    ],
+    "card": {
+     "main": "8 °C",
+     "sub": "nello sportello",
+     "at": "prova"
+    },
+    "big": {
+     "text": "RIPIANO CENTRALE",
+     "at": "ripiano",
+     "size": 96
+    },
+    "labels": [
+     {
+      "text": "LATTE: SOTTO I 4 °C",
+      "at": "quattro",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi butta il latte perché sa di acido.",
+   "scene": {
+    "type": "end",
+    "line": "NON NELLA PORTA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Il latte nello sportello del frigo 🥛 Lo sportello è la zona più calda del frigorifero e quella con più sbalzi: ogni volta che apri la porta entra aria calda. In una rilevazione sui frigoriferi domestici riportata da Il Fatto Alimentare, la temperatura media nello sportello era +8,0 °C, la più alta di tutto il frigo, mentre il latte fresco andrebbe conservato tra 0 e 4 °C. Più è caldo, prima si inacidisce.\n\n• latte, yogurt e uova: sul ripiano centrale\n• carne e pesce crudi: in basso, la zona più fredda\n• sportello: bibite, salse, marmellate\n\nMandalo a chi butta il latte perché sa di acido 👇\n\n#casa #frigo #cucina #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Fatto Alimentare: nello sportello la temperatura media era +8,0 °C",
+   "url": "https://ilfattoalimentare.it/?p=121917"
+  },
+  {
+   "titolo": "Il Fatto Alimentare: latte fresco a 6-10 °C nella porta, dovrebbe stare a 0-4 °C",
+   "url": "https://ilfattoalimentare.it/?p=34844"
+  },
+  {
+   "titolo": "Geopop: lo sportello è la zona più calda e instabile del frigo",
+   "url": "https://www.geopop.it/come-sistemare-in-modo-giusto-gli-alimenti-in-frigo-ogni-ripiano-ha-una-temperatura-diversa/"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

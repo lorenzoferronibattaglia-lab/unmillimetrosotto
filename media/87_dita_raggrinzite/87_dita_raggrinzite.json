@@ -1,0 +1,82 @@
+{
+ "id": "87_dita_raggrinzite",
+ "paragraphs": [
+  {
+   "text": "Stai nella vasca e le dita si raggrinziscono. Sembra la pelle che si gonfia d'acqua. Ma è il tuo sistema nervoso a deciderlo.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "DITA RAGGRINZITE?",
+     "NON È L'ACQUA"
+    ],
+    "title_size": 96,
+    "prop": {
+     "appliance": "fingers",
+     "nerve_at": "sistema"
+    },
+    "stamp": {
+     "text": "SISTEMA NERVOSO",
+     "at": "nervoso"
+    }
+   }
+  },
+  {
+   "text": "I nervi stringono i vasi sotto i polpastrelli, quindi la pelle si affloscia in pieghe. Lo sappiamo perché chi ha i nervi delle dita danneggiati non le raggrinzisce, nemmeno dopo mezz'ora in acqua calda. Ma il perché è ancora discusso: forse serve a tenere meglio le cose bagnate.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "È UN",
+     "COMANDO"
+    ],
+    "card": {
+     "main": "vasi stretti",
+     "sub": "sotto i polpastrelli",
+     "at": "stringono"
+    },
+    "big": {
+     "text": "30 MINUTI, ZERO PIEGHE",
+     "at": "mezz'ora",
+     "size": 80
+    },
+    "labels": [
+     {
+      "text": "FORSE PER LA PRESA",
+      "at": "tenere",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi resta un'ora nella vasca.",
+   "scene": {
+    "type": "end",
+    "line": "È IL SISTEMA NERVOSO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché le dita si raggrinziscono in acqua? 🛁 Non è la pelle che si gonfia: è una risposta del sistema nervoso autonomo, che restringe i vasi sanguigni sotto i polpastrelli. La pelle perde volume e si piega. Si sa dagli anni '30: chi ha i nervi delle dita danneggiati non sviluppa le pieghe nemmeno dopo mezz'ora in acqua calda, e infatti il test dell'immersione si usa anche in clinica.\n\nIl perché, invece, è ancora discusso: uno studio dell'Università di Newcastle (2013) ha trovato che con le dita raggrinzite si afferrano meglio gli oggetti bagnati, uno studio successivo più ampio non ha trovato questo vantaggio.\n\nMandalo a chi resta un'ora nella vasca 👇\n\n#curiosità #corpoumano #scienza #perchéfacosì #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Everyeye: risposta del sistema nervoso simpatico; nessuna ruga con nervi danneggiati anche dopo mezz'ora in acqua calda",
+   "url": "https://tech.everyeye.it/notizie/perche-pelle-raggrinzisce-acqua-mani-e-altrove-892961.html"
+  },
+  {
+   "titolo": "Il Post: Newcastle University (2013), presa migliore sugli oggetti bagnati",
+   "url": "https://www.ilpost.it/2013/01/09/perche-in-acqua-vengono-le-pieghe-sulle-dita/"
+  },
+  {
+   "titolo": "Focus: studio più ampio, le dita raggrinzite non migliorano la presa",
+   "url": "https://www.focus.it/scienza/scienze/le-dita-raggrinzite-non-servono-a-nulla"
+  }
+ ],
+ "hook_test": "perche_fa_cosi_header",
+ "theme": "cucina_notte"
+}

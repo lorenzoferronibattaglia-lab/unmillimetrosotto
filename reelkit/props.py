@@ -2765,3 +2765,124 @@ def shower_calendar(cr, cx, base_y, t=0.0, days=7):
         if k < days:
             cr.set_source_rgb(0.20, 0.55, 0.95); cr.set_line_width(9)
             cr.move_to(x - 16, y); cr.line_to(x - 3, y + 14); cr.line_to(x + 18, y - 16); cr.stroke()
+
+
+def moth(cr, x, y, t=0.0, s=1.0, alpha=1.0):
+    """Farfallina grigio-ramata che sbatte le ali."""
+    flap = 0.55 + 0.45 * abs(math.sin(t * 9 + x * 0.01))
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    for sd in (-1, 1):
+        cr.save(); cr.scale(sd * flap, 1)
+        cr.move_to(0, -4); cr.curve_to(30, -38, 58, -18, 52, 8); cr.curve_to(40, 22, 14, 14, 0, 6); cr.close_path()
+        cr.set_source_rgba(0.62, 0.52, 0.42, alpha); cr.fill_preserve()
+        cr.set_source_rgba(0.20, 0.16, 0.12, alpha); cr.set_line_width(3); cr.stroke()
+        cr.move_to(16, -6); cr.line_to(40, 0); cr.set_source_rgba(0.75, 0.45, 0.25, alpha); cr.set_line_width(4); cr.stroke()
+        cr.restore()
+    E.rounded_rect(cr, -6, -14, 12, 36, 6); cr.set_source_rgba(0.30, 0.24, 0.18, alpha); cr.fill()
+    cr.restore()
+
+
+def flour_moths(cr, cx, base_y, t=0.0, moths=1.0, eggs=1.0):
+    """Pacco di farina aperto, lente con le uova già dentro, farfalline che escono."""
+    bx, by = cx - 110, base_y
+    cr.move_to(bx - 170, by); cr.line_to(bx - 160, by - 420); cr.line_to(bx + 160, by - 420); cr.line_to(bx + 170, by); cr.close_path()
+    cr.set_source_rgb(0.96, 0.93, 0.86); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    # bordo aperto con farina
+    cr.move_to(bx - 160, by - 420); cr.curve_to(bx - 80, by - 470, bx + 80, by - 470, bx + 160, by - 420)
+    cr.set_source_rgb(1, 1, 1); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.rounded_rect(cr, bx - 140, by - 310, 280, 120, 14); cr.set_source_rgb(0.30, 0.50, 0.85); cr.fill()
+    E.outlined_text(cr, "FARINA", bx, by - 228, 62, fill=E.WHITE, lw=6)
+    # lente con uova
+    lx, ly = cx + 230, base_y - 560
+    E.circle(cr, lx, ly, 140, (0.96, 0.93, 0.86), lw=9)
+    rnd = random.Random(7)
+    for i in range(int(14 * eggs)):
+        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(0, 100)
+        cr.save(); cr.translate(lx + r * math.cos(a), ly + r * math.sin(a)); cr.scale(1.0, 0.7)
+        cr.arc(0, 0, 13, 0, 2 * math.pi); cr.restore()
+        cr.set_source_rgb(1.0, 0.98, 0.90); cr.fill_preserve(); cr.set_source_rgb(0.55, 0.50, 0.40); cr.set_line_width(3); cr.stroke()
+    cr.move_to(lx - 100, ly + 100); cr.line_to(lx - 190, ly + 190)
+    cr.set_source_rgb(*E.INK); cr.set_line_width(22); cr.stroke()
+    # farfalline che escono
+    for i in range(int(6 * moths)):
+        ph = (t * 0.25 + i / 6) % 1.0
+        x = bx - 120 + rnd.uniform(0, 240) + 60 * math.sin(t * 1.5 + i)
+        y = by - 450 - 520 * ph
+        moth(cr, x, y, t=t, s=0.9, alpha=min(1.0, 1.6 * (1 - ph)))
+
+
+def wrinkled_fingers(cr, cx, base_y, t=0.0, wrinkle=1.0, nerve=1.0):
+    """Mano a metà in una vasca; pieghe sui polpastrelli e un nervo che 'accende' il comando."""
+    # vasca
+    E.rounded_rect(cr, 100, base_y - 300, 880, 300, 60); cr.set_source_rgb(0.96, 0.97, 1.0); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    E.rounded_rect(cr, 130, base_y - 250, 820, 220, 40); cr.set_source_rgba(0.55, 0.78, 0.98, 0.85); cr.fill()
+    for k in range(4):
+        y = base_y - 240 + 6 * math.sin(t * 2 + k)
+        cr.move_to(150 + k * 200, y); cr.curve_to(190 + k * 200, y - 12, 230 + k * 200, y + 12, 270 + k * 200, y)
+        cr.set_source_rgba(1, 1, 1, 0.8); cr.set_line_width(4); cr.stroke()
+    # mano che emerge
+    hx, hy = cx, base_y - 470
+    open_hand(cr, hx, hy, scale=1.45)
+    # pieghe sui polpastrelli
+    for (dx, h) in ((-70, 120), (-25, 150), (20, 145), (62, 115)):
+        tipy = hy + (-40 - h) * 1.45 + 30
+        for k in range(4):
+            yy = tipy + k * 14
+            cr.move_to(hx + (dx - 14) * 1.45, yy); cr.curve_to(hx + (dx - 4) * 1.45, yy - 6 * wrinkle, hx + (dx + 4) * 1.45, yy + 6 * wrinkle, hx + (dx + 14) * 1.45, yy)
+            cr.set_source_rgba(0.55, 0.35, 0.28, wrinkle); cr.set_line_width(3.5); cr.stroke()
+    # nervo che corre lungo il braccio
+    cr.move_to(hx, hy + 260); cr.curve_to(hx + 40, hy + 200, hx - 30, hy + 120, hx, hy + 40)
+    cr.set_source_rgba(1.0, 0.65, 0.20, 0.9 * nerve); cr.set_line_width(8); cr.stroke()
+    ph = (t * 1.3) % 1.0
+    E.circle(cr, hx + 10 * math.sin(ph * 6), hy + 260 - 220 * ph, 14, (1.0, 0.80, 0.30), lw=0, alpha=nerve)
+
+
+def fridge_door_milk(cr, cx, base_y, t=0.0, temp=8.0, moved=0.0):
+    """Frigo con porta aperta: bottiglia di latte nello sportello (caldo, aria che entra) che si sposta sul ripiano."""
+    top = base_y - 700
+    fridge_box(cr, cx - 90, top, w=440, h=620, t=t)
+    # porta aperta a destra
+    dx0 = cx + 150
+    cr.move_to(dx0, top - 24); cr.line_to(dx0 + 230, top + 20); cr.line_to(dx0 + 230, top + 620); cr.line_to(dx0, top + 644); cr.close_path()
+    cr.set_source_rgb(0.86, 0.89, 0.93); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    for k in (0.35, 0.70):
+        y = top + 640 * k
+        cr.move_to(dx0 + 10, y); cr.line_to(dx0 + 220, y + 10); cr.set_source_rgb(0.55, 0.65, 0.78); cr.set_line_width(8); cr.stroke()
+    # aria calda che entra dalla porta
+    for i in range(4):
+        ph = (t * 0.8 + i / 4) % 1.0
+        x = dx0 + 280 - 160 * ph; y = top + 120 + i * 120
+        cr.move_to(x, y); cr.curve_to(x - 20, y - 15, x - 40, y + 15, x - 60, y)
+        cr.set_source_rgba(1.0, 0.45, 0.25, 0.8 * (1 - ph)); cr.set_line_width(7); cr.stroke()
+    # bottiglia di latte: dallo sportello al ripiano centrale
+    m = moved
+    x = E.lerp(dx0 + 115, cx - 90, m); y = E.lerp(top + 640 * 0.35 - 10, top + 620 * 0.72 - 10, m)
+    E.rounded_rect(cr, x - 40, y - 170, 80, 170, 18); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.rounded_rect(cr, x - 26, y - 200, 52, 34, 8); cr.set_source_rgb(0.30, 0.55, 0.95); cr.fill_preserve(); cr.stroke()
+    E.outlined_text(cr, "LATTE", x - 34, y - 70, 24, fill=(0.30, 0.55, 0.95), lw=0)
+    # termometro
+    E.outlined_text(cr, f"{temp:.0f} °C", dx0 + 40, top - 60, 70, fill=(1.0, 0.45, 0.30) if temp > 5 else (0.40, 0.75, 1.0), lw=8)
+
+
+def phone_vs_toilet(cr, cx, base_y, t=0.0, germs=1.0):
+    """Telefono pieno di germi accanto a una tavoletta del water quasi pulita."""
+    # water piccolo a sinistra
+    tx = cx - 230
+    E.rounded_rect(cr, tx - 150, base_y - 220, 300, 90, 40); cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    cr.move_to(tx - 80, base_y - 130); cr.line_to(tx - 60, base_y); cr.line_to(tx + 60, base_y); cr.line_to(tx + 80, base_y - 130); cr.close_path()
+    cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.stroke()
+    E.rounded_rect(cr, tx + 110, base_y - 520, 110, 300, 20); cr.set_source_rgb(0.97, 0.97, 0.99); cr.fill_preserve(); cr.stroke()
+    rnd = random.Random(2)
+    for i in range(2):
+        virus(cr, tx - 60 + i * 120, base_y - 280 + 10 * math.sin(t * 2 + i), r=22, t=t, alpha=0.9)
+    E.outlined_text(cr, "x1", tx - 30, base_y - 330, 60, fill=E.WHITE, lw=7)
+    # telefono grande a destra
+    px, py = cx + 220, base_y - 380
+    phone(cr, px, py, w=230, h=440, angle=0.08 * math.sin(t))
+    for i in range(int(20 * germs)):
+        x = px + rnd.uniform(-150, 150); y = py + rnd.uniform(-260, 260) + 8 * math.sin(t * 2 + i)
+        virus(cr, x, y, r=rnd.uniform(18, 30), t=t, alpha=0.95)
+    E.outlined_text(cr, "x10", px - 55, py - 270, 70, fill=(1.0, 0.45, 0.30), lw=8, alpha=min(1.0, germs * 1.3))
