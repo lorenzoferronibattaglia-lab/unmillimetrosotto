@@ -1,0 +1,82 @@
+{
+ "id": "90_lavatrice_notte",
+ "paragraphs": [
+  {
+   "text": "Avvii la lavatrice prima di andare a dormire, così di notte costa meno. Ma i vigili del fuoco di Londra dicono di non farlo mai.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "LAVATRICE",
+     "DI NOTTE"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "washer_night",
+     "smoke_at": "Ma"
+    },
+    "stamp": {
+     "text": "MAI DI NOTTE",
+     "at": "mai"
+    }
+   }
+  },
+  {
+   "text": "A Londra quasi un incendio al giorno parte da un grande elettrodomestico, e le lavatrici sono in testa. Di notte nessuno sente l'odore di bruciato, quindi il fuoco ha minuti di vantaggio. Ma basta farla partire quando sei sveglio, anche col timer al mattino presto.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "1 INCENDIO",
+     "AL GIORNO"
+    ],
+    "card": {
+     "main": "1 al giorno",
+     "sub": "incendi a Londra",
+     "at": "incendio"
+    },
+    "big": {
+     "text": "QUANDO SEI SVEGLIO",
+     "at": "sveglio",
+     "size": 88
+    },
+    "labels": [
+     {
+      "text": "LAVATRICI IN TESTA",
+      "at": "testa",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi fa partire la lavatrice e va a letto.",
+   "scene": {
+    "type": "end",
+    "line": "NON DI NOTTE",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Lavatrice accesa di notte mentre dormi 🌙🔥 La London Fire Brigade sconsiglia espressamente di far funzionare di notte lavatrici, lavastoviglie e asciugatrici: a Londra quasi un incendio al giorno coinvolge un grande elettrodomestico, e nel 2024 le lavatrici sono state la prima causa tra questi. Motori, resistenze e cablaggi possono guastarsi, e se dormi nessuno si accorge dei primi segnali (odore di bruciato, fumo).\n\nCapiamo il motivo: di notte (fascia F3) l'energia può costare meno. La soluzione non è rinunciare alla fascia, è non lasciarla andare senza nessuno sveglio in casa.\n\n• usa il timer per farla finire quando ti svegli\n• non lasciarla accesa quando esci\n• un rilevatore di fumo in casa costa pochi euro\n• odore di bruciato o rumori strani: staccala e chiama l'assistenza\n\nMandalo a chi fa partire la lavatrice e va a letto 👇\n\n#casa #sicurezza #lavatrice #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "London Fire Brigade: sconsigliamo di far funzionare di notte lavatrici, lavastoviglie e asciugatrici",
+   "url": "https://london-fire.gov.uk/incidents/2022/february/flat-fire-pinner"
+  },
+  {
+   "titolo": "London Fire Brigade: quasi un incendio al giorno a Londra coinvolge grandi elettrodomestici",
+   "url": "https://www.london-fire.gov.uk/incidents/2020/september/fire-at-chalet-bungalow-romford"
+  },
+  {
+   "titolo": "SW Londoner: dati LFB, le lavatrici prima causa di incendi da elettrodomestici nel 2024",
+   "url": "https://www.swlondoner.co.uk/?p=153953"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

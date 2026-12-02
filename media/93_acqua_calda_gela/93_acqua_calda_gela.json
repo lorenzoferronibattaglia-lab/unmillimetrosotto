@@ -1,0 +1,81 @@
+{
+ "id": "93_acqua_calda_gela",
+ "paragraphs": [
+  {
+   "text": "Devi fare il ghiaccio in fretta e metti nel freezer l'acqua fredda. Ma a volte l'acqua calda gela prima.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CALDA O FREDDA?",
+     "GELA PRIMA LA CALDA"
+    ],
+    "title_size": 88,
+    "prop": {
+     "appliance": "freezer_race"
+    },
+    "stamp": {
+     "text": "A VOLTE",
+     "at": "volte"
+    }
+   }
+  },
+  {
+   "text": "Se ne accorse nel 1963 un ragazzo della Tanzania, Erasto Mpemba, facendo il gelato. L'acqua calda evapora, quindi ne resta meno da gelare. Ma i fisici discutono ancora su quando succede davvero, e perché.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "EFFETTO",
+     "MPEMBA"
+    ],
+    "card": {
+     "main": "1963",
+     "sub": "Erasto Mpemba",
+     "at": "Tanzania"
+    },
+    "big": {
+     "text": "EVAPORA PRIMA",
+     "at": "evapora",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "NON SEMPRE",
+      "at": "discutono",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi non ci crederà mai.",
+   "scene": {
+    "type": "end",
+    "line": "EFFETTO MPEMBA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "L'acqua calda gela prima di quella fredda? 🧊🔥 A volte sì: si chiama effetto Mpemba, dal nome di Erasto Mpemba, lo studente della Tanzania che nel 1963 notò che il preparato per il gelato ancora caldo congelava prima di quello freddo. Lo avevano già osservato Aristotele, Francis Bacon e Cartesio.\n\nLe spiegazioni proposte sono diverse e non ancora del tutto chiarite: l'acqua calda evapora di più (quindi ne resta meno da gelare), ha meno gas disciolti, crea correnti interne diverse. E non succede sempre: dipende dal contenitore, dal freezer e dalle temperature di partenza, tanto che alcuni fisici dubitano che esista in condizioni controllate.\n\nMandalo a chi non ci crederà mai 👇\n\n#curiosità #fisica #scienza #perchéfacosì #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Post: l'effetto Mpemba, da Aristotele al gelato in Tanzania",
+   "url": "https://www.ilpost.it/2022/07/21/acqua-calda-congela-piu-velocemente-effetto-mpemba/"
+  },
+  {
+   "titolo": "Focus: Mpemba (1963), evaporazione, convezione e gas disciolti",
+   "url": "https://www.focus.it/education/academy/perche-l-acqua-calda-congela-prima-di-quella-fredda"
+  },
+  {
+   "titolo": "Everyeye: la complessità del fenomeno ha impedito di dire se esista davvero",
+   "url": "https://tech.everyeye.it/notizie/perche-acqua-calda-raffredda-acqua-fredda-462356.html"
+  }
+ ],
+ "hook_test": "perche_fa_cosi_header",
+ "theme": "cucina_notte"
+}
