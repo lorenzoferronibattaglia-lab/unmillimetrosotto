@@ -1118,6 +1118,26 @@
    "stato": "programmato",
    "vidiq_post_id": "fab6c957",
    "cta": "mandalo"
+  },
+  {
+   "id": "92_pasta_scaduta",
+   "publish": "2026-12-02T13:00+01:00",
+   "vidiq_post_id": "b34ca57f-ead8-4cb7-9c7f-9edb747c41c6"
+  },
+  {
+   "id": "91_scaldabagno_basso",
+   "publish": "2026-12-02T17:00+01:00",
+   "vidiq_post_id": "b812ab16-c7f4-492b-8c26-6765a8d1fcf8"
+  },
+  {
+   "id": "90_lavatrice_notte",
+   "publish": "2026-12-02T20:00+01:00",
+   "vidiq_post_id": "9d65bb0c-15f4-4780-8e00-e8e17c4d3cc7"
+  },
+  {
+   "id": "93_acqua_calda_gela",
+   "publish": "2026-12-02T22:30+01:00",
+   "vidiq_post_id": "329412f4-1948-44e0-af23-9575cc74e17c"
   }
  ],
  "lezioni": [
