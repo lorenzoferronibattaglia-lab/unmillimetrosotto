@@ -1,0 +1,83 @@
+{
+ "id": "92_pasta_scaduta",
+ "paragraphs": [
+  {
+   "text": "Trovi un pacco di pasta scaduto da un mese e lo butti. Ma se sopra c'è scritto preferibilmente, non è scaduto davvero.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "PASTA",
+     "SCADUTA"
+    ],
+    "title_size": 116,
+    "prop": {
+     "appliance": "pasta_tmc",
+     "save_at": "preferibilmente"
+    },
+    "stamp": {
+     "text": "NON BUTTARLA",
+     "at": "davvero"
+    }
+   }
+  },
+  {
+   "text": "Preferibilmente entro indica solo fino a quando sapore e consistenza restano al meglio. Quindi pasta e riso si possono cuocere anche mesi dopo. Ma da consumarsi entro, senza preferibilmente, è una scadenza vera: quella non si supera.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "PREFERIBILMENTE",
+     "≠ SCADUTO"
+    ],
+    "title_size": 84,
+    "card": {
+     "main": "qualità",
+     "sub": "non sicurezza",
+     "at": "sapore"
+    },
+    "big": {
+     "text": "ANCHE MESI DOPO",
+     "at": "mesi",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "\"ENTRO\" = SCADENZA VERA",
+      "at": "vera",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi butta tutto appena passa la data.",
+   "scene": {
+    "type": "end",
+    "line": "LEGGI BENE LA DATA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Pasta \"scaduta\": puoi ancora mangiarla 🍝 Sulle confezioni ci sono due diciture diverse. \"Da consumarsi preferibilmente entro\" è il termine minimo di conservazione (TMC): indica fino a quando il prodotto mantiene al meglio sapore, consistenza e aroma, non la sua sicurezza. Pasta secca e riso si possono cucinare anche mesi dopo, se la confezione è integra e senza farfalline. \"Da consumarsi entro\", senza \"preferibilmente\", è invece la data di scadenza vera, tipica di carne, pesce, latte fresco: quella non si supera.\n\nLa confusione tra le due diciture è una delle cause dello spreco alimentare in casa.\n\n• \"preferibilmente\": guarda, annusa, assaggia\n• \"entro\": dopo quella data si butta\n• pasta e riso integrali durano meno (i grassi irrancidiscono)\n\nMandalo a chi butta tutto appena passa la data 👇\n\n#casa #cucina #sprecoalimentare #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Altroconsumo: il TMC indica fino a quando il prodotto conserva le sue caratteristiche",
+   "url": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/speciali/alimenti-scadenze"
+  },
+  {
+   "titolo": "Regione Lombardia: dalla confusione tra scadenza e TMC nasce parte dello spreco domestico",
+   "url": "https://www.regione.lombardia.it/sanita/prevenzione-e-stili-di-vita/data-scadenza-tmc"
+  },
+  {
+   "titolo": "RSI: pasta e riso integrali solo pochi mesi dopo, i grassi si deteriorano",
+   "url": "https://www.rsi.ch/food/extra/%C3%88-scaduto-posso-ancora-mangiarlo--2220366.html"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

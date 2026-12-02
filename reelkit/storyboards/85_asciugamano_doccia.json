@@ -1,0 +1,81 @@
+{
+ "id": "85_asciugamano_doccia",
+ "paragraphs": [
+  {
+   "text": "Usi lo stesso asciugamano per una settimana, tanto esci pulito dalla doccia. Ma il consiglio è lavarlo ogni tre volte.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "STESSO ASCIUGAMANO",
+     "PER UNA SETTIMANA"
+    ],
+    "title_size": 84,
+    "prop": {
+     "appliance": "towel"
+    },
+    "stamp": {
+     "text": "OGNI 3 VOLTE",
+     "at": "tre"
+    }
+   }
+  },
+  {
+   "text": "Ogni volta che ti asciughi ci lasci pelle morta, sebo e acqua. Ma il problema è l'acqua: in bagno resta umido per ore, quindi i batteri crescono anche se eri pulito. Ma se lo stendi aperto e asciuga bene, regge qualche uso in più.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "SEMPRE",
+     "UMIDO"
+    ],
+    "card": {
+     "main": "pelle e sebo",
+     "sub": "+ acqua = batteri",
+     "at": "lasci"
+    },
+    "big": {
+     "text": "STENDILO APERTO",
+     "at": "stendi",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "UMIDO PER ORE",
+      "at": "ore",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi tiene l'asciugamano appallottolato sul termosifone.",
+   "scene": {
+    "type": "end",
+    "line": "STENDILO APERTO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Ogni quanto si lava l'asciugamano della doccia? 🛁 Non ci sono molti studi sul tema, ma c'è un certo consenso: l'asciugamano da doccia andrebbe lavato dopo circa tre utilizzi (3-5 secondo l'American Cleaning Institute). Ogni volta che ci asciughiamo ci lasciamo cellule della pelle, sebo e sudore; il vero problema però è l'umidità: un asciugamano appallottolato in un bagno senza finestra resta umido a lungo e lì batteri e muffe crescono.\n\n• lavalo ogni 3-5 utilizzi\n• stendilo aperto, non piegato o appallottolato\n• uno a testa, mai condiviso\n• lavaggio a 60 °C\n\nMandalo a chi tiene l'asciugamano appallottolato sul termosifone 👇\n\n#casa #bagno #bucato #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Post: consenso sul lavare l'asciugamano da doccia dopo tre utilizzi",
+   "url": "https://www.ilpost.it/2023/05/15/ogni-quanto-cambiare-asciugamani/"
+  },
+  {
+   "titolo": "Geopop: American Cleaning Institute, asciugamani dopo 3-5 utilizzi",
+   "url": "https://www.geopop.it/ogni-quanto-bisogna-lavare-lenzuola-e-asciugamani-le-frequenze-consigliate-e-rischi-per-ligiene/"
+  },
+  {
+   "titolo": "My Personal Trainer: asciugamano appallottolato in un bagno senza finestra resta umido",
+   "url": "https://www.my-personaltrainer.it/salute-benessere/asciugamani-usati-e-lasciati-in-bagno-l-abitudine-che-vanifica-la-pulizia-sotto-la-doccia.html"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

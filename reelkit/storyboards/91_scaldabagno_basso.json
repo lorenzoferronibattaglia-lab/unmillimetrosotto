@@ -1,0 +1,81 @@
+{
+ "id": "91_scaldabagno_basso",
+ "paragraphs": [
+  {
+   "text": "Abbassi lo scaldabagno a quaranta gradi per consumare meno. Ma è proprio la temperatura che piace alla legionella.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "SCALDABAGNO",
+     "A 40 GRADI"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "boiler"
+    },
+    "stamp": {
+     "text": "LEGIONELLA",
+     "at": "legionella"
+    }
+   }
+  },
+  {
+   "text": "Quel batterio si moltiplica tra venticinque e quarantacinque gradi, e lo respiri con il vapore della doccia. Sopra i cinquantacinque invece si ferma. Quindi il serbatoio va tenuto a sessanta, e l'acqua la abbassi al rubinetto.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "TRA 25",
+     "E 45 GRADI"
+    ],
+    "card": {
+     "main": "25–45 °C",
+     "sub": "si moltiplica",
+     "at": "moltiplica"
+    },
+    "big": {
+     "text": "SERBATOIO A 60 °C",
+     "at": "serbatoio",
+     "size": 96
+    },
+    "labels": [
+     {
+      "text": "SI RESPIRA COL VAPORE",
+      "at": "vapore",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha abbassato lo scaldabagno per risparmiare.",
+   "scene": {
+    "type": "end",
+    "line": "SERBATOIO A 60 °C",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Scaldabagno a 40 gradi per risparmiare 🚿⚠️ Sembra il gesto più logico, ma la legionella, il batterio della legionellosi (una forma di polmonite), si moltiplica nell'acqua stagnante tra 25 e 45 °C, proprio la fascia di uno scaldabagno regolato basso. Si prende respirando le goccioline d'acqua, per esempio il vapore della doccia, non bevendola. Sopra i 55 °C smette di moltiplicarsi.\n\nPer questo le indicazioni sanitarie (ATS, Ufficio federale della sanità svizzero, ECDC) chiedono acqua a circa 60 °C nel serbatoio. Per non scottarti, abbassi la temperatura dopo, con il miscelatore.\n\n• serbatoio tra 55 e 60 °C, o almeno un ciclo a 60 °C al giorno\n• temperatura regolata al rubinetto, non al boiler\n• decalcifica il soffione della doccia\n• dopo le vacanze: fai scorrere l'acqua calda qualche minuto\n\nMandalo a chi ha abbassato lo scaldabagno per risparmiare 👇\n\n#casa #scaldabagno #legionella #sicurezza #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Selectra: la legionella prospera tra 25 e 45 °C, sopra i 55 si arresta; serbatoio tra 55 e 60",
+   "url": "https://selectra.net/energia/attualita/acqua-50-gradi-rubinetto-termostato-scaldabagno"
+  },
+  {
+   "titolo": "ATS Brianza: nei riscaldatori domestici temperatura dell'acqua superiore a 60 °C",
+   "url": "https://www.ats-brianza.it/images/prevenzione%20e%20salute/Legionella_01_informazioni%20e%20istruzioni%20di%20base_DEF.pdf"
+  },
+  {
+   "titolo": "RSI: almeno 60 gradi al serbatoio e 55 nella rete",
+   "url": "https://www.rsi.ch/info/svizzera/Legionella-come-proteggersi-a-casa-e-in-vacanza--3933246.html"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

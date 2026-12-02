@@ -1,0 +1,81 @@
+{
+ "id": "82_jeans_lavati",
+ "paragraphs": [
+  {
+   "text": "Lavi i jeans dopo averli messi due o tre volte. Ma uno studente li ha portati quindici mesi senza lavarli, e li hanno analizzati.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "LAVI I JEANS",
+     "DOPO 3 VOLTE"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "jeans"
+    },
+    "stamp": {
+     "text": "15 MESI",
+     "at": "quindici"
+    }
+   }
+  },
+  {
+   "text": "Una professoressa ha contato i batteri: quasi gli stessi di un paio lavato da due settimane, e niente di pericoloso. Quindi lavarli così spesso li rovina e basta. Ma l'odore, prima o poi, arriva.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "15 MESI",
+     "SENZA LAVARLI"
+    ],
+    "card": {
+     "main": "batteri",
+     "sub": "come dopo 2 settimane",
+     "at": "contato"
+    },
+    "big": {
+     "text": "QUASI UGUALI",
+     "at": "stessi",
+     "size": 110
+    },
+    "labels": [
+     {
+      "text": "NIENTE DI PERICOLOSO",
+      "at": "pericoloso",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi lava i jeans dopo ogni uscita.",
+   "scene": {
+    "type": "end",
+    "line": "LAVALI MENO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Quante volte vanno lavati i jeans? 👖 All'Università dell'Alberta (Canada) lo studente Josh Le ha indossato gli stessi jeans per 15 mesi senza lavarli. La professoressa di scienze tessili Rachel McQueen ha analizzato i batteri: la carica era simile a quella dello stesso paio lavato e indossato per 13 giorni, e non c'era nulla di pericoloso per la salute. Il problema vero è stato l'odore.\n\nOnestà: è un esperimento su una sola persona, non uno studio clinico. Però lavare spesso i jeans li scolorisce e li sfibra prima, e anche il CEO di Levi's ha detto di non metterli in lavatrice.\n\n• lavali quando sono sporchi o puzzano, non per abitudine\n• al rovescio, acqua fredda\n• tra un lavaggio e l'altro: all'aria\n\nMandalo a chi lava i jeans dopo ogni uscita 👇\n\n#casa #bucato #jeans #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "CBC: University of Alberta, Josh Le, 15 mesi, carica batterica simile prima e dopo il lavaggio",
+   "url": "https://amp.cbc.ca/lite/story/1.1014258"
+  },
+  {
+   "titolo": "Global News: nessun batterio dannoso nei jeans non lavati per 15 mesi",
+   "url": "https://globalnews.ca/news/107083/no-harmful-bacteria-found-in-jeans-not-washed-for-15-months-study/"
+  },
+  {
+   "titolo": "Focus: il problema più grosso è l'odore",
+   "url": "https://www.focus.it/cultura/curiosita/che-cosa-succede-se-non-si-lavano-i-jeans-per-un-anno"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

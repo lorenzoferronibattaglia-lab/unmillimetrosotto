@@ -2886,3 +2886,98 @@ def phone_vs_toilet(cr, cx, base_y, t=0.0, germs=1.0):
         x = px + rnd.uniform(-150, 150); y = py + rnd.uniform(-260, 260) + 8 * math.sin(t * 2 + i)
         virus(cr, x, y, r=rnd.uniform(18, 30), t=t, alpha=0.95)
     E.outlined_text(cr, "x10", px - 55, py - 270, 70, fill=(1.0, 0.45, 0.30), lw=8, alpha=min(1.0, germs * 1.3))
+
+
+def washer_night(cr, cx, base_y, t=0.0, smoke=1.0):
+    """Lavatrice che gira di notte (luna, stanza buia), fumo che esce dal retro e letto con zzz."""
+    # finestra con luna
+    E.rounded_rect(cr, 120, base_y - 1000, 260, 220, 20); cr.set_source_rgb(0.08, 0.10, 0.22); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.circle(cr, 250, base_y - 890, 55, (0.98, 0.94, 0.70), lw=0)
+    E.circle(cr, 275, base_y - 905, 50, (0.08, 0.10, 0.22), lw=0)
+    washing_machine(cr, cx + 60, base_y - 560, t=t, w=480, h=540, spin=1.0, display="23:30")
+    # fumo dal retro
+    rnd = random.Random(3)
+    for i in range(int(10 * smoke)):
+        ph = (t * 0.45 + i / 10) % 1.0
+        x = cx + 280 + 40 * math.sin(t + i) + 60 * ph; y = base_y - 520 - 420 * ph
+        E.circle(cr, x, y, 22 + 40 * ph, (0.45, 0.45, 0.50), lw=0, alpha=0.65 * (1 - ph) * smoke)
+    # zzz
+    for k in range(3):
+        ph = (t * 0.5 + k / 3) % 1.0
+        E.outlined_text(cr, "z", 230 + 40 * k, base_y - 650 - 90 * ph - 40 * k, 50 + 14 * k, fill=E.WHITE, lw=6, alpha=1 - ph)
+
+
+def boiler_legionella(cr, cx, base_y, t=0.0, temp=40.0, bugs=1.0):
+    """Scaldabagno a muro con termostato: a 40 °C batteri che si moltiplicano, a 60 °C spariscono."""
+    bx, top = cx - 80, base_y - 980
+    E.rounded_rect(cr, bx - 170, top, 340, 620, 160); cr.set_source_rgb(0.95, 0.96, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # finestra interna con acqua
+    E.rounded_rect(cr, bx - 110, top + 120, 220, 380, 90); cr.set_source_rgba(0.55, 0.78, 0.98, 0.9); cr.fill()
+    rnd = random.Random(8)
+    n = int(14 * bugs * max(0.0, min(1.0, (60 - temp) / 20)))
+    for i in range(n):
+        x = bx + rnd.uniform(-80, 80); y = top + 180 + rnd.uniform(0, 280) + 8 * math.sin(t * 2 + i)
+        cr.save(); cr.translate(x, y); cr.rotate(rnd.uniform(0, 3))
+        E.rounded_rect(cr, -22, -9, 44, 18, 9); cr.set_source_rgb(0.95, 0.45, 0.35); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(3); cr.stroke(); cr.restore()
+    # tubi e doccia con vapore
+    cr.move_to(bx, top + 620); cr.line_to(bx, base_y - 200); cr.line_to(cx + 260, base_y - 200); cr.line_to(cx + 260, base_y - 620)
+    cr.set_source_rgb(0.60, 0.62, 0.68); cr.set_line_width(16); cr.stroke()
+    E.circle(cr, cx + 260, base_y - 640, 40, (0.75, 0.77, 0.82), lw=6)
+    for i in range(5):
+        ph = (t * 0.6 + i / 5) % 1.0
+        E.circle(cr, cx + 230 + 60 * math.sin(i + t), base_y - 600 + 200 * ph, 18 + 20 * ph, (0.85, 0.90, 0.98), lw=0, alpha=0.6 * (1 - ph))
+    # display temperatura
+    col = (0.40, 0.75, 1.0) if temp < 55 else (1.0, 0.55, 0.30)
+    E.rounded_rect(cr, bx - 90, top + 30, 180, 80, 18); cr.set_source_rgb(0.12, 0.13, 0.16); cr.fill()
+    E.outlined_text(cr, f"{temp:.0f} °C", bx, top + 92, 58, fill=col, lw=0)
+
+
+def pasta_expired(cr, cx, base_y, t=0.0, saved=0.0):
+    """Pacco di pasta con data passata: sta per finire nel cestino, poi torna indietro (salvato)."""
+    bin_x = cx + 260
+    # cestino
+    cr.move_to(bin_x - 120, base_y - 300); cr.line_to(bin_x - 95, base_y); cr.line_to(bin_x + 95, base_y); cr.line_to(bin_x + 120, base_y - 300); cr.close_path()
+    cr.set_source_rgb(0.55, 0.58, 0.64); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, bin_x - 140, base_y - 330, 280, 40, 12); cr.set_source_rgb(0.45, 0.48, 0.54); cr.fill_preserve(); cr.stroke()
+    # pacco: va verso il cestino, poi torna a sinistra
+    k = 0.5 + 0.5 * math.sin(t * 1.6) if saved < 0.5 else 0.0
+    px = E.lerp(cx - 230, bin_x - 160, k * (1 - saved)); py = base_y - 520 - 60 * math.sin(math.pi * k)
+    cr.save(); cr.translate(px, py); cr.rotate(0.25 * k)
+    E.rounded_rect(cr, -150, -230, 300, 400, 26); cr.set_source_rgb(0.20, 0.42, 0.82); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, -110, -170, 220, 150, 70); cr.set_source_rgb(1.0, 0.96, 0.80); cr.fill()
+    for j in range(5):
+        cr.move_to(-80 + j * 40, -150); cr.line_to(-70 + j * 40, -40)
+        cr.set_source_rgb(0.92, 0.78, 0.40); cr.set_line_width(10); cr.stroke()
+    E.outlined_text(cr, "PASTA", 0, 40, 56, fill=E.WHITE, lw=0)
+    E.rounded_rect(cr, -130, 80, 260, 70, 10); cr.set_source_rgb(1, 1, 1); cr.fill()
+    E.outlined_text(cr, "pref. entro 10/2026", 0, 128, 24, fill=E.INK, lw=0)
+    cr.restore()
+    if saved > 0.05:
+        E.outlined_text(cr, "OK!", cx - 230, base_y - 820, 90, fill=(0.40, 0.85, 0.45), lw=9, alpha=saved)
+
+
+def freezer_race(cr, cx, base_y, t=0.0, prog=1.0):
+    """Due bicchieri nel freezer: caldo (vapore) e freddo; il caldo si ghiaccia per primo."""
+    fx, top = cx, base_y - 900
+    E.rounded_rect(cr, fx - 380, top, 760, 760, 40); cr.set_source_rgb(0.85, 0.93, 1.0); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    for i in range(8):
+        ph = (t * 0.3 + i / 8) % 1.0
+        E.circle(cr, fx - 340 + i * 95, top + 40 + 40 * ph, 6, (1, 1, 1), lw=0, alpha=0.8 * (1 - ph))
+    for side, hot in ((-1, True), (1, False)):
+        gx = fx + side * 180; gy = top + 640
+        frozen = E.clamp((prog - (0.0 if hot else 0.35)) / 0.6)
+        liquid = (E.lerp(0.98, 0.80, frozen), E.lerp(0.60, 0.92, frozen), E.lerp(0.45, 1.0, frozen)) if hot else (0.55, E.lerp(0.78, 0.92, frozen), 1.0)
+        glass_of(cr, gx, gy, liquid=liquid, fill=0.7, t=t, scale=1.2)
+        if hot and frozen < 0.6:
+            for i in range(4):
+                ph = (t * 0.7 + i / 4) % 1.0
+                cr.move_to(gx - 40 + i * 25, gy - 330 - 120 * ph); cr.curve_to(gx - 55 + i * 25, gy - 360 - 120 * ph, gx - 25 + i * 25, gy - 390 - 120 * ph, gx - 40 + i * 25, gy - 420 - 120 * ph)
+                cr.set_source_rgba(1, 1, 1, 0.8 * (1 - ph) * (1 - frozen)); cr.set_line_width(6); cr.stroke()
+        E.outlined_text(cr, "CALDA" if hot else "FREDDA", gx, gy + 70, 46, fill=(1.0, 0.55, 0.30) if hot else (0.40, 0.75, 1.0), lw=7)
+        if frozen > 0.95:
+            E.outlined_text(cr, "❄", gx, gy - 380, 80, fill=E.WHITE, lw=0)

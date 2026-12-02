@@ -1,0 +1,82 @@
+{
+ "id": "86_farfalline_farina",
+ "paragraphs": [
+  {
+   "text": "Apri la farina e trovi le farfalline. Pensi che sia andata a male. Ma le uova erano già nel pacco quando l'hai comprato.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "FARFALLINE",
+     "NELLA FARINA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "flour",
+     "eggs_at": "uova"
+    },
+    "stamp": {
+     "text": "GIÀ DENTRO",
+     "at": "già"
+    }
+   }
+  },
+  {
+   "text": "Sono uova quasi invisibili, e ogni femmina ne depone fino a trecento. Col caldo si schiudono, quindi l'infestazione parte da un solo pacco. Ma se metti la farina nuova in freezer per due giorni, le uova muoiono.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "UOVA",
+     "INVISIBILI"
+    ],
+    "card": {
+     "main": "300 uova",
+     "sub": "per ogni femmina",
+     "at": "femmina"
+    },
+    "big": {
+     "text": "2 GIORNI IN FREEZER",
+     "at": "freezer",
+     "size": 86
+    },
+    "labels": [
+     {
+      "text": "DA UN SOLO PACCO",
+      "at": "solo",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha appena buttato mezza dispensa.",
+   "scene": {
+    "type": "end",
+    "line": "FREEZER 48 ORE",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Farfalline nella farina 🦋 Non nascono da una farina andata a male: le uova della tarma del cibo (Plodia interpunctella), quasi invisibili a occhio nudo, possono essere già presenti nelle confezioni di cibi secchi quando le compri. Una femmina può deporre fino a 300 uova alla volta; col caldo si schiudono e le larve passano da un pacco all'altro. Sono innocue, ma la confezione va buttata.\n\n• farina, pasta, frutta secca appena comprate: 48 ore in freezer\n• poi in barattoli di vetro ermetici, mai il sacchetto aperto\n• se le vedi: svuota la dispensa, aspirapolvere negli angoli, pulisci con aceto\n• filamenti tipo ragnatela nella farina = larve già sviluppate\n\nMandalo a chi ha appena buttato mezza dispensa 👇\n\n#casa #cucina #dispensa #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Fatto Alimentare: le uova possono essere già presenti nelle confezioni di cibi secchi",
+   "url": "https://ilfattoalimentare.it/?p=147165"
+  },
+  {
+   "titolo": "Il Post: Plodia interpunctella, una femmina può fare fino a 300 uova alla volta",
+   "url": "https://www.ilpost.it/2020/03/23/liberarsi-tarme-del-cibo-farfalline/"
+  },
+  {
+   "titolo": "GreenMe: prodotti nuovi in freezer per 48 ore, le uova non sopravvivono",
+   "url": "https://www.greenme.it/?p=1225812"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

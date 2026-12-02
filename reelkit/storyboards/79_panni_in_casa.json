@@ -1,0 +1,81 @@
+{
+ "id": "79_panni_in_casa",
+ "paragraphs": [
+  {
+   "text": "D'inverno stendi i panni in casa, sullo stendino vicino al termosifone. Ma quel bucato butta nell'aria due litri d'acqua.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "STENDI I PANNI",
+     "IN CASA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "rack"
+    },
+    "stamp": {
+     "text": "2 LITRI",
+     "at": "litri"
+    }
+   }
+  },
+  {
+   "text": "L'hanno misurato in un'università scozzese: un carico normale cede all'aria fino a due litri e mezzo, quasi tutto nelle prime quattro ore. Ma l'acqua non sparisce: si posa sui vetri e sui muri freddi, quindi arriva la muffa.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "UN CARICO",
+     "DI BUCATO"
+    ],
+    "card": {
+     "main": "2,5 litri",
+     "sub": "d'acqua nell'aria",
+     "at": "carico"
+    },
+    "big": {
+     "text": "MUFFA",
+     "at": "quindi",
+     "size": 130
+    },
+    "labels": [
+     {
+      "text": "88% NELLE PRIME 4 ORE",
+      "at": "quattro",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha lo stendino in camera da letto.",
+   "scene": {
+    "type": "end",
+    "line": "NON IN CAMERA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Stendere i panni in casa d'inverno 🧺💧 Nelle prove di laboratorio della Glasgow Caledonian University (studio coordinato dalla Glasgow School of Art), un normale carico di lavatrice (4-5 kg asciutto) ha ceduto all'aria fino a 2-2,5 litri d'acqua, circa l'88% nelle prime quattro ore. Quell'acqua non sparisce: condensa sulle superfici più fredde (vetri, pareti esterne, dietro i mobili) e lì può crescere la muffa.\n\nStendere in casa non è pericoloso di per sé: il problema è quando l'umidità resta alta a lungo.\n\n• non stendere in camera da letto\n• centrifuga alta: meno acqua nei panni\n• stanza con la porta chiusa e la finestra aperta, o un deumidificatore\n• arieggia spalancando per 5-10 minuti\n\nMandalo a chi ha lo stendino in camera da letto 👇\n\n#casa #bucato #muffa #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "GreenMe: Glasgow Caledonian University, un carico libera fino a 2,5 litri, 88% nelle prime 4 ore",
+   "url": "https://www.greenme.it/?p=1440395"
+  },
+  {
+   "titolo": "Altroconsumo: stendere in casa non è pericoloso di per sé, il problema è l'umidità prolungata",
+   "url": "https://www.altroconsumo.it/salute/cura-della-persona/speciali/asciugare-i-panni-in-casa"
+  },
+  {
+   "titolo": "Idealista: niente stendino in camera da letto",
+   "url": "https://www.idealista.it/news/node/415835"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

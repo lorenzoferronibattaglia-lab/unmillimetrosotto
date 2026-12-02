@@ -1,0 +1,82 @@
+{
+ "id": "81_caricabatterie_presa",
+ "paragraphs": [
+  {
+   "text": "Stacchi sempre il caricabatterie dalla presa, perché se resta attaccato consuma. Ma uno di quelli nuovi, senza telefono, non consuma quasi niente.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CARICABATTERIE",
+     "NELLA PRESA"
+    ],
+    "title_size": 96,
+    "prop": {
+     "appliance": "charger"
+    },
+    "stamp": {
+     "text": "QUASI ZERO",
+     "at": "niente",
+     "color": "green"
+    }
+   }
+  },
+  {
+   "text": "Dal 2020 una legge europea gli vieta di superare un decimo di watt a vuoto, quindi in un anno costa meno di un euro. Ma un vecchio alimentatore del portatile può arrivare a tredici euro l'anno.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "0,1 WATT",
+     "PER LEGGE"
+    ],
+    "card": {
+     "main": "0,1 watt",
+     "sub": "massimo a vuoto",
+     "at": "legge"
+    },
+    "big": {
+     "text": "MENO DI 1 € L'ANNO",
+     "at": "costa",
+     "size": 88
+    },
+    "labels": [
+     {
+      "text": "VECCHI: FINO A 13 €",
+      "at": "tredici",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "E tu lo stacchi ogni volta? Scrivilo nei commenti.",
+   "scene": {
+    "type": "end",
+    "line": "TU LO STACCHI?",
+    "follow_at": "commenti",
+    "stamp": "COMMENTA!"
+   }
+  }
+ ],
+ "caption": "Caricabatterie lasciato nella presa senza telefono 🔌 Dal 1° aprile 2020 il regolamento europeo di ecodesign (UE) 2019/1782 impone agli alimentatori un consumo a vuoto bassissimo: un caricabatterie recente senza telefono collegato non può superare 0,1 watt. In un anno sono meno di 1 kWh: pochi centesimi, comunque meno di un euro.\n\nDiverso il discorso per i vecchi alimentatori: quello di un portatile datato può perdere fino a 4 watt a vuoto, circa 13 euro l'anno. Anche i caricatori wireless consumano di più a vuoto rispetto a quelli a cavo.\n\n• caricabatterie recente e freddo al tatto: puoi lasciarlo\n• vecchio, caldo o di marca sconosciuta: staccalo\n• tanti alimentatori insieme: una ciabatta con interruttore\n\nE tu lo stacchi ogni volta? Scrivilo nei commenti 👇\n\n#casa #bolletta #risparmio #veroofalso #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Selectra: Regolamento UE 2019/1782, max 0,1 W a vuoto dal 1° aprile 2020",
+   "url": "https://selectra.net/energia/attualita/caricabatterie-attaccato-senza-telefono-quanto-consuma"
+  },
+  {
+   "titolo": "InvestireOggi: vecchio caricatore laptop fino a 4 W, circa 13 euro l'anno",
+   "url": "https://www.investireoggi.it/caricabatterie-attaccato-presa-consuma-costo-bolletta/"
+  },
+  {
+   "titolo": "TuttoAndroid: costo di un singolo caricabatterie collegato meno di 1 euro l'anno",
+   "url": "https://www.tuttoandroid.net/news/2026/06/29/caricabatterie-sempre-collegati-presa-corrente-1160168/"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

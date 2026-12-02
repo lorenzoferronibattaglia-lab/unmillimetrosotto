@@ -1,0 +1,82 @@
+{
+ "id": "84_doccia_ogni_giorno",
+ "paragraphs": [
+  {
+   "text": "Fai la doccia ogni giorno, perché sennò non ti senti pulito. Ma secondo Harvard, alla maggior parte delle persone ne bastano due o tre a settimana.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "DOCCIA",
+     "OGNI GIORNO"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "shower_week",
+     "cut_at": "bastano"
+    },
+    "stamp": {
+     "text": "2-3 A SETTIMANA",
+     "at": "settimana"
+    }
+   }
+  },
+  {
+   "text": "Acqua calda e bagnoschiuma tolgono gli oli che proteggono la pelle, quindi si secca e prude. Ma non è nemmeno dannosa: in uno studio su quattrocento persone con l'eczema, lavarsi ogni giorno non ha cambiato niente.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "LA PELLE",
+     "SI SECCA"
+    ],
+    "card": {
+     "main": "oli naturali",
+     "sub": "via con acqua calda",
+     "at": "tolgono"
+    },
+    "big": {
+     "text": "NON È DANNOSA",
+     "at": "dannosa",
+     "size": 104
+    },
+    "labels": [
+     {
+      "text": "STUDIO SU 438 PERSONE",
+      "at": "quattrocento",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi fa due docce al giorno.",
+   "scene": {
+    "type": "end",
+    "line": "DOCCE PIÙ CORTE",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Doccia tutti i giorni: serve davvero? 🚿 Robert Shmerling della Harvard Medical School lo riassume così: lavarsi ogni giorno sì, fare una doccia completa ogni giorno non necessariamente. Per la maggior parte delle persone due o tre docce a settimana vanno bene; acqua calda e detergenti aggressivi portano via gli oli naturali e possono seccare la pelle.\n\nOnestà: non è nemmeno dannosa. Uno studio randomizzato su 438 persone con eczema non ha trovato differenze nei sintomi tra chi si lavava ogni giorno e chi meno spesso. Conta di più come la fai.\n\n• docce corte e non troppo calde\n• sapone solo dove serve (ascelle, inguine, piedi)\n• dopo sport o sudore, la doccia ci sta sempre\n\nMandalo a chi fa due docce al giorno 👇\n\n#casa #doccia #pelle #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Fanpage: Harvard Health, due-tre docce a settimana vanno bene per la maggior parte delle persone",
+   "url": "https://www.fanpage.it/innovazione/scienze/quanto-spesso-dovresti-fare-la-doccia-e-cosa-succede-se-ci-laviamo-troppo-o-troppo-poco"
+  },
+  {
+   "titolo": "Futura Sciences: Shmerling (Harvard) — lavarsi ogni giorno sì, doccia completa non necessariamente",
+   "url": "https://www.futura-sciences.com/it/?p=24011"
+  },
+  {
+   "titolo": "Internazionale: studio randomizzato su 438 pazienti con eczema, nessuna differenza",
+   "url": "https://www.internazionale.it/magazine/2025/05/08/la-doccia-tutti-i-giorni-secca-la-pelle"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

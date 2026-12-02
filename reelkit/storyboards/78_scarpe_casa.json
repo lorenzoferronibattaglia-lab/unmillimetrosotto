@@ -1,0 +1,82 @@
+{
+ "id": "78_scarpe_casa",
+ "paragraphs": [
+  {
+   "text": "Entri in casa con le scarpe? Allora cammini su questo.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title_delay": 1.4,
+    "title": [
+     "SCARPE",
+     "IN CASA?"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "shoes"
+    },
+    "stamp": {
+     "text": "421.000",
+     "at": "questo"
+    }
+   }
+  },
+  {
+   "text": "Un microbiologo dell'Università dell'Arizona ha contato in media quattrocentoventunomila batteri sotto le suole dopo due settimane, quasi sempre di origine fecale. Quindi le scarpe restano all'ingresso. Soprattutto se in casa c'è un bambino che gattona.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "SOTTO",
+     "LE SUOLE"
+    ],
+    "card": {
+     "main": "421.000",
+     "sub": "batteri per scarpa",
+     "at": "quattrocentoventunomila"
+    },
+    "big": {
+     "text": "RESTANO FUORI",
+     "at": "ingresso",
+     "size": 104
+    },
+    "labels": [
+     {
+      "text": "96% DI ORIGINE FECALE",
+      "at": "fecale",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Tu le togli o no? Scrivilo nei commenti.",
+   "scene": {
+    "type": "end",
+    "line": "TU LE TOGLI?",
+    "follow_at": "commenti",
+    "stamp": "COMMENTA!"
+   }
+  }
+ ],
+ "caption": "Scarpe in casa: sì o no? 👟 Il microbiologo Charles Gerba (Università dell'Arizona) ha fatto indossare scarpe nuove a 10 persone per due settimane: sulle suole ha trovato in media 421.000 batteri (contro 2.887 all'interno della scarpa). Nel 96% dei campioni c'erano batteri coliformi, indicatori di contaminazione fecale.\n\nOnestà: lo studio è piccolo e per un adulto sano il rischio reale è basso. Ma con le suole entrano anche polveri, residui di asfalto e pesticidi, e chi passa il tempo a terra (bambini piccoli, animali) è più esposto.\n\n• lascia le scarpe all'ingresso\n• uno zerbino aiuta\n• pavimenti puliti dove gioca chi gattona\n\nTu le togli o no? Scrivilo qui sotto 👇\n\n#casa #pulizia #igiene #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Post: l'unica ricerca è quella del 2008 di Charles Gerba (Univ. Arizona)",
+   "url": "https://www.ilpost.it/2019/09/01/scarpe-casa-batteri/"
+  },
+  {
+   "titolo": "NostroFiglio: 10 persone, 2 settimane, 421.000 batteri fuori contro 2.887 dentro",
+   "url": "https://www.nostrofiglio.it/bambino/salute/piedi-nudi-bambini"
+  },
+  {
+   "titolo": "Focus: E. coli nel 96% delle scarpe, Sexton (Univ. Arizona)",
+   "url": "https://www.focus.it/scienza/salute/e-necessario-togliere-le-scarpe-entrando-in-casa"
+  }
+ ],
+ "hook_test": "primo_secondo_dinamico",
+ "theme": "cucina_notte"
+}

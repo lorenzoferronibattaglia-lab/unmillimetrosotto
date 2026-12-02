@@ -1,0 +1,81 @@
+{
+ "id": "89_telefono_water",
+ "paragraphs": [
+  {
+   "text": "Il water lo pulisci ogni settimana, il telefono quasi mai. Ma secondo un microbiologo americano, sul telefono ci sono dieci volte i batteri della tavoletta.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "TELEFONO",
+     "PIÙ SPORCO DEL WATER"
+    ],
+    "title_size": 90,
+    "prop": {
+     "appliance": "phone_wc"
+    },
+    "stamp": {
+     "text": "10 VOLTE",
+     "at": "dieci"
+    }
+   }
+  },
+  {
+   "text": "Lo porti ovunque, anche in bagno, e lo tocchi con le mani sporche. Quindi i germi restano lì, anche dopo che ti sei lavato le mani. Ma basta un panno con un po' d'alcol una volta a settimana.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "MANI LAVATE,",
+     "TELEFONO NO"
+    ],
+    "card": {
+     "main": "in bagno",
+     "sub": "lo portiamo ovunque",
+     "at": "ovunque"
+    },
+    "big": {
+     "text": "PANNO + ALCOL",
+     "at": "alcol",
+     "size": 104
+    },
+    "labels": [
+     {
+      "text": "UNA VOLTA A SETTIMANA",
+      "at": "volta",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "E tu, quante volte l'hai pulito questo mese? Scrivi il numero.",
+   "scene": {
+    "type": "end",
+    "line": "SCRIVI IL NUMERO",
+    "follow_at": "numero",
+    "stamp": "COMMENTA!"
+   }
+  }
+ ],
+ "caption": "Il telefono è più sporco del water? 📱🚽 Il microbiologo Charles Gerba (Università dell'Arizona) sostiene che i cellulari portano dieci volte più batteri della maggior parte delle tavolette del WC: il water lo puliamo spesso, il telefono quasi mai, e lo tocchiamo decine di volte al giorno, anche in bagno. I germi restano sullo schermo anche dopo che ci siamo lavati le mani.\n\nOnestà: è un confronto molto citato, ma non esistono studi che misurino direttamente telefono e tavoletta nelle stesse condizioni. Che il telefono sia tra gli oggetti più contaminati che usiamo, invece, è confermato da più ricerche.\n\n• panno in microfibra con un po' d'alcol isopropilico, una volta a settimana\n• niente telefono in bagno\n• mai spruzzare direttamente sul telefono: controlla le indicazioni del produttore\n\nE tu, quante volte l'hai pulito questo mese? Scrivi il numero 👇\n\n#casa #igiene #telefono #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "GreenMe: Charles Gerba, cellulari con dieci volte più batteri dei sedili del wc",
+   "url": "https://www.greenme.it/casa-e-giardino/pulizie-ecologiche/questi-5-oggetti-che-tocchi-ogni-giorno-sono-piu-sporchi-del-wc-ma-ci-dimentichiamo-sempre-di-pulirli/"
+  },
+  {
+   "titolo": "Geopop: non esistono studi diretti di comparazione con il water",
+   "url": "https://www.geopop.it/e-vero-che-gli-smartphone-sono-tra-gli-oggetti-piu-sporchi-che-usiamo-ogni-giorno-si-ecco-quali-sono-i-batteri-piu-presenti/"
+  },
+  {
+   "titolo": "Phys.org: Gerba, come pulire il telefono (alcol isopropilico, microfibra)",
+   "url": "https://phys.org/news/2019-03-smartphone-dirtier-toilet.pdf"
+  }
+ ],
+ "hook_test": "cta_scrivi_numero",
+ "theme": "cucina_notte"
+}

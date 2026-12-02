@@ -1,0 +1,81 @@
+{
+ "id": "80_finestra_socchiusa",
+ "paragraphs": [
+  {
+   "text": "D'inverno lasci la finestra socchiusa tutto il giorno, per cambiare aria senza gelare. Ma così perdi più calore, e l'aria la cambi meno.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "FINESTRA SOCCHIUSA",
+     "TUTTO IL GIORNO"
+    ],
+    "title_size": 88,
+    "prop": {
+     "appliance": "tilt"
+    },
+    "stamp": {
+     "text": "SPRECO",
+     "at": "perdi"
+    }
+   }
+  },
+  {
+   "text": "Uno spiraglio aperto per ore raffredda i muri, quindi intorno alla finestra si forma condensa. Ma se la spalanchi per cinque minuti l'aria si cambia tutta, e perdi dieci volte meno calore.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "5 MINUTI",
+     "SPALANCATA"
+    ],
+    "card": {
+     "main": "10 volte",
+     "sub": "meno calore perso",
+     "at": "raffredda"
+    },
+    "big": {
+     "text": "SPALANCA 5 MINUTI",
+     "at": "spalanchi",
+     "size": 92
+    },
+    "labels": [
+     {
+      "text": "CONDENSA SUI MURI",
+      "at": "condensa",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "E tu la lasci socchiusa o la spalanchi? Scrivilo nei commenti.",
+   "scene": {
+    "type": "end",
+    "line": "SOCCHIUSA O APERTA?",
+    "follow_at": "commenti",
+    "stamp": "COMMENTA!"
+   }
+  }
+ ],
+ "caption": "Finestra socchiusa tutto il giorno d'inverno 🪟❄️ Lasciare un'anta accostata o a vasistas per ore fa uscire calore in continuo, cambia l'aria lentamente e raffredda i muri intorno alla finestra, dove poi si forma condensa. Il Ministero dell'Ambiente e ENEA consigliano invece di spalancare per pochi minuti: l'aria si rinnova in blocco e i muri, che restano caldi, riscaldano subito l'aria nuova.\n\nQuanto conta? Secondo un calcolo di Selectra (stanza di 10 m², 12 °C di differenza), 5 minuti a finestra spalancata disperdono circa 0,1 kWh al giorno, una finestra socchiusa per 8 ore circa 1 kWh: dieci volte tanto. È una stima, non una misura di laboratorio.\n\n• spalanca 5-10 minuti, 2-3 volte al giorno\n• abbassa il termosifone mentre arieggi\n• se puoi, apri due finestre opposte: bastano 2-3 minuti\n\nE tu la lasci socchiusa o la spalanchi? Scrivilo nei commenti 👇\n\n#casa #inverno #riscaldamento #risparmio #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Selectra: spalancata 5 minuti 0,1 kWh/giorno vs socchiusa 8 ore 1 kWh/giorno (calcolo interno)",
+   "url": "https://selectra.net/energia/attualita/arieggiare-inverno-finestra-socchiusa-errore"
+  },
+  {
+   "titolo": "DiLei: MASE, aprire completamente per pochi minuti invece di lasciare socchiuso per ore",
+   "url": "https://dilei.it/salute/quanto-tempo-tenere-aperte-finestre-in-inverno-benefici-salute-bolletta/2904312/"
+  },
+  {
+   "titolo": "Edilizia.com: l'anta inclinata per ore disperde calore e raffredda il contorno della finestra",
+   "url": "https://www.edilizia.com/?p=102116"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}
