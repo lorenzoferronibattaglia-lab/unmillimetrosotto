@@ -1138,6 +1138,26 @@
    "id": "93_acqua_calda_gela",
    "publish": "2026-12-02T22:30+01:00",
    "vidiq_post_id": "329412f4-1948-44e0-af23-9575cc74e17c"
+  },
+  {
+   "id": "96_carne_ricongelata",
+   "publish": "2026-12-03T11:00+01:00",
+   "vidiq_post_id": "4ba9e1d2-fc7b-4182-beb4-50af2ce2c52e"
+  },
+  {
+   "id": "97_termostato_25",
+   "publish": "2026-12-03T14:00+01:00",
+   "vidiq_post_id": "9d58e472-e4e6-447b-8a1c-fb4a9ec7116d"
+  },
+  {
+   "id": "94_monopattino_carica",
+   "publish": "2026-12-03T18:00+01:00",
+   "vidiq_post_id": "2a953214-01a6-4c94-92f4-3a05d131b7fc"
+  },
+  {
+   "id": "95_cioccolato_bianco",
+   "publish": "2026-12-03T21:00+01:00",
+   "vidiq_post_id": "1dcfc421-76fd-4767-acbb-0cc02aa547f5"
   }
  ],
  "lezioni": [
