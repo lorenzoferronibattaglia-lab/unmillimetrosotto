@@ -2981,3 +2981,132 @@ def freezer_race(cr, cx, base_y, t=0.0, prog=1.0):
         E.outlined_text(cr, "CALDA" if hot else "FREDDA", gx, gy + 70, 46, fill=(1.0, 0.55, 0.30) if hot else (0.40, 0.75, 1.0), lw=7)
         if frozen > 0.95:
             E.outlined_text(cr, "❄", gx, gy - 380, 80, fill=E.WHITE, lw=0)
+
+
+def ebike_charge(cr, cx, base_y, t=0.0, fire=0.0):
+    """Monopattino in carica di notte accanto alla porta: batteria che sale, poi fumo e fiamme che bloccano l'uscita."""
+    # finestra con luna
+    E.rounded_rect(cr, 90, base_y - 1000, 230, 200, 20); cr.set_source_rgb(0.08, 0.10, 0.22); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.circle(cr, 205, base_y - 900, 50, (0.98, 0.94, 0.70), lw=0)
+    E.circle(cr, 228, base_y - 914, 45, (0.08, 0.10, 0.22), lw=0)
+    # porta d'uscita
+    dx = cx + 250
+    E.rounded_rect(cr, dx - 130, base_y - 820, 260, 820, 14); cr.set_source_rgb(0.62, 0.42, 0.26); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    E.circle(cr, dx - 90, base_y - 400, 16, E.YELLOW, lw=4)
+    E.outlined_text(cr, "USCITA", dx, base_y - 860, 44, fill=(0.40, 0.85, 0.45), lw=7)
+    # presa e cavo
+    sx, sy = cx - 420, base_y - 300
+    E.rounded_rect(cr, sx - 35, sy - 45, 70, 90, 12); cr.set_source_rgb(0.95, 0.95, 0.95); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    # monopattino
+    mx = cx - 120
+    for wx in (mx - 220, mx + 200):
+        E.circle(cr, wx, base_y - 70, 68, (0.18, 0.18, 0.20), lw=7)
+        E.circle(cr, wx, base_y - 70, 26, E.STEEL, lw=4)
+    E.rounded_rect(cr, mx - 230, base_y - 140, 420, 50, 22); cr.set_source_rgb(0.25, 0.27, 0.32); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    cr.move_to(mx + 190, base_y - 120); cr.line_to(mx + 120, base_y - 720); cr.set_source_rgb(0.25, 0.27, 0.32); cr.set_line_width(26); cr.stroke()
+    cr.move_to(mx + 40, base_y - 720); cr.line_to(mx + 200, base_y - 720); cr.set_line_width(22); cr.stroke()
+    # batteria con livello
+    bx, by = mx - 40, base_y - 330
+    E.rounded_rect(cr, bx - 110, by - 70, 220, 140, 18); cr.set_source_rgb(0.15, 0.16, 0.19); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    lvl = 0.35 + 0.65 * ((t * 0.25) % 1.0) if fire < 0.1 else 1.0
+    E.rounded_rect(cr, bx - 90, by - 45, 180 * lvl, 90, 10)
+    cr.set_source_rgb(*((0.40, 0.85, 0.45) if fire < 0.3 else (0.95, 0.35, 0.25))); cr.fill()
+    cr.move_to(sx, sy + 45); cr.curve_to(sx + 40, base_y - 60, bx - 200, base_y - 60, bx - 110, by)
+    cr.set_source_rgb(0.12, 0.12, 0.14); cr.set_line_width(9); cr.stroke()
+    # fumo e fiamme verso la porta
+    if fire > 0.02:
+        for i in range(12):
+            ph = (t * 0.5 + i / 12) % 1.0
+            x = bx + 40 * math.sin(t * 1.3 + i) + 330 * ph * (i % 2); y = by - 60 - 600 * ph
+            E.circle(cr, x, y, 30 + 60 * ph, (0.30, 0.30, 0.34), lw=0, alpha=0.7 * (1 - ph) * fire)
+        for i in range(6):
+            fl = 0.6 + 0.4 * math.sin(t * 9 + i * 1.7)
+            fx = bx - 90 + i * 36; h = (90 + 60 * fl) * fire
+            cr.move_to(fx - 26, by - 60); cr.curve_to(fx - 30, by - 60 - h * 0.6, fx, by - 60 - h, fx, by - 60 - h)
+            cr.curve_to(fx, by - 60 - h, fx + 30, by - 60 - h * 0.6, fx + 26, by - 60); cr.close_path()
+            cr.set_source_rgba(1.0, 0.55 + 0.2 * (i % 2), 0.15, 0.9 * fire); cr.fill()
+    # zzz
+    for k in range(3):
+        ph = (t * 0.5 + k / 3) % 1.0
+        E.outlined_text(cr, "z", 420 + 40 * k, base_y - 900 - 90 * ph - 40 * k, 50 + 14 * k, fill=E.WHITE, lw=6, alpha=1 - ph)
+
+
+def chocolate_bloom(cr, cx, base_y, t=0.0, bloom=1.0, ok=0.0):
+    """Tavoletta di cioccolato che si copre di patina bianca (burro di cacao), poi OK: si mangia."""
+    w, h = 640, 420
+    x0, y0 = cx - w / 2, base_y - 700
+    # incarto aperto
+    E.rounded_rect(cr, x0 - 40, y0 + 120, w + 80, h, 20); cr.set_source_rgb(0.85, 0.20, 0.25); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.rounded_rect(cr, x0 - 20, y0 + 100, w + 40, h, 16); cr.set_source_rgb(0.86, 0.86, 0.88); cr.fill()
+    cr.save(); cr.translate(0, 8 * math.sin(t * 1.5))
+    E.rounded_rect(cr, x0, y0, w, h, 22); cr.set_source_rgb(0.36, 0.20, 0.12); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    cols, rows = 4, 3
+    for i in range(cols):
+        for j in range(rows):
+            qx = x0 + 20 + i * (w - 40) / cols; qy = y0 + 20 + j * (h - 40) / rows
+            E.rounded_rect(cr, qx + 6, qy + 6, (w - 40) / cols - 12, (h - 40) / rows - 12, 12)
+            cr.set_source_rgb(0.45, 0.27, 0.16); cr.fill()
+    rnd = random.Random(5)
+    for k in range(40):
+        px = x0 + rnd.uniform(30, w - 30); py = y0 + rnd.uniform(30, h - 30)
+        E.circle(cr, px, py, rnd.uniform(12, 34), (0.93, 0.90, 0.86), lw=0, alpha=0.75 * E.clamp(bloom * 1.4 - rnd.random() * 0.4))
+    cr.restore()
+    if bloom > 0.5:
+        E.outlined_text(cr, "BURRO DI CACAO", cx, y0 - 50, 54, fill=E.YELLOW, lw=8, alpha=E.clamp((bloom - 0.5) * 2))
+    if ok > 0.05:
+        E.outlined_text(cr, "SI MANGIA", cx, y0 + h + 230, 84, fill=(0.40, 0.85, 0.45), lw=9, alpha=ok)
+
+
+def meat_refreeze(cr, cx, base_y, t=0.0, prog=1.0):
+    """Vaschetta di carne che dal frigo torna nel freezer (scongelata in frigo -> si può ricongelare)."""
+    top = base_y - 1000
+    # frigo a sinistra, freezer a destra
+    for fx, label, col in ((cx - 230, "FRIGO", (0.85, 0.93, 1.0)), (cx + 230, "FREEZER", (0.70, 0.86, 1.0))):
+        E.rounded_rect(cr, fx - 190, top + 120, 380, 760, 34); cr.set_source_rgb(0.95, 0.96, 0.98); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+        E.rounded_rect(cr, fx - 150, top + 200, 300, 560, 20); cr.set_source_rgb(*col); cr.fill()
+        E.outlined_text(cr, label, fx, top + 80, 56, fill=E.WHITE, lw=8)
+    for i in range(6):
+        ph = (t * 0.4 + i / 6) % 1.0
+        E.outlined_text(cr, "*", cx + 140 + i * 30, top + 260 + 400 * ph, 44, fill=E.WHITE, lw=0, alpha=0.8 * (1 - ph))
+    k = E.ease(E.clamp(prog))
+    mx = E.lerp(cx - 230, cx + 230, k); my = top + 560 - 260 * math.sin(math.pi * k)
+    cr.save(); cr.translate(mx, my)
+    E.rounded_rect(cr, -120, -60, 240, 120, 18); cr.set_source_rgb(0.98, 0.98, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    cr.save(); cr.scale(1.0, 0.6); E.circle(cr, -30, 0, 70, (0.86, 0.36, 0.38), lw=5); E.circle(cr, 45, 10, 60, (0.90, 0.42, 0.44), lw=5); cr.restore()
+    if k > 0.9:
+        cr.set_source_rgba(0.85, 0.95, 1.0, 0.55); E.rounded_rect(cr, -120, -60, 240, 120, 18); cr.fill()
+    cr.restore()
+    if k > 0.95:
+        E.outlined_text(cr, "OK", cx + 230, top + 400, 100, fill=(0.40, 0.85, 0.45), lw=10)
+
+
+def thermostat_race(cr, cx, base_y, t=0.0, setp=20.0, prog=1.0):
+    """Termostato impostato a 20 o 25: il termometro della stanza sale alla stessa velocità."""
+    top = base_y - 980
+    # termostato rotondo
+    tx, ty = cx - 230, top + 220
+    E.circle(cr, tx, ty, 170, (0.95, 0.96, 0.98), lw=8)
+    E.circle(cr, tx, ty, 132, (0.12, 0.13, 0.16), lw=0)
+    ang = math.radians(E.lerp(-220, 40, (setp - 15) / 15))
+    cr.arc(tx, ty, 152, math.radians(-220), ang); cr.set_source_rgb(1.0, 0.55, 0.30); cr.set_line_width(16); cr.stroke()
+    E.outlined_text(cr, f"{setp:.0f}°", tx, ty + 32, 92, fill=(1.0, 0.55, 0.30) if setp > 21 else (0.40, 0.75, 1.0), lw=0)
+    # termometro stanza che sale lento a velocità fissa
+    th_x, th_top, th_bot = cx + 280, top + 80, top + 760
+    E.rounded_rect(cr, th_x - 50, th_top, 100, th_bot - th_top, 50); cr.set_source_rgb(0.95, 0.96, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    E.circle(cr, th_x, th_bot + 30, 80, (0.95, 0.35, 0.25), lw=7)
+    room = E.lerp(15, 20, E.clamp(prog))
+    hgt = (th_bot - th_top - 60) * (room - 10) / 20
+    E.rounded_rect(cr, th_x - 26, th_bot - hgt, 52, hgt + 20, 26); cr.set_source_rgb(0.95, 0.35, 0.25); cr.fill()
+    E.outlined_text(cr, f"{room:.0f}°", th_x, th_top - 30, 64, fill=E.WHITE, lw=8)
+    # termosifone con calore costante
+    radiator(cr, cx - 160, top + 560, t=t, w=440, h=300, heat=1.0)

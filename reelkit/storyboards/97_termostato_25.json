@@ -1,0 +1,82 @@
+{
+ "id": "97_termostato_25",
+ "paragraphs": [
+  {
+   "text": "Torni a casa al freddo e metti il termostato a venticinque, così si scalda prima. Ma la caldaia scalda alla stessa velocità anche a venti.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "TERMOSTATO",
+     "A 25°"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "thermo"
+    },
+    "stamp": {
+     "text": "NON FA PRIMA",
+     "at": "velocità"
+    }
+   }
+  },
+  {
+   "text": "Il termostato non decide quanto in fretta, decide solo quando spegnere. Quindi a venticinque la caldaia resta accesa più a lungo e superi la temperatura che volevi. Ma in un sondaggio inglese più della metà lo alza comunque.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "52%",
+     "LO ALZA"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "52%",
+     "sub": "crede che scaldi prima",
+     "at": "metà"
+    },
+    "big": {
+     "text": "SOLO PIÙ A LUNGO",
+     "at": "lungo",
+     "size": 92
+    },
+    "labels": [
+     {
+      "text": "DECIDE QUANDO SPEGNERE",
+      "at": "spegnere",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 54
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi appena entra mette il termostato al massimo.",
+   "scene": {
+    "type": "end",
+    "line": "IMPOSTA E ASPETTA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Termostato a 25 per scaldare prima? 🌡️ Non funziona. Nella maggior parte degli impianti il termostato ambiente non regola la velocità: dice solo alla caldaia quando spegnersi. A 20 o a 25 i termosifoni scaldano allo stesso modo; a 25 la caldaia resta accesa più a lungo e la casa supera la temperatura che volevi davvero, consumando di più.\n\nEppure è un'abitudine diffusa: in un sondaggio Uswitch nel Regno Unito il 52% delle persone era convinto che alzare il termostato scaldasse la casa più in fretta.\n\n• imposta la temperatura che vuoi (18-20 °C) e aspetta\n• usa la programmazione per trovare la casa calda al rientro\n• ogni grado in più pesa sulla bolletta\n\nMandalo a chi appena entra mette il termostato al massimo 👇\n\n#casa #riscaldamento #risparmio #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Which?: alzare il termostato non scalda casa più in fretta",
+   "url": "https://www.which.co.uk/news/2021/02/six-heating-and-boiler-tips-for-cold-winter-weather/"
+  },
+  {
+   "titolo": "Uswitch: il 52% crede che alzare il termostato scaldi più in fretta",
+   "url": "https://www.uswitch.com/media-centre/2015/11/11-million-brits-to-overheat-homes-above-summer-temperature-of-barcelona/"
+  },
+  {
+   "titolo": "EDF Energy: la caldaia scalda sempre alla stessa velocità",
+   "url": "https://www.edfenergy.com/energywise/ways-to-save-energy-at-home-facts-and-fiction"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

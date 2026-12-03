@@ -1,0 +1,79 @@
+{
+ "id": "94_monopattino_carica",
+ "paragraphs": [
+  {
+   "text": "Metti in carica il monopattino e vai a dormire. Ma a Londra, nel 2025, bici elettriche e monopattini hanno fatto duecentosei incendi.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "MONOPATTINO",
+     "IN CARICA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "ebike",
+     "fire_at": "Ma"
+    },
+    "stamp": {
+     "text": "206 INCENDI",
+     "at": "incendi"
+    }
+   }
+  },
+  {
+   "text": "È un record: diciassette al mese. Quindi i vigili del fuoco dicono di non caricarlo mai mentre dormi. Ma soprattutto mai vicino alla porta: se prende fuoco, ti blocca l'uscita.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "17",
+     "AL MESE"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "206 nel 2025",
+     "sub": "record a Londra",
+     "at": "record"
+    },
+    "big": {
+     "text": "MAI MENTRE DORMI",
+     "at": "dormi",
+     "size": 92
+    },
+    "labels": [
+     {
+      "text": "LONTANO DALLA PORTA",
+      "at": "porta",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi carica il monopattino in corridoio.",
+   "scene": {
+    "type": "end",
+    "line": "CARICALO DA SVEGLIO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Monopattino o bici elettrica in carica di notte 🛴🔥 Nel 2025 la London Fire Brigade è intervenuta su 206 incendi di e-bike e monopattini elettrici, il numero più alto mai registrato: in media 17 al mese. La causa è quasi sempre la batteria al litio, spesso di prodotti economici comprati online, di seconda mano o modificati, o caricata con un caricatore non originale.\n\nI vigili del fuoco di Londra consigliano di non caricarli mai incustoditi o mentre si dorme, e di tenerli lontani dalle vie di fuga: un incendio di batteria al litio è violento e fa molto fumo, e se parte in corridoio blocca l'unica uscita.\n\n• caricalo quando sei sveglio e in casa\n• staccalo appena è carico\n• solo caricatore originale\n• mai in corridoio o davanti alla porta\n\nI dati sono di Londra; in Italia non c'è una statistica nazionale equivalente, ma le batterie sono le stesse.\n\nMandalo a chi carica il monopattino in corridoio 👇\n\n#casa #sicurezza #monopattino #ebike #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "London Fire Brigade: record di 206 incendi di e-bike e monopattini a Londra nel 2025",
+   "url": "https://www.london-fire.gov.uk/news/2026-news/january/record-number-of-e-bike-and-e-scooter-fires-across-london-in-2025-as-brigade-calls-for-regulation-to-be-introduced"
+  },
+  {
+   "titolo": "London Fire Brigade: non caricare mai e-bike o monopattini incustoditi o mentre dormi",
+   "url": "https://www.london-fire.gov.uk/incidents/2025/december/flat-fire-haggerston"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

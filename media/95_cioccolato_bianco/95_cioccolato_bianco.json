@@ -1,0 +1,83 @@
+{
+ "id": "95_cioccolato_bianco",
+ "paragraphs": [
+  {
+   "text": "Trovi il cioccolato con una patina bianca e lo butti. Ma non è muffa: è burro di cacao.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CIOCCOLATO",
+     "BIANCO"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "choco",
+     "ok_at": "cacao"
+    },
+    "stamp": {
+     "text": "NON BUTTARLO",
+     "at": "cacao"
+    }
+   }
+  },
+  {
+   "text": "Il seme di cacao è grasso per circa la metà. Con il caldo quel grasso si scioglie e sale in superficie, quindi quando si raffredda diventa bianco. Ma si mangia tranquillamente: cambia solo un po' la consistenza.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "50%",
+     "È GRASSO"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "metà",
+     "sub": "del cacao è grasso",
+     "at": "grasso"
+    },
+    "big": {
+     "text": "SI MANGIA",
+     "at": "mangia",
+     "size": 110
+    },
+    "labels": [
+     {
+      "text": "SALE IN SUPERFICIE",
+      "at": "superficie",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi butta il cioccolato del calendario dell'avvento.",
+   "scene": {
+    "type": "end",
+    "line": "NON È MUFFA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Cioccolato con la patina bianca: si butta? 🍫 No. Si chiama \"fioritura\" (bloom). Il seme di cacao è per circa metà grasso, il burro di cacao: con il caldo o con gli sbalzi di temperatura si scioglie in parte, migra verso la superficie e lì si ricristallizza in uno strato biancastro. C'è anche una fioritura da zucchero, dovuta all'umidità (per esempio passando dal frigo all'aria): la superficie diventa secca e un po' granulosa.\n\nIn entrambi i casi il cioccolato non è scaduto e si può mangiare: cambiano solo lucentezza e consistenza. Se lo sciogli per un dolce, la differenza sparisce.\n\n• conservalo tra 14 e 18 °C, al buio, non in frigo\n• macchie verdi, pelose o odore strano: quella è muffa, si butta\n• cioccolato al latte e ripieni hanno una scadenza: controllala\n\nMandalo a chi butta il cioccolato del calendario dell'avvento 👇\n\n#cioccolato #cucina #curiosità #perchéfacosì #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Wikipedia: Chocolate bloom (fioritura grassa e zuccherina, non limita la conservazione)",
+   "url": "https://en.wikipedia.org/wiki/Chocolate_bloom"
+  },
+  {
+   "titolo": "Il Fatto Alimentare: temperatura ideale 14-18 °C, il frigo favorisce la patina",
+   "url": "https://ilfattoalimentare.it/?p=247770"
+  },
+  {
+   "titolo": "Geopop: il cioccolato con la patina bianca è sicuro da mangiare",
+   "url": "https://www.geopop.it/se-il-cioccolato-delluovo-di-pasqua-forma-una-patina-bianca-non-e-andato-a-male-perche-diventa-bianco/"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

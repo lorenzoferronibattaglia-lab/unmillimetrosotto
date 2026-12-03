@@ -1,0 +1,79 @@
+{
+ "id": "96_carne_ricongelata",
+ "paragraphs": [
+  {
+   "text": "Scongeli la carne, cambi programma e la butti, perché non si ricongela. Ma per il dipartimento dell'agricoltura americano è un mito.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CARNE",
+     "RICONGELATA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "meat_refreeze",
+     "move_at": "Ma"
+    },
+    "stamp": {
+     "text": "È UN MITO",
+     "at": "mito"
+    }
+   }
+  },
+  {
+   "text": "Se l'hai scongelata in frigo, puoi ricongelarla anche cruda. Perde solo un po' d'acqua, quindi è un po' meno succosa. Ma se è rimasta fuori dal frigo più di due ore, quella non si ricongela.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "2 ORE",
+     "FUORI = NO"
+    ],
+    "title_size": 104,
+    "card": {
+     "main": "in frigo",
+     "sub": "si può ricongelare",
+     "at": "ricongelarla"
+    },
+    "big": {
+     "text": "MAX 2 ORE FUORI",
+     "at": "ore",
+     "size": 92
+    },
+    "labels": [
+     {
+      "text": "UN PO' MENO SUCCOSA",
+      "at": "succosa",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi butta la carne per paura.",
+   "scene": {
+    "type": "end",
+    "line": "SCONGELA IN FRIGO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Carne scongelata: si può ricongelare? 🥩❄️ Sì, se l'hai scongelata in frigorifero. Secondo il Dipartimento dell'Agricoltura degli Stati Uniti (USDA, Food Safety and Inspection Service) la carne, il pollame e il pesce crudi scongelati in frigo si possono ricongelare anche senza cuocerli. Si perde un po' di qualità, perché con lo scongelamento esce acqua e la carne resta meno succosa, ma non è un problema di sicurezza.\n\nLa regola che conta è come l'hai scongelata. Se è rimasta a temperatura ambiente più di due ore (un'ora sopra i 32 °C), o se l'hai scongelata in acqua o nel microonde, va cotta subito e non ricongelata da cruda.\n\n• scongela sempre in frigo\n• ricongelala entro 1-2 giorni (macinato, pollo, pesce)\n• carne cotta da congelata: si può congelare di nuovo\n\nLe indicazioni sono quelle dell'USDA; sulle confezioni in Italia trovi spesso \"non ricongelare\", che vale per il prodotto scongelato fuori dal frigo.\n\nMandalo a chi butta la carne per paura 👇\n\n#cucina #casa #sprecoalimentare #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "USDA (via University of Nebraska–Lincoln): scongelata in frigo si può ricongelare senza cuocere",
+   "url": "https://food.unl.edu/safety/safe-to-refreeze"
+  },
+  {
+   "titolo": "CSPI: intervista a una specialista USDA sul ricongelamento",
+   "url": "https://www.cspinet.org:443/daily/food-safety/can-you-refreeze-thawed-meat"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}
