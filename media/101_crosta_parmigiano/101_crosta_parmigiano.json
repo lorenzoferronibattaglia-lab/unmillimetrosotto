@@ -1,0 +1,79 @@
+{
+ "id": "101_crosta_parmigiano",
+ "paragraphs": [
+  {
+   "text": "Finisci il parmigiano e butti la crosta. Ma è formaggio stagionato almeno dodici mesi, senza cere né conservanti.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CROSTA DEL",
+     "PARMIGIANO"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "parmesan",
+     "save_at": "Ma"
+    },
+    "stamp": {
+     "text": "NON BUTTARLA",
+     "at": "conservanti"
+    }
+   }
+  },
+  {
+   "text": "Quindi si mangia: la raschi, la lavi e la cuoci nel minestrone. Ma non vale per tutti i formaggi: alcune croste sono trattate e vanno tolte.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "12 MESI",
+     "DI STAGIONATURA"
+    ],
+    "title_size": 96,
+    "card": {
+     "main": "0",
+     "sub": "cere o conservanti",
+     "at": "mangia"
+    },
+    "big": {
+     "text": "NEL MINESTRONE",
+     "at": "minestrone",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "NON TUTTE LE CROSTE",
+      "at": "formaggi",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi butta la crosta del parmigiano.",
+   "scene": {
+    "type": "end",
+    "line": "RASCHIA E CUOCI",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "La crosta del Parmigiano si mangia? 🧀 Sì. La crosta del Parmigiano Reggiano (e del Grana Padano) non è trattata con cere, conservanti o coloranti: è lo strato esterno del formaggio che si indurisce durante la stagionatura, che per il Parmigiano dura almeno 12 mesi. Per questo è commestibile.\n\nPrima di usarla raschia la superficie con un coltello e sciacquala: sopra ci sono i marchi impressi e la polvere della stagionatura. Poi:\n• nel minestrone o nel brodo, e alla fine la tagli a pezzetti\n• abbrustolita in padella o al microonde\n• nel ragù durante la cottura\n\nAttenzione: non vale per tutti i formaggi. Molte croste (paraffina, cera, plastica o con additivi come il natamicina E235) non si mangiano: guarda l'etichetta, che deve indicarlo.\n\nMandalo a chi butta la crosta del parmigiano 👇\n\n#cucina #parmigiano #sprecoalimentare #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Il Fatto Alimentare: le croste di Parmigiano Reggiano e Grana Padano sono edibili, non trattate",
+   "url": "https://ilfattoalimentare.it/formaggi-crosta-edibile-non-edibile.html"
+  },
+  {
+   "titolo": "Disciplinare Parmigiano Reggiano: stagionatura minima 12 mesi",
+   "url": "https://backend.parmigianoreggiano.com/uploads/Disciplinare_in_vigore_dal_30_03_18_ce1eca01d4.pdf"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

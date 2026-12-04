@@ -1,0 +1,83 @@
+{
+ "id": "100_prolunga_arrotolata",
+ "paragraphs": [
+  {
+   "text": "Attacchi la stufetta alla prolunga e la lasci arrotolata. Ma arrotolata regge meno della metà.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "PROLUNGA",
+     "ARROTOLATA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "reel",
+     "heat_at": "Ma"
+    },
+    "stamp": {
+     "text": "METÀ POTENZA",
+     "at": "metà"
+    }
+   }
+  },
+  {
+   "text": "Su molte c'è scritto: millecinquecento watt avvolta, oltre tremila svolta. Ma una stufetta ne chiede duemila, quindi il cavo scalda e la plastica può fondere. Quindi srotolala tutta, anche se ti serve un metro.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "1.500 W",
+     "AVVOLTA"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "1.500 W",
+     "sub": "avvolta · 3.200 W svolta",
+     "at": "millecinquecento"
+    },
+    "big": {
+     "text": "SROTOLALA TUTTA",
+     "at": "srotolala",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "STUFETTA: 2.000 W",
+      "at": "duemila",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi usa la prolunga ancora arrotolata.",
+   "scene": {
+    "type": "end",
+    "line": "SROTOLALA TUTTA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Prolunga avvolgibile lasciata arrotolata 🔌🔥 Sugli avvolgicavo è stampata la potenza massima in due versioni: a cavo avvolto e a cavo svolto. Su un modello domestico Vimar, per esempio, sono 1.500 W avvolto e 3.200 W svolto; su altri il cavo avvolto regge anche solo 1.000 W. Il motivo: quando passa corrente il cavo si scalda, e se è arrotolato il calore resta intrappolato tra le spire invece di disperdersi. L'autorità irlandese per la sicurezza sul lavoro e Electrical Safety First avvertono che così la guaina può fondere e prendere fuoco.\n\nUna stufetta elettrica, un phon o un forno portatile consumano spesso 2.000 W: con il cavo avvolto si va oltre il limite.\n\n• srotola sempre tutto il cavo\n• leggi i watt sull'etichetta dell'avvolgicavo\n• niente stufette su prolunghe e ciabatte, meglio la presa a muro\n\nMandalo a chi usa la prolunga ancora arrotolata 👇\n\n#casa #sicurezza #elettricità #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Vimar: avvolgicavo domestico 1500 W avvolto, 3200 W svolto",
+   "url": "https://www.vimar.com/it/it/catalog/product/download-pdf/code/0P32714?type=.pdf"
+  },
+  {
+   "titolo": "HSA Irlanda: pericolo degli avvolgicavo lasciati arrotolati",
+   "url": "https://hsa.ie/eng/Safety_Alerts/2014/Electric_Cable_Reel_Alert"
+  },
+  {
+   "titolo": "Electrical Safety First (via Tom's Guide): srotolare sempre del tutto gli avvolgicavo",
+   "url": "https://www.tomsguide.com/home/stop-overloading-your-extension-cords-experts-warn-its-a-serious-safety-risk"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

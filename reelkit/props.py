@@ -3110,3 +3110,131 @@ def thermostat_race(cr, cx, base_y, t=0.0, setp=20.0, prog=1.0):
     E.outlined_text(cr, f"{room:.0f}°", th_x, th_top - 30, 64, fill=E.WHITE, lw=8)
     # termosifone con calore costante
     radiator(cr, cx - 160, top + 560, t=t, w=440, h=300, heat=1.0)
+
+
+def candle_curtain(cr, cx, base_y, t=0.0, fire=0.0, gap=0.0):
+    """Candele accese su un mobile vicino a una tenda: la tenda prende fuoco; con gap>0 compare la distanza 30 cm."""
+    # tenda a destra
+    tx = cx + 120 + 120 * gap
+    for i in range(5):
+        x = tx + i * 60
+        cr.move_to(x, base_y - 1000); cr.curve_to(x + 30, base_y - 700, x - 20, base_y - 400, x + 10, base_y - 120)
+        cr.line_to(x + 60, base_y - 120); cr.curve_to(x + 30, base_y - 400, x + 80, base_y - 700, x + 60, base_y - 1000); cr.close_path()
+        cr.set_source_rgb(0.78, 0.30, 0.34) if i % 2 == 0 else cr.set_source_rgb(0.70, 0.25, 0.30)
+        cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    # mobile
+    E.rounded_rect(cr, cx - 420, base_y - 360, 560, 360, 18); cr.set_source_rgb(0.55, 0.38, 0.24); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    # candele
+    for k, (x, h) in enumerate(((cx - 300, 220), (cx - 150, 300), (cx + 20, 180))):
+        E.rounded_rect(cr, x - 40, base_y - 360 - h, 80, h, 12); cr.set_source_rgb(0.98, 0.95, 0.88); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+        fl = 1 + 0.12 * math.sin(t * 8 + k)
+        fy = base_y - 360 - h
+        cr.move_to(x, fy - 90 * fl); cr.curve_to(x + 30, fy - 40, x + 22, fy, x, fy); cr.curve_to(x - 22, fy, x - 30, fy - 40, x, fy - 90 * fl)
+        cr.set_source_rgb(1.0, 0.75, 0.20); cr.fill()
+    # fuoco sulla tenda
+    if fire > 0.02:
+        for i in range(7):
+            fl = 0.6 + 0.4 * math.sin(t * 9 + i * 1.3)
+            fx = tx + 20 + i * 40; h = (200 + 160 * fl) * fire
+            cr.move_to(fx - 30, base_y - 420); cr.curve_to(fx - 35, base_y - 420 - h * 0.6, fx, base_y - 420 - h, fx, base_y - 420 - h)
+            cr.curve_to(fx, base_y - 420 - h, fx + 35, base_y - 420 - h * 0.6, fx + 30, base_y - 420); cr.close_path()
+            cr.set_source_rgba(1.0, 0.50 + 0.25 * (i % 2), 0.12, 0.92 * fire); cr.fill()
+    if gap > 0.05:
+        y = base_y - 760
+        cr.move_to(cx + 30, y); cr.line_to(tx, y); cr.set_source_rgba(*E.YELLOW, gap); cr.set_line_width(8); cr.stroke()
+        E.outlined_text(cr, "30 cm", (cx + 30 + tx) / 2, y - 30, 60, fill=E.YELLOW, lw=8, alpha=gap)
+
+
+def co_room(cr, cx, base_y, t=0.0, gas=1.0, detector=0.0):
+    """Stanza con finestra chiusa e braciere/stufa: nuvola di CO invisibile (resa tratteggiata) che sale; rilevatore che suona."""
+    # finestra chiusa
+    E.rounded_rect(cr, cx + 160, base_y - 860, 280, 300, 16); cr.set_source_rgb(0.08, 0.10, 0.22); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    cr.move_to(cx + 300, base_y - 860); cr.line_to(cx + 300, base_y - 560); cr.stroke()
+    E.outlined_text(cr, "CHIUSA", cx + 300, base_y - 500, 44, fill=E.RED, lw=7)
+    # braciere
+    bx = cx - 160
+    cr.move_to(bx - 200, base_y - 260); cr.line_to(bx + 200, base_y - 260); cr.line_to(bx + 140, base_y - 120); cr.line_to(bx - 140, base_y - 120); cr.close_path()
+    cr.set_source_rgb(0.35, 0.33, 0.32); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    for lx in (bx - 110, bx + 110):
+        cr.move_to(lx, base_y - 120); cr.line_to(lx + (-30 if lx < bx else 30), base_y); cr.set_line_width(14); cr.stroke()
+    for i in range(9):
+        E.circle(cr, bx - 150 + i * 38, base_y - 270, 24, (0.95, 0.35 + 0.1 * math.sin(t * 5 + i), 0.15), lw=3)
+    # nuvola CO
+    rnd = random.Random(11)
+    for i in range(int(18 * gas)):
+        ph = (t * 0.18 + i / 18) % 1.0
+        x = bx + rnd.uniform(-200, 500) + 40 * math.sin(t + i); y = base_y - 320 - 650 * ph
+        cr.save(); cr.set_dash([10, 10]); E.circle(cr, x, y, 40 + 30 * rnd.random(), (0.75, 0.78, 0.85), lw=0, alpha=0.0)
+        cr.arc(x, y, 40 + 30 * rnd.random(), 0, 2 * math.pi); cr.set_source_rgba(0.80, 0.84, 0.92, 0.55 * gas * (1 - ph)); cr.set_line_width(4); cr.stroke(); cr.restore()
+    E.outlined_text(cr, "CO", bx + 120, base_y - 700, 90, fill=(0.80, 0.84, 0.92), lw=8, alpha=0.5 + 0.5 * gas)
+    # rilevatore
+    if detector > 0.02:
+        dx, dy = cx + 300, base_y - 330
+        E.rounded_rect(cr, dx - 90, dy - 60, 180, 120, 20); cr.set_source_rgba(0.97, 0.97, 0.97, detector); cr.fill_preserve()
+        cr.set_source_rgba(*E.INK, detector); cr.set_line_width(6); cr.stroke()
+        blink = 1.0 if int(t * 3) % 2 == 0 else 0.3
+        E.circle(cr, dx, dy, 26, (0.95, 0.25, 0.25), lw=4, alpha=detector * blink)
+        for r in (110, 150):
+            cr.arc(dx, dy, r, -0.6, 0.6); cr.set_source_rgba(0.95, 0.25, 0.25, 0.7 * detector * blink); cr.set_line_width(7); cr.stroke()
+
+
+def cable_reel(cr, cx, base_y, t=0.0, heat=1.0, unwound=0.0):
+    """Avvolgicavo ancora arrotolato con stufetta attaccata: il cavo diventa rosso; poi srotolato e freddo."""
+    rx, ry = cx - 200, base_y - 380
+    hot = heat * (1 - unwound)
+    # tamburo
+    E.circle(cr, rx, ry, 230, (0.95, 0.75, 0.15), lw=8)
+    for r in range(200, 80, -18):
+        cr.arc(rx, ry, r, 0, 2 * math.pi)
+        cr.set_source_rgb(E.lerp(0.15, 0.95, hot), E.lerp(0.15, 0.25, hot), E.lerp(0.17, 0.15, hot)); cr.set_line_width(14 if unwound < 0.5 else 4); cr.stroke()
+    E.circle(cr, rx, ry, 70, (0.35, 0.37, 0.42), lw=6)
+    # prese sul tamburo
+    E.outlined_text(cr, f"{1500 if unwound < 0.5 else 3200} W max", rx, ry - 260, 52, fill=E.WHITE, lw=8)
+    # stufetta
+    sx = cx + 260
+    E.rounded_rect(cr, sx - 150, base_y - 520, 300, 420, 30); cr.set_source_rgb(0.92, 0.93, 0.95); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    for j in range(5):
+        cr.move_to(sx - 100, base_y - 460 + j * 60); cr.line_to(sx + 100, base_y - 460 + j * 60)
+        cr.set_source_rgb(0.95, 0.40 + 0.1 * math.sin(t * 4 + j), 0.20); cr.set_line_width(14); cr.stroke()
+    E.outlined_text(cr, "2000 W", sx, base_y - 550, 56, fill=(1.0, 0.55, 0.30), lw=8)
+    # cavo verso la stufa
+    cr.move_to(rx + 220, ry + 40); cr.curve_to(rx + 350, ry + 200, sx - 250, base_y - 60, sx - 150, base_y - 200)
+    cr.set_source_rgb(0.15, 0.15, 0.17); cr.set_line_width(10); cr.stroke()
+    # fumo/calore
+    if hot > 0.3:
+        for i in range(6):
+            ph = (t * 0.6 + i / 6) % 1.0
+            E.circle(cr, rx - 120 + i * 50, ry - 240 - 200 * ph, 20 + 30 * ph, (0.45, 0.45, 0.50), lw=0, alpha=0.6 * (1 - ph) * hot)
+
+
+def parmesan_rind(cr, cx, base_y, t=0.0, saved=0.0):
+    """Spicchio di parmigiano con crosta: la crosta va verso il cestino, poi finisce nella pentola del minestrone."""
+    # spicchio
+    px, py = cx - 220, base_y - 560
+    cr.move_to(px - 230, py + 160); cr.line_to(px + 230, py + 160); cr.line_to(px + 120, py - 160); cr.close_path()
+    cr.set_source_rgb(0.99, 0.88, 0.55); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    rnd = random.Random(2)
+    for i in range(14):
+        E.circle(cr, px + rnd.uniform(-120, 140), py + rnd.uniform(-40, 130), rnd.uniform(5, 10), (0.96, 0.82, 0.45), lw=0)
+    E.outlined_text(cr, "PARMIGIANO", px + 20, py + 240, 44, fill=E.WHITE, lw=7)
+    # pentola minestrone a destra
+    kx = cx + 250
+    E.rounded_rect(cr, kx - 190, base_y - 400, 380, 300, 30); cr.set_source_rgb(*E.STEEL); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    cr.save(); cr.scale(1.0, 0.25); E.circle(cr, kx, (base_y - 400) * 4, 180, (0.85, 0.55, 0.25), lw=6); cr.restore()
+    for i in range(4):
+        ph = (t * 0.6 + i / 4) % 1.0
+        E.circle(cr, kx - 90 + i * 60, base_y - 440 - 160 * ph, 16 + 16 * ph, (0.95, 0.95, 0.98), lw=0, alpha=0.6 * (1 - ph))
+    # crosta: oscilla verso il basso (cestino) poi vola nella pentola
+    k = E.ease(E.clamp(saved))
+    sx0, sy0 = px + 0, py + 175
+    x = E.lerp(sx0, kx, k); y = E.lerp(sy0 + 40 * math.sin(t * 2) * (1 - k), base_y - 430, k) - 300 * math.sin(math.pi * k)
+    cr.save(); cr.translate(x, y); cr.rotate(0.3 * k)
+    E.rounded_rect(cr, -240, -22, 480, 44, 18); cr.set_source_rgb(0.85, 0.62, 0.25); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.outlined_text(cr, "· · PARMIGIANO REGGIANO · ·", 0, 10, 24, fill=(0.55, 0.36, 0.12), lw=0)
+    cr.restore()

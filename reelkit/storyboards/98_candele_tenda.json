@@ -1,0 +1,79 @@
+{
+ "id": "98_candele_tenda",
+ "paragraphs": [
+  {
+   "text": "Accendi le candele di Natale e vai in cucina. Ma tre incendi da candela su cinque partono da qualcosa che le stava troppo vicino.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CANDELE",
+     "ACCESE"
+    ],
+    "title_size": 116,
+    "prop": {
+     "appliance": "candles",
+     "fire_at": "Ma"
+    },
+    "stamp": {
+     "text": "3 SU 5",
+     "at": "cinque"
+    }
+   }
+  },
+  {
+   "text": "Il mese peggiore è dicembre, quindi tende e decorazioni sono il primo bersaglio. Ma basta lasciare trenta centimetri di vuoto. Quindi se esci dalla stanza, la spegni.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "DICEMBRE",
+     "MESE PEGGIORE"
+    ],
+    "title_size": 96,
+    "card": {
+     "main": "3 su 5",
+     "sub": "troppo vicine a qualcosa",
+     "at": "dicembre"
+    },
+    "big": {
+     "text": "30 CM DI VUOTO",
+     "at": "centimetri",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "ESCI? SPEGNILA",
+      "at": "spegni",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi riempie casa di candele a dicembre.",
+   "scene": {
+    "type": "end",
+    "line": "ESCI? SPEGNILA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Candele accese e decorazioni di Natale 🕯️🔥 Secondo la NFPA, l'associazione statunitense per la prevenzione incendi, dicembre è il mese con più incendi domestici causati da candele, e in tre casi su cinque la candela era troppo vicina a qualcosa che può bruciare: tende, mobili, biancheria, decorazioni. A dicembre cresce anche la quota di incendi partiti dalle decorazioni.\n\n• almeno 30 cm di distanza da tutto ciò che brucia\n• mai vicino a rami, ghirlande e tende\n• esci dalla stanza o vai a dormire? spegnila\n• le candele LED fanno la stessa atmosfera senza fiamma\n\nI dati sono americani (NFPA); i vigili del fuoco di Londra segnalano lo stesso picco tra Natale e Capodanno.\n\nMandalo a chi riempie casa di candele a dicembre 👇\n\n#casa #natale #sicurezza #candele #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "NFPA (via Illinois State Fire Marshal): dicembre mese di picco, 3 incendi da candela su 5 per materiali troppo vicini",
+   "url": "https://sfm.illinois.gov/currentfocus/candle-safety.html"
+  },
+  {
+   "titolo": "London Fire Brigade: picco di incendi da candela tra Natale e Capodanno",
+   "url": "https://london-fire.gov.uk/news/2022-news/december/london-fire-brigade-issues-festive-warning-as-candle-fires-spike"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}

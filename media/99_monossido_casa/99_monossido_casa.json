@@ -1,0 +1,83 @@
+{
+ "id": "99_monossido_casa",
+ "paragraphs": [
+  {
+   "text": "Accendi il braciere e chiudi tutto per tenere il caldo. Ma in Italia il monossido manda in ospedale oltre seimila persone l'anno.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "BRACIERE E",
+     "FINESTRE CHIUSE"
+    ],
+    "title_size": 96,
+    "prop": {
+     "appliance": "co_room",
+     "det_at": "anno"
+    },
+    "stamp": {
+     "text": "6.000 RICOVERI",
+     "at": "ospedale"
+    }
+   }
+  },
+  {
+   "text": "Otto casi su dieci sono in casa. Non ha odore, quindi non te ne accorgi. Ma un rilevatore lo sente prima di te. Quindi mai bracieri o fornelli per scaldare casa.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "8 SU 10",
+     "IN CASA"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "8 su 10",
+     "sub": "intossicazioni in casa",
+     "at": "Otto"
+    },
+    "big": {
+     "text": "NON HA ODORE",
+     "at": "odore",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "RILEVATORE DI CO",
+      "at": "rilevatore",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi scalda casa col braciere.",
+   "scene": {
+    "type": "end",
+    "line": "RILEVATORE DI CO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Monossido di carbonio in casa ⚠️ È un gas senza odore, colore e sapore che si forma quando qualcosa brucia male: stufe, caldaie e camini mal tenuti, bracieri, fornelli usati per scaldare. Secondo la Società Italiana di Medicina Ambientale (SIMA) in Italia provoca ogni anno oltre 6.000 ricoveri e tra 350 e 600 morti, e circa l'80% delle intossicazioni avviene in casa. I primi sintomi (mal di testa, nausea, sonnolenza) si confondono facilmente con altro.\n\nLe indicazioni dell'Istituto Superiore di Sanità:\n• mai usare forno o fornelli a gas per scaldare la casa\n• caldaia, stufa e canna fumaria controllate ogni anno\n• non chiudere le prese d'aria delle stanze con apparecchi a combustione\n• un rilevatore di monossido certificato vicino a stufe e camere\n\nSe in casa più persone hanno mal di testa insieme: apri, esci e chiama il 112.\n\nMandalo a chi scalda casa col braciere 👇\n\n#casa #sicurezza #monossido #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "SIMA (via Dica33): 350-600 morti e oltre 6.000 ricoveri l'anno in Italia, 80% in casa",
+   "url": "https://www.dica33.it/notizie/39951/monossido-carbonio-gas-invisibile-che-ogni-anno.asp"
+  },
+  {
+   "titolo": "ISS EpiCentro: monossido di carbonio, informazioni e prevenzione",
+   "url": "https://www.epicentro.iss.it/ambiente/monossido-carbonio"
+  },
+  {
+   "titolo": "Il Post: stime del ministero della Salute e limiti dei dati",
+   "url": "https://www.ilpost.it/2025/01/02/avvelenamento-monossido-di-carbonio-allarmi/"
+  }
+ ],
+ "hook_test": "ma_quindi_numero",
+ "theme": "cucina_notte"
+}
