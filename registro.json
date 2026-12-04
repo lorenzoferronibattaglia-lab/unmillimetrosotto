@@ -1158,6 +1158,30 @@
    "id": "95_cioccolato_bianco",
    "publish": "2026-12-03T21:00+01:00",
    "vidiq_post_id": "1dcfc421-76fd-4767-acbb-0cc02aa547f5"
+  },
+  {
+   "id": "104_plastica_lavastoviglie",
+   "publish": "2026-12-04T12:30+01:00",
+   "vidiq_post_id": "01e6fc8a-01f1-448f-b77c-0a0b140b1394",
+   "formato": "sintomo_causa_soluzione"
+  },
+  {
+   "id": "105_tappo_penna",
+   "publish": "2026-12-04T15:30+01:00",
+   "vidiq_post_id": "55a2a21b-fac4-4720-afcb-ebac9bfe9340",
+   "formato": "sintomo_causa_soluzione"
+  },
+  {
+   "id": "103_vetri_bagnati",
+   "publish": "2026-12-04T18:30+01:00",
+   "vidiq_post_id": "b9eaee73-9470-487a-a25a-496ee49be1d2",
+   "formato": "sintomo_causa_soluzione"
+  },
+  {
+   "id": "102_spina_calda",
+   "publish": "2026-12-04T21:00+01:00",
+   "vidiq_post_id": "6e5523ac-f5de-401d-9988-e4ece33c75c3",
+   "formato": "sintomo_causa_soluzione"
   }
  ],
  "lezioni": [
