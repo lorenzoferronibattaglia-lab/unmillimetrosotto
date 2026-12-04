@@ -1,0 +1,80 @@
+{
+ "id": "105_tappo_penna",
+ "paragraphs": [
+  {
+   "text": "Mordicchi il tappo della penna. Ma quel buco in cima è obbligatorio, e serve a farti respirare.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "IL BUCO",
+     "DEL TAPPO"
+    ],
+    "title_size": 116,
+    "prop": {
+     "appliance": "pen_cap",
+     "zoom_at": "buco",
+     "air_at": "respirare"
+    },
+    "stamp": {
+     "text": "OBBLIGATORIO",
+     "at": "obbligatorio"
+    }
+   }
+  },
+  {
+   "text": "Se lo inghiotti, da lì devono passare almeno otto litri d'aria al minuto. Ma è nato da una tragedia: nel Regno Unito nove bambini morirono soffocati. Quindi dal 1990 è obbligatorio, e quelle morti non si sono più ripetute.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "8 LITRI",
+     "AL MINUTO"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "8 litri/min",
+     "sub": "aria minima dal buco",
+     "at": "otto"
+    },
+    "big": {
+     "text": "9 BAMBINI",
+     "at": "bambini",
+     "size": 110
+    },
+    "labels": [
+     {
+      "text": "OBBLIGATORIO DAL 1990",
+      "at": "1990",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi mordicchia il tappo della penna.",
+   "scene": {
+    "type": "end",
+    "line": "NON MORDERLO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "A cosa serve il buco nel tappo della penna? 🖊️ Non (solo) all'inchiostro. Le penne che possono finire in mano a bambini fino a 14 anni devono avere tappi \"ventilati\" secondo la norma internazionale ISO 11540: se il tappo viene inalato e si blocca in gola, dal foro deve passare un flusso d'aria minimo di 8 litri al minuto.\n\nLa regola nasce nel Regno Unito: tra il 1970 e il 1984 nove bambini morirono soffocati da tappi di penna, e nel 1990 fu adottata la norma britannica BS 7272. BIC iniziò a forare i tappi della Cristal lo stesso anno e poi lo fece in tutto il mondo; la norma ISO arrivò nel 1993. Secondo un rapporto del 2004, nel Regno Unito da allora non ci sono stati altri decessi di questo tipo.\n\nIl buco aiuta, ma non rende sicuro inghiottire un tappo: se succede, si va subito in pronto soccorso.\n\nMandalo a chi mordicchia il tappo della penna 👇\n\n#curiosità #lo_sapevi #sicurezza #perchéfacosì #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Make Tech Easier (dati Snopes/BIC): BS 7272 nel 1990, nove bambini morti 1970-1984, ISO 11540",
+   "url": "https://maketecheasier.com/bic-cristal-cap-hole-iso-11540/"
+  },
+  {
+   "titolo": "Mental Floss: flusso minimo di 8 litri d'aria al minuto",
+   "url": "https://www.mentalfloss.com/article/545682/surprising-reason-why-pen-caps-have-tiny-holes-top"
+  }
+ ],
+ "hook_test": "sintomo_causa_soluzione",
+ "theme": "cucina_notte"
+}

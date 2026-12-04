@@ -1,0 +1,82 @@
+{
+ "id": "103_vetri_bagnati",
+ "paragraphs": [
+  {
+   "text": "Ti svegli e i vetri sono bagnati. Ma quell'acqua l'hai fatta tu: una famiglia di quattro persone produce dodici litri di vapore al giorno.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "VETRI BAGNATI",
+     "LA MATTINA"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "window_wet"
+    },
+    "stamp": {
+     "text": "12 LITRI",
+     "at": "dodici"
+    }
+   }
+  },
+  {
+   "text": "Il vapore si posa sulla cosa più fredda della casa: il vetro. Ma la finestra socchiusa non basta. Quindi spalancala dieci minuti, mattina e sera.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "12 LITRI",
+     "AL GIORNO"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "12 litri",
+     "sub": "famiglia di 4 persone",
+     "at": "vapore"
+    },
+    "big": {
+     "text": "10 MINUTI SPALANCATA",
+     "at": "spalancala",
+     "size": 84
+    },
+    "labels": [
+     {
+      "text": "SOCCHIUSA NON BASTA",
+      "at": "basta",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi asciuga i vetri ogni mattina.",
+   "scene": {
+    "type": "end",
+    "line": "SPALANCA, NON SOCCHIUDERE",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Vetri bagnati la mattina 💧🪟 Non è la finestra che \"perde\": è il vapore di casa. Secondo la Verbraucherzentrale Niedersachsen (associazione tedesca dei consumatori) una famiglia di quattro persone produce normalmente circa 12 litri di vapore acqueo al giorno, tra respiro, cucina, doccia e bucato; una persona da sola tra mezzo litro e due litri. Di notte, con le finestre chiuse, quel vapore si condensa sulla superficie più fredda: il vetro.\n\nSe la condensa resta, nel tempo arrivano muffa sugli infissi e negli angoli.\n\n• spalanca le finestre 5-10 minuti, più volte al giorno (mattina e sera soprattutto)\n• meglio creare corrente tra due stanze\n• la finestra socchiusa tutto il giorno raffredda i muri e cambia poca aria\n• asciuga subito la condensa sul davanzale\n• coperchio sulle pentole e finestra del bagno aperta dopo la doccia\n\nMandalo a chi asciuga i vetri ogni mattina 👇\n\n#casa #muffa #umidità #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "NostroFiglio (dati Verbraucherzentrale Niedersachsen): 12 litri di vapore al giorno per 4 persone",
+   "url": "https://www.nostrofiglio.it/famiglia/casa/bucato-casa-rischi-bambini-muffa"
+  },
+  {
+   "titolo": "IPES Bolzano: ogni persona produce 0,5-2 litri d'acqua al giorno",
+   "url": "https://www.wobi.bz.it/download/17_IPES_Muffa_N.pdf"
+  },
+  {
+   "titolo": "Suva: arieggiare spalancando 5-10 minuti più volte al giorno",
+   "url": "https://www.suva.ch/it-ch/chi-siamo/articoli-e-media/articoli/eliminare-la-muffa"
+  }
+ ],
+ "hook_test": "sintomo_causa_soluzione",
+ "theme": "cucina_notte"
+}

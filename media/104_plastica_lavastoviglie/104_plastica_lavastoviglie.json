@@ -1,0 +1,82 @@
+{
+ "id": "104_plastica_lavastoviglie",
+ "paragraphs": [
+  {
+   "text": "Apri la lavastoviglie e la plastica è ancora piena di gocce. Ma non è rotta: è fisica.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "PLASTICA",
+     "SEMPRE BAGNATA"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "dw_plastic"
+    },
+    "stamp": {
+     "text": "NON È ROTTA",
+     "at": "rotta"
+    }
+   }
+  },
+  {
+   "text": "Ad asciugare è il calore rimasto nelle stoviglie. Ceramica e vetro restano caldi, quindi l'acqua evapora. Ma la plastica si raffredda subito e l'acqua resta a gocce. Quindi non serve rilavarla: basta scuoterla.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "PIATTI CALDI",
+     "PLASTICA FREDDA"
+    ],
+    "title_size": 96,
+    "card": {
+     "main": "70 °C",
+     "sub": "l'acqua del lavaggio",
+     "at": "calore"
+    },
+    "big": {
+     "text": "BASTA SCUOTERLA",
+     "at": "scuoterla",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "L'ACQUA RESTA A GOCCE",
+      "at": "gocce",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi pensa che la lavastoviglie sia rotta.",
+   "scene": {
+    "type": "end",
+    "line": "NON È ROTTA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché la plastica esce sempre bagnata dalla lavastoviglie? 🍽️💧 Non è un guasto. Nella fase finale molte lavastoviglie asciugano sfruttando il calore accumulato dalle stoviglie durante il lavaggio (l'acqua arriva tipicamente tra 55 e 75 °C). Ceramica, vetro e metallo sono più pesanti e restano caldi a lungo, quindi l'acqua rimasta evapora. La plastica invece trattiene poco calore e si raffredda subito.\n\nC'è anche un secondo motivo: sulla plastica l'acqua non si stende in un velo sottile ma resta a gocce, che evaporano più lentamente (lo spiega Kamil Zuber dell'Università dell'Australia Meridionale).\n\n• scuoti la plastica prima di riporla\n• mettila nel cestello in alto, inclinata\n• apri lo sportello qualche minuto a fine ciclo (se la tua non lo fa già da sola)\n\nMandalo a chi pensa che la lavastoviglie sia rotta 👇\n\n#casa #lavastoviglie #perchéfacosì #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "UniSA (Kamil Zuber): perché la plastica esce bagnata dalla lavastoviglie",
+   "url": "https://unisa.edu.au/unisanews/2025/april/why-do-plastic-containers-always-come-out-wet-from-the-dishwasher-science-has-the-answer"
+  },
+  {
+   "titolo": "McGill OSS: capacità termica ed energia superficiale",
+   "url": "https://www.mcgill.ca/oss/node/8922"
+  },
+  {
+   "titolo": "Mental Floss: temperature tipiche della lavastoviglie",
+   "url": "https://www.mentalfloss.com/live-smarter/home/why-dishwasher-does-not-fully-dry-plastic"
+  }
+ ],
+ "hook_test": "sintomo_causa_soluzione",
+ "theme": "cucina_notte"
+}

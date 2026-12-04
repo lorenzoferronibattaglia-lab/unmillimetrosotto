@@ -1,0 +1,79 @@
+{
+ "id": "102_spina_calda",
+ "paragraphs": [
+  {
+   "text": "Stacchi la spina della stufetta e scotta. Ma non è normale: vuol dire che il contatto è allentato.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "SPINA",
+     "CHE SCOTTA"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "hot_plug",
+     "heat_at": "Ma"
+    },
+    "stamp": {
+     "text": "NON È NORMALE",
+     "at": "normale"
+    }
+   }
+  },
+  {
+   "text": "In quel punto c'è una piccola resistenza che si scalda, e se raddoppi la corrente il calore diventa quattro volte tanto. Quindi la plastica ingiallisce, poi fonde. Ma prova un'altra presa: se scotta anche lì, è la spina da cambiare.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "CORRENTE x2",
+     "CALORE x4"
+    ],
+    "title_size": 100,
+    "card": {
+     "main": "x4",
+     "sub": "il calore se raddoppi la corrente",
+     "at": "quattro"
+    },
+    "big": {
+     "text": "PLASTICA CHE FONDE",
+     "at": "fonde",
+     "size": 90
+    },
+    "labels": [
+     {
+      "text": "PROVA UN'ALTRA PRESA",
+      "at": "presa",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha la spina della stufetta che scotta.",
+   "scene": {
+    "type": "end",
+    "line": "SPINA CALDA = CONTATTO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Spina che scotta quando la stacchi 🔌🔥 Una spina tiepida dopo ore di stufetta può capitare, una che scotta no. Dentro la presa due lamelle stringono gli spinotti: se la presa è usurata o la spina non entra bene, in quel punto la resistenza aumenta e il contatto si scalda. Il riscaldamento cresce con il quadrato della corrente: con il doppio dei watt, il calore diventa circa quattro volte tanto. Per questo il problema si vede con stufette, forni, piastre e lavatrici.\n\nI segnali da non ignorare:\n• spina o presa calde al tatto\n• plastica ingiallita o annerita intorno ai fori\n• odore di plastica, crepitii, scintille\n\nCosa fare: spegni e stacca senza toccare le parti annerite, prova l'apparecchio su un'altra presa. Se scotta anche lì è la spina (o il cavo) da sostituire; se no, è la presa, e va cambiata da un elettricista. Niente adattatori e ciabatte per gli apparecchi potenti.\n\nMandalo a chi ha la spina della stufetta che scotta 👇\n\n#casa #sicurezza #elettricità #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Selectra: la presa come contatto, il calore cresce col quadrato della corrente",
+   "url": "https://selectra.net/energia/attualita/piano-induzione-presa-normale-contatore-3-kw"
+  },
+  {
+   "titolo": "Vigili del Fuoco: incendi di natura elettrica, surriscaldamento di una spina per cattivo contatto",
+   "url": "https://www.vigilfuoco.it/sites/default/files/2024-07/NIA_Incendi_di_natura_elettrica.pdf"
+  }
+ ],
+ "hook_test": "sintomo_causa_soluzione",
+ "theme": "cucina_notte"
+}

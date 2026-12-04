@@ -132,7 +132,7 @@ def hook(cr, t, ctx, par, spec):
         stamp_col = P.GREEN_OK
     if pr.get("appliance") in ("pot_lid", "wine_glass", "water_glass_ice", "bottle_spoon", "oil_pot", "pasta_pot", "microwave2",
                                "thaw_bowl", "pressure_pot", "steak_pan", "rice_bowl", "boiled_egg", "veg_pot",
-                               "soup_pot", "foam_pot", "fridge_tomato", "salad", "washer", "dishwasher", "air_fryer", "radiator", "tv_standby", "shower", "fridge_cold", "fridge_bread", "rice_phone", "vinegar_soda", "potato_pot", "beach", "faucet", "moka", "amaro", "chicken", "window", "moka_new", "eggs", "tv_kid", "fruit", "carrot", "gum", "knuckles", "shower_storm", "burn", "oven_wait", "washer_foam", "dog_cake", "bleach", "heater_bed", "phone_pillow", "honey_baby", "rice_left", "storm_tree_car", "comment_shower", "strips", "sponge", "toast", "book_dark", "tap_bottle", "teeth_rinse", "car_idle", "toilet", "shoes", "rack", "tilt", "charger", "jeans", "bed", "towel", "shower_week", "flour", "fingers", "milk_door", "phone_wc", "washer_night", "boiler", "pasta_tmc", "freezer_race", "ebike", "choco", "meat_refreeze", "thermo", "candles", "co_room", "reel", "parmesan"):
+                               "soup_pot", "foam_pot", "fridge_tomato", "salad", "washer", "dishwasher", "air_fryer", "radiator", "tv_standby", "shower", "fridge_cold", "fridge_bread", "rice_phone", "vinegar_soda", "potato_pot", "beach", "faucet", "moka", "amaro", "chicken", "window", "moka_new", "eggs", "tv_kid", "fruit", "carrot", "gum", "knuckles", "shower_storm", "burn", "oven_wait", "washer_foam", "dog_cake", "bleach", "heater_bed", "phone_pillow", "honey_baby", "rice_left", "storm_tree_car", "comment_shower", "strips", "sponge", "toast", "book_dark", "tap_bottle", "teeth_rinse", "car_idle", "toilet", "shoes", "rack", "tilt", "charger", "jeans", "bed", "towel", "shower_week", "flour", "fingers", "milk_door", "phone_wc", "washer_night", "boiler", "pasta_tmc", "freezer_race", "ebike", "choco", "meat_refreeze", "thermo", "candles", "co_room", "reel", "parmesan", "hot_plug", "window_wet", "dw_plastic", "pen_cap"):
         if pr["appliance"] == "bleach":
             mx = E.ease(E.clamp((t - s) / 2.5))
             P.bleach_mix(cr, 540, 1340, t=t, mix=0.25 + 0.75 * mx)
@@ -179,6 +179,14 @@ def hook(cr, t, ctx, par, spec):
             P.cable_reel(cr, 540, 1440, t=t, heat=E.ease(E.clamp((t - ctx.at(par, pr.get("heat_at", 0.4))) / 1.2)))
         elif pr["appliance"] == "parmesan":
             P.parmesan_rind(cr, 540, 1440, t=t, saved=E.clamp((t - ctx.at(par, pr.get("save_at", 0.5))) / 1.2))
+        elif pr["appliance"] == "hot_plug":
+            P.hot_plug(cr, 540, 1440, t=t, heat=0.4 + 0.6 * E.ease(E.clamp((t - ctx.at(par, pr.get("heat_at", 0.4))) / 1.0)))
+        elif pr["appliance"] == "window_wet":
+            P.window_condensation(cr, 540, 1440, t=t, drops=0.5 + 0.5 * E.ease(E.clamp(t / 2.0)))
+        elif pr["appliance"] == "dw_plastic":
+            P.dishwasher_plastic(cr, 540, 1440, t=t, reveal=0.4 + 0.6 * E.ease(E.clamp(t / 1.5)))
+        elif pr["appliance"] == "pen_cap":
+            P.pen_cap(cr, 540, 1440, t=t, zoom=E.clamp((t - ctx.at(par, pr.get("zoom_at", 0.3))) / 0.8), air=E.ease(E.clamp((t - ctx.at(par, pr.get("air_at", 0.7))) / 0.6)))
         elif pr["appliance"] == "flour":
             P.flour_moths(cr, 540, 1420, t=t, moths=0.5 + 0.5 * E.ease(E.clamp((t - s) / 1.5)), eggs=E.ease(E.clamp((t - ctx.at(par, pr.get("eggs_at", 0.6))) / 0.8)))
         elif pr["appliance"] == "fingers":

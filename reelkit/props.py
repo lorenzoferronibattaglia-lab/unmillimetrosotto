@@ -3238,3 +3238,123 @@ def parmesan_rind(cr, cx, base_y, t=0.0, saved=0.0):
     cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
     E.outlined_text(cr, "· · PARMIGIANO REGGIANO · ·", 0, 10, 24, fill=(0.55, 0.36, 0.12), lw=0)
     cr.restore()
+
+
+def hot_plug(cr, cx, base_y, t=0.0, heat=1.0, fixed=0.0):
+    """Presa a muro con spina inserita: alone di calore e onde; termometro che sale. fixed>0: spina nuova fredda."""
+    px, py = cx, base_y - 620
+    E.rounded_rect(cr, px - 230, py - 230, 460, 460, 50); cr.set_source_rgb(0.95, 0.95, 0.96); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    h = heat * (1 - fixed)
+    # alone
+    for r, a in ((260, 0.12), (200, 0.2), (150, 0.3)):
+        E.circle(cr, px, py, r + 10 * math.sin(t * 3), (1.0, 0.35, 0.15), lw=0, alpha=a * h)
+    # spina
+    E.rounded_rect(cr, px - 120, py - 120, 240, 240, 60)
+    cr.set_source_rgb(E.lerp(0.20, 0.85, h), E.lerp(0.21, 0.30, h), E.lerp(0.24, 0.18, h)); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    cr.move_to(px, py + 120); cr.curve_to(px, py + 300, px - 200, py + 380, px - 260, base_y - 40)
+    cr.set_source_rgb(0.15, 0.15, 0.17); cr.set_line_width(22); cr.stroke()
+    # onde di calore
+    for i in range(3):
+        ph = (t * 0.8 + i / 3) % 1.0
+        x = px - 60 + i * 60
+        cr.move_to(x, py - 140 - 120 * ph); cr.curve_to(x + 20, py - 170 - 120 * ph, x - 20, py - 200 - 120 * ph, x, py - 230 - 120 * ph)
+        cr.set_source_rgba(1.0, 0.55, 0.25, 0.9 * (1 - ph) * h); cr.set_line_width(8); cr.stroke()
+    # termometro
+    tx = cx + 360
+    E.rounded_rect(cr, tx - 40, py - 250, 80, 440, 40); cr.set_source_rgb(0.95, 0.96, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.circle(cr, tx, py + 210, 62, (0.95, 0.35, 0.25), lw=6)
+    lvl = 0.25 + 0.7 * h
+    E.rounded_rect(cr, tx - 20, py + 170 - 380 * lvl, 40, 380 * lvl + 20, 20); cr.set_source_rgb(0.95, 0.35, 0.25); cr.fill()
+    if fixed > 0.05:
+        E.outlined_text(cr, "OK", px, py - 300, 100, fill=(0.40, 0.85, 0.45), lw=10, alpha=fixed)
+
+
+def window_condensation(cr, cx, base_y, t=0.0, drops=1.0, opened=0.0):
+    """Finestra con condensa che cola, persone che dormono (nuvolette di respiro); poi finestra spalancata."""
+    wx, wy, ww, wh = cx - 300, base_y - 1000, 600, 620
+    E.rounded_rect(cr, wx - 20, wy - 20, ww + 40, wh + 40, 20); cr.set_source_rgb(0.95, 0.96, 0.98); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    ang = 1.2 * E.ease(opened)
+    for side in (-1, 1):
+        cr.save()
+        hx = cx + side * (-ww / 2)
+        cr.translate(hx, 0); cr.scale(max(0.15, math.cos(ang)), 1); cr.translate(-hx, 0)
+        x0 = cx - ww / 2 if side == -1 else cx
+        E.rounded_rect(cr, x0 + 10, wy + 10, ww / 2 - 20, wh - 20, 10)
+        cr.set_source_rgb(0.62, 0.78, 0.92); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+        rnd = random.Random(4 + side)
+        for i in range(int(26 * drops * (1 - opened))):
+            dx = x0 + 30 + rnd.uniform(0, ww / 2 - 60); dy0 = wy + 40 + rnd.uniform(0, wh - 120)
+            fall = ((t * 0.15 + rnd.random()) % 1.0) * 80 if i % 4 == 0 else 0
+            E.circle(cr, dx, dy0 + fall, rnd.uniform(6, 13), (0.90, 0.96, 1.0), lw=2)
+        cr.restore()
+    # davanzale con acqua
+    E.rounded_rect(cr, wx - 50, wy + wh + 20, ww + 100, 40, 12); cr.set_source_rgb(0.85, 0.86, 0.88); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    if drops * (1 - opened) > 0.3:
+        cr.save(); cr.scale(1, 0.3); E.circle(cr, cx + 120, (wy + wh + 18) / 0.3, 90, (0.55, 0.78, 0.98), lw=0, alpha=0.8 * (1 - opened)); cr.restore()
+    # bottiglioni d'acqua = litri
+    for i in range(4):
+        bx = cx - 330 + i * 220; by = base_y - 40
+        E.rounded_rect(cr, bx - 45, by - 220, 90, 220, 22); cr.set_source_rgba(0.55, 0.78, 0.98, 0.9); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+        E.rounded_rect(cr, bx - 18, by - 250, 36, 34, 8); cr.set_source_rgb(0.25, 0.45, 0.80); cr.fill()
+        E.outlined_text(cr, "3 L", bx, by - 90, 40, fill=E.WHITE, lw=6)
+
+
+def dishwasher_plastic(cr, cx, base_y, t=0.0, reveal=1.0):
+    """Cestello della lavastoviglie aperto: piatti e bicchieri asciutti (fumanti), contenitore di plastica pieno di gocce."""
+    top = base_y - 900
+    # vano
+    E.rounded_rect(cr, cx - 420, top, 840, 620, 30); cr.set_source_rgb(0.78, 0.80, 0.84); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # griglia cestello
+    for i in range(9):
+        cr.move_to(cx - 380 + i * 95, top + 560); cr.line_to(cx - 380 + i * 95, top + 380)
+        cr.set_source_rgb(0.55, 0.58, 0.64); cr.set_line_width(6); cr.stroke()
+    # piatti di ceramica
+    for i in range(3):
+        x = cx - 320 + i * 70
+        cr.save(); cr.translate(x, top + 360); cr.scale(0.35, 1)
+        E.circle(cr, 0, 0, 170, (0.97, 0.97, 0.97), lw=7); cr.restore()
+    # vapore sui piatti (sono caldi)
+    for i in range(3):
+        ph = (t * 0.6 + i / 3) % 1.0
+        E.circle(cr, cx - 320 + i * 70, top + 150 - 120 * ph, 18 + 14 * ph, (1, 1, 1), lw=0, alpha=0.6 * (1 - ph))
+    E.outlined_text(cr, "CALDI", cx - 250, top - 30, 48, fill=(1.0, 0.55, 0.30), lw=7)
+    # contenitore di plastica
+    ccx = cx + 200
+    E.rounded_rect(cr, ccx - 170, top + 300, 340, 240, 30); cr.set_source_rgba(0.80, 0.90, 1.0, 0.85); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    rnd = random.Random(9)
+    for i in range(int(22 * reveal)):
+        E.circle(cr, ccx + rnd.uniform(-140, 140), top + 330 + rnd.uniform(0, 190), rnd.uniform(9, 18), (0.55, 0.78, 0.98), lw=3)
+    E.outlined_text(cr, "FREDDA", ccx, top + 270, 48, fill=(0.40, 0.75, 1.0), lw=7, alpha=reveal)
+
+
+def pen_cap(cr, cx, base_y, t=0.0, zoom=0.0, air=0.0):
+    """Penna con tappo; leggero zoom sul buco in cima; frecce d'aria che escono dal buco."""
+    s = 1.0 + 0.3 * E.ease(zoom)
+    top_y = base_y - 930
+    cr.save(); cr.translate(cx, top_y + 300 * s); cr.scale(s, s)
+    E.rounded_rect(cr, -40, -60, 80, 330, 30); cr.set_source_rgba(0.90, 0.94, 0.98, 0.9); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    cr.move_to(0, -40); cr.line_to(0, 250); cr.set_source_rgb(0.20, 0.35, 0.80); cr.set_line_width(10); cr.stroke()
+    E.rounded_rect(cr, -48, -300, 96, 260, 40); cr.set_source_rgb(0.20, 0.35, 0.80); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    cr.move_to(40, -270); cr.line_to(75, -270); cr.line_to(75, -90); cr.set_line_width(12); cr.set_source_rgb(0.20, 0.35, 0.80); cr.stroke()
+    E.circle(cr, 0, -285, 14, (0.06, 0.07, 0.10), lw=0)
+    cr.restore()
+    hole_y = top_y + 15 * s
+    E.circle(cr, cx, hole_y, 70 + 8 * math.sin(t * 4), E.YELLOW, lw=0, alpha=0.25 * E.ease(zoom))
+    if air > 0.02:
+        for i in range(3):
+            ph = (t * 1.2 + i / 3) % 1.0
+            for side in (-1, 1):
+                x0 = cx + side * 40; x1 = cx + side * (120 + 120 * ph); y1 = hole_y - 20 - 40 * ph
+                cr.move_to(x0, hole_y); cr.line_to(x1, y1)
+                cr.set_source_rgba(0.55, 0.85, 1.0, air * (1 - ph)); cr.set_line_width(9); cr.stroke()
+        E.outlined_text(cr, "8 L/min", cx + 260, hole_y + 140, 60, fill=(0.55, 0.85, 1.0), lw=8, alpha=air)
