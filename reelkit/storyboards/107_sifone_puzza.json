@@ -1,0 +1,79 @@
+{
+ "id": "107_sifone_puzza",
+ "paragraphs": [
+  {
+   "text": "Senti puzza di fogna dal lavandino che non usi mai. Ma non è rotto: quella curva sotto il lavandino deve tenere almeno cinque centimetri d'acqua.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "PUZZA DI FOGNA",
+     "DAL LAVANDINO"
+    ],
+    "title_size": 96,
+    "prop": {
+     "appliance": "sink_trap",
+     "dry_at": "usi"
+    },
+    "stamp": {
+     "text": "5 CM D'ACQUA",
+     "at": "centimetri"
+    }
+   }
+  },
+  {
+   "text": "Quell'acqua è un tappo: l'aria della fogna non riesce ad attraversarla. Ma se non apri il rubinetto per settimane evapora, quindi il tappo sparisce e la puzza sale. Quindi basta far scorrere l'acqua qualche secondo.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "L'ACQUA",
+     "È IL TAPPO"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "50 mm",
+     "sub": "acqua minima nel sifone",
+     "at": "tappo"
+    },
+    "big": {
+     "text": "APRI IL RUBINETTO",
+     "at": "scorrere",
+     "size": 90
+    },
+    "labels": [
+     {
+      "text": "SE EVAPORA, PUZZA",
+      "at": "evapora",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha il bagno degli ospiti che puzza.",
+   "scene": {
+    "type": "end",
+    "line": "APRI L'ACQUA OGNI TANTO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Puzza di fogna dal lavandino (o dalla doccia) che non usi 🚰 La curva sotto il lavandino si chiama sifone e funziona con un trucco semplice: trattiene un po' d'acqua, la \"guardia idraulica\", che chiude il tubo come un tappo e impedisce ai gas della fognatura di risalire in casa. Le norme sugli scarichi chiedono che quell'acqua sia profonda almeno 50 mm.\n\nSe il lavandino, la doccia o il bidet restano inutilizzati per settimane (bagno degli ospiti, seconda casa, termosifone acceso vicino), l'acqua evapora e il tappo sparisce.\n\n• fai scorrere l'acqua qualche secondo ogni settimana negli scarichi poco usati\n• se la puzza resta con il sifone pieno, controlla il troppopieno e le guarnizioni\n• prima di partire per giorni, versa un po' d'acqua in tutti gli scarichi\n\nMandalo a chi ha il bagno degli ospiti che puzza 👇\n\n#casa #bagno #idraulica #perchéfacosì #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Infobuild: la tenuta idraulica del sifone non deve essere minore di 50 mm (UNI EN 12056)",
+   "url": "https://www.infobuild.it/?p=687204"
+  },
+  {
+   "titolo": "Edilizia.com: come funziona la chiusura idraulica del sifone (UNI EN 274-1)",
+   "url": "https://www.edilizia.com/?p=97593"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

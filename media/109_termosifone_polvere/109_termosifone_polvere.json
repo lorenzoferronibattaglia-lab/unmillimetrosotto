@@ -1,0 +1,83 @@
+{
+ "id": "109_termosifone_polvere",
+ "paragraphs": [
+  {
+   "text": "Accendi i termosifoni e senti odore di bruciato. Ma non è il termosifone: è la polvere che si abbrustolisce sopra i cinquanta gradi.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "ODORE DI BRUCIATO",
+     "DAI TERMOSIFONI"
+    ],
+    "title_size": 90,
+    "prop": {
+     "appliance": "rad_dust",
+     "smell_at": "bruciato"
+    },
+    "stamp": {
+     "text": "È POLVERE",
+     "at": "polvere"
+    }
+   }
+  },
+  {
+   "text": "In più fa da coperta: secondo alcune stime uno strato di polvere riduce fino a un terzo il calore che esce. Quindi la caldaia lavora di più per scaldarti uguale. Ma basta un phon dall'alto e un panno umido sotto, a termosifone spento.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "FINO A -30%",
+     "DI CALORE"
+    ],
+    "title_size": 100,
+    "card": {
+     "main": "-30%",
+     "sub": "calore con la polvere (stima)",
+     "at": "coperta"
+    },
+    "big": {
+     "text": "PHON + PANNO",
+     "at": "phon",
+     "size": 100
+    },
+    "labels": [
+     {
+      "text": "A TERMOSIFONE SPENTO",
+      "at": "spento",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi non ha mai pulito dentro il termosifone.",
+   "scene": {
+    "type": "end",
+    "line": "PHON DALL'ALTO",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Odore di bruciato quando accendi i termosifoni 🔥 Non è un guasto: è la polvere che si è depositata tra gli elementi durante l'estate. Sulle superfici calde, già sopra i 50 °C circa, la polvere non brucia ma si \"abbrustolisce\" (in tedesco si chiama Staubverschwelung): da lì viene l'odore della prima accensione, e anche gli aloni scuri sul muro sopra il termosifone.\n\nLa polvere fa anche da isolante: secondo alcune stime uno strato sottile può ridurre la cessione di calore fino al 30%. Il numero varia molto da caso a caso, ma la Verbraucherzentrale (consumatori tedeschi) consiglia comunque di tenere i termosifoni puliti.\n\n• termosifone SPENTO e freddo\n• asciugamano umido sul pavimento sotto\n• phon (aria fredda) dall'alto tra gli elementi, o uno scovolino lungo\n• poi un panno umido su tutta la superficie\n\nMandalo a chi non ha mai pulito dentro il termosifone 👇\n\n#casa #termosifoni #pulizie #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Utopia: uno strato di polvere può ridurre la cessione di calore fino al 30% (stima)",
+   "url": "https://utopia.de/?p=101871"
+  },
+  {
+   "titolo": "Heidelberg24: la Verbraucherzentrale consiglia di tenere i termosifoni puliti",
+   "url": "https://www.heidelberg24.de/verbraucher/heizkoerper-heizung-entstauben-ersparnis-zr-94583383.html"
+  },
+  {
+   "titolo": "Bau.de: la polvere non brucia a 50-60 °C ma si abbrustolisce",
+   "url": "https://bau.de/forum/heizung/10300.php"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

@@ -1,0 +1,83 @@
+{
+ "id": "106_termosifone_fanghi",
+ "paragraphs": [
+  {
+   "text": "Il termosifone è caldo sopra e freddo sotto, e tu lo sfiati. Ma non serve a niente: lì sotto non c'è aria, ci sono i fanghi.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CALDO SOPRA",
+     "FREDDO SOTTO"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "rad_sludge",
+     "bleed_at": "sfiati"
+    },
+    "stamp": {
+     "text": "FANGHI",
+     "at": "fanghi"
+    }
+   }
+  },
+  {
+   "text": "L'aria è leggera, quindi sale e raffredda la parte alta: quella sì, si sfiata. Ma ruggine e calcare sono pesanti, quindi scendono e tappano il fondo. Quindi serve un lavaggio dell'impianto, non la chiavetta.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "FREDDO SOPRA = ARIA",
+     "FREDDO SOTTO = FANGHI"
+    ],
+    "title_size": 76,
+    "card": {
+     "main": "freddo sotto",
+     "sub": "= fanghi, non aria",
+     "at": "pesanti"
+    },
+    "big": {
+     "text": "LAVAGGIO IMPIANTO",
+     "at": "lavaggio",
+     "size": 90
+    },
+    "labels": [
+     {
+      "text": "SFIATARE NON BASTA",
+      "at": "chiavetta",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi sfiata il termosifone tutti gli inverni.",
+   "scene": {
+    "type": "end",
+    "line": "FREDDO SOTTO? FANGHI",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Termosifone caldo sopra e freddo sotto 🔥❄️ Non è aria. L'aria nell'impianto è leggera e si raccoglie in alto: un termosifone freddo SOPRA si risolve sfiatando. Se invece è freddo SOTTO, il colpevole sono i fanghi: soprattutto magnetite (ossido di ferro nero) più ruggine e calcare, che essendo pesanti si depositano sul fondo e bloccano il passaggio dell'acqua calda.\n\nDalla valvola di sfiato i fanghi non escono: sfiatare un termosifone freddo in basso non serve.\n\n• freddo sopra → aria → sfiata\n• freddo sotto → fanghi → lavaggio del termosifone o dell'impianto (chimico o \"powerflush\")\n• se succede a tutti i termosifoni, chiama un tecnico: è l'impianto\n• un filtro defangatore sulla caldaia aiuta a non farli tornare\n\nMandalo a chi sfiata il termosifone tutti gli inverni 👇\n\n#casa #termosifoni #riscaldamento #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Hometree: caldo sopra e freddo sotto = fanghi, non si risolve sfiatando",
+   "url": "https://www.hometree.co.uk/blog/why-is-my-radiator-cold-at-the-bottom-how-do-i-fix-it/"
+  },
+  {
+   "titolo": "Screwfix: sfiatare non aiuta se il termosifone è freddo sotto",
+   "url": "https://www.screwfix.com/guides/heating-plumbing/radiators/why-are-my-radiators-cold-at-the-bottom"
+  },
+  {
+   "titolo": "Stelrad: magnetite ed ematite principali componenti dei fanghi",
+   "url": "https://www.stelrad.com/?p=50586"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

@@ -1,0 +1,79 @@
+{
+ "id": "108_stufetta_costo",
+ "paragraphs": [
+  {
+   "text": "Accendi la stufetta elettrica perché costa meno dei termosifoni. Ma una notte intera di stufetta costa circa cinque euro.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "UNA NOTTE",
+     "DI STUFETTA"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "heater_cost",
+     "run_at": "Ma"
+    },
+    "stamp": {
+     "text": "5 €",
+     "at": "euro"
+    }
+   }
+  },
+  {
+   "text": "A duemila watt consuma due chilowattora ogni ora, quindi con la luce a circa trenta centesimi sono sessanta centesimi l'ora. Ma lo stesso calore preso dal gas costa meno della metà. Quindi la stufetta va bene per mezz'ora in bagno, non per tutta la notte.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "2 kWh",
+     "OGNI ORA"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "0,60 €",
+     "sub": "ogni ora a 2.000 W",
+     "at": "centesimi"
+    },
+    "big": {
+     "text": "GAS: MENO DELLA METÀ",
+     "at": "metà",
+     "size": 84
+    },
+    "labels": [
+     {
+      "text": "MEZZ'ORA IN BAGNO",
+      "at": "bagno",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi tiene la stufetta accesa tutta la notte.",
+   "scene": {
+    "type": "end",
+    "line": "STUFETTA = MEZZ'ORA",
+    "follow_at": "Mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Quanto costa davvero la stufetta elettrica? 🔌💸 Una stufetta o un termoventilatore al massimo assorbe circa 2.000 W: ogni ora consuma 2 kWh. Con l'elettricità che per le famiglie italiane costa in media intorno ai 30-35 centesimi al kWh tutto compreso (ARERA: 35,12 c€/kWh nel 2025), sono circa 60-70 centesimi l'ora: 8 ore di notte fanno circa 5 euro, 150 euro in un mese.\n\nPer il gas il prezzo medio domestico nel 2025 è stato di 13,71 c€/kWh (ARERA): lo stesso calore dalla caldaia costa meno della metà. Molte stufette hanno un termostato che le spegne a tratti, quindi il costo reale dipende da quanto restano accese.\n\n• stufetta sì per scaldare in fretta il bagno per poco tempo\n• per scaldare tutta la casa a lungo conviene il riscaldamento centrale (o una pompa di calore)\n• leggi i watt sull'etichetta: costo all'ora = kW × prezzo del kWh\n\nCalcolo indicativo: il tuo prezzo del kWh è scritto in bolletta.\n\nMandalo a chi tiene la stufetta accesa tutta la notte 👇\n\n#casa #bollette #risparmio #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Teleborsa (ARERA, Relazione annuale): elettricità domestica 35,12 c€/kWh e gas 13,71 c€/kWh nel 2025",
+   "url": "https://www.teleborsa.it/News/2026/07/01/arera-prezzi-luce-e-gas-italiani-tra-i-piu-alti-in-europa-dell-acqua-differenziale-pesa-su-competitivita-319.html"
+  },
+  {
+   "titolo": "ARERA: 27,97 c€/kWh per il cliente vulnerabile in Maggior Tutela dal 1° gennaio 2026",
+   "url": "https://arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-27-i-trimestre-2026-clienti-vulnerabili-calo-principali-voci-bolletta"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

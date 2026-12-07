@@ -3358,3 +3358,164 @@ def pen_cap(cr, cx, base_y, t=0.0, zoom=0.0, air=0.0):
                 cr.move_to(x0, hole_y); cr.line_to(x1, y1)
                 cr.set_source_rgba(0.55, 0.85, 1.0, air * (1 - ph)); cr.set_line_width(9); cr.stroke()
         E.outlined_text(cr, "8 L/min", cx + 260, hole_y + 140, 60, fill=(0.55, 0.85, 1.0), lw=8, alpha=air)
+
+
+def _rad_body(cr, cx, top, w, h, color_fn):
+    n = 8
+    ew = w / n
+    for i in range(n):
+        x = cx - w / 2 + i * ew
+        steps = 24
+        for k in range(steps):
+            y0 = top + k * h / steps
+            cr.rectangle(x + 6, y0, ew - 12, h / steps + 1)
+            cr.set_source_rgb(*color_fn(k / (steps - 1)))
+            cr.fill()
+        E.rounded_rect(cr, x + 4, top, ew - 8, h, 22)
+        cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    for y in (top + 40, top + h - 40):
+        cr.move_to(cx - w / 2 - 20, y); cr.line_to(cx + w / 2 + 20, y)
+    cr.set_source_rgb(*E.INK); cr.set_line_width(4); cr.stroke()
+
+
+def radiator_sludge(cr, cx, base_y, t=0.0, mode=0.0, bleed=0.0):
+    """Termosifone caldo sopra e freddo sotto: fanghi sul fondo. mode 0→1 mostra il confronto con l'aria (freddo sopra)."""
+    top = base_y - 900; w, h = 640, 520
+    HOT = (0.95, 0.40, 0.25); COLD = (0.35, 0.60, 0.95)
+    def col(f):
+        k = E.clamp((f - 0.45) / 0.35)
+        return tuple(E.lerp(a, b, k) for a, b in zip(HOT, COLD))
+    _rad_body(cr, cx, top, w, h, col)
+    # fanghi sul fondo
+    rnd = random.Random(3)
+    for i in range(70):
+        x = cx - w / 2 + 20 + rnd.uniform(0, w - 40); y = top + h - 30 - rnd.uniform(0, 110) * (rnd.random() ** 2)
+        E.circle(cr, x, y + 3 * math.sin(t * 2 + i), rnd.uniform(6, 13), (0.22, 0.18, 0.16), lw=0)
+    E.outlined_text(cr, "FANGHI", cx, top + h + 70, 64, fill=(0.55, 0.40, 0.30), lw=8)
+    # valvola di sfiato in alto a destra: bollicine d'aria che escono, ma il fondo resta freddo
+    vx, vy = cx + w / 2 + 30, top + 30
+    E.circle(cr, vx, vy, 22, E.STEEL, lw=5)
+    if bleed > 0.02:
+        for i in range(4):
+            ph = (t * 1.0 + i / 4) % 1.0
+            E.circle(cr, vx + 30 + 40 * ph, vy - 60 * ph, 10 + 8 * ph, (0.85, 0.92, 1.0), lw=3, alpha=bleed * (1 - ph))
+        E.outlined_text(cr, "SFIATI: INUTILE", cx, top - 60, 54, fill=E.RED, lw=8, alpha=bleed)
+    # onde di calore solo dalla parte alta
+    for i in range(3):
+        ph = (t * 0.7 + i / 3) % 1.0
+        x = cx - 160 + i * 160
+        cr.move_to(x, top - 20 - 80 * ph); cr.curve_to(x + 20, top - 50 - 80 * ph, x - 20, top - 80 - 80 * ph, x, top - 110 - 80 * ph)
+        cr.set_source_rgba(1.0, 0.55, 0.25, 0.7 * (1 - ph) * (1 - bleed)); cr.set_line_width(8); cr.stroke()
+
+
+def sink_trap(cr, cx, base_y, t=0.0, dry=0.0, refill=0.0):
+    """Lavandino con sifone a U: l'acqua nella curva blocca la puzza; se evapora, il gas di fogna sale."""
+    top = base_y - 1000
+    # lavabo
+    cr.move_to(cx - 330, top + 120); cr.line_to(cx + 330, top + 120); cr.curve_to(cx + 300, top + 330, cx - 300, top + 330, cx - 330, top + 120)
+    cr.set_source_rgb(0.97, 0.97, 0.98); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # tubo verticale
+    px = cx
+    cr.move_to(px, top + 300); cr.line_to(px, top + 500)
+    cr.set_source_rgb(0.80, 0.82, 0.86); cr.set_line_width(70); cr.stroke()
+    # curva a U
+    uy = top + 560
+    cr.arc_negative(px + 110, top + 500, 110, math.pi, 0)
+    cr.new_path()
+    cr.move_to(px, top + 500); cr.arc_negative(px + 110, top + 500, 110, math.pi, 0)
+    cr.set_line_width(70); cr.stroke()
+    cr.move_to(px + 220, top + 500); cr.line_to(px + 220, top + 420); cr.line_to(px + 420, top + 420)
+    cr.set_line_width(70); cr.stroke()
+    # contorno
+    cr.move_to(px, top + 300); cr.line_to(px, top + 500); cr.arc_negative(px + 110, top + 500, 110, math.pi, 0)
+    cr.line_to(px + 220, top + 420); cr.line_to(px + 420, top + 420)
+    cr.set_source_rgba(*E.INK, 0.25); cr.set_line_width(6); cr.stroke()
+    # acqua nella curva
+    lvl = E.clamp(1 - dry + refill)
+    if lvl > 0.02:
+        cr.save()
+        cr.move_to(px, top + 500); cr.arc_negative(px + 110, top + 500, 110, math.pi, 0)
+        cr.set_line_width(62); cr.set_source_rgba(0.35, 0.65, 0.98, 0.9)
+        cr.set_dash([]); cr.stroke(); cr.restore()
+        # pelo dell'acqua (ridotto con lvl)
+    E.outlined_text(cr, "5 cm d'acqua", px + 110, uy + 150, 50, fill=(0.35, 0.65, 0.98), lw=7, alpha=lvl)
+    # gas di fogna dal tubo di uscita
+    open_ = 1 - lvl
+    for i in range(6):
+        ph = (t * 0.5 + i / 6) % 1.0
+        if open_ < 0.3:
+            # bloccato contro l'acqua
+            x = px + 420 - 180 * ph; y = top + 420
+            if x < px + 230: continue
+            E.circle(cr, x, y + 10 * math.sin(i + t), 18, (0.55, 0.65, 0.30), lw=0, alpha=0.7 * (1 - ph))
+        else:
+            # passa e sale nel lavandino
+            if ph < 0.5:
+                x = px + 420 - 400 * (ph / 0.5); y = top + 420 + 120 * math.sin(math.pi * ph / 0.5)
+            else:
+                x = px + 40 * math.sin(t + i); y = top + 500 - 500 * ((ph - 0.5) / 0.5)
+            E.circle(cr, x, y, 22 + 10 * ph, (0.55, 0.65, 0.30), lw=0, alpha=0.75 * open_)
+    if open_ > 0.3:
+        E.outlined_text(cr, "PUZZA", cx - 200, top + 60, 64, fill=(0.65, 0.75, 0.30), lw=8, alpha=open_)
+
+
+def heater_cost(cr, cx, base_y, t=0.0, run=0.0, gas=0.0):
+    """Stufetta elettrica accesa con contatore in euro che sale; confronto con fiamma del gas."""
+    top = base_y - 900
+    sx = cx - 180
+    E.rounded_rect(cr, sx - 160, top + 120, 320, 460, 34); cr.set_source_rgb(0.92, 0.93, 0.95); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    for j in range(6):
+        cr.move_to(sx - 110, top + 190 + j * 65); cr.line_to(sx + 110, top + 190 + j * 65)
+        cr.set_source_rgb(0.95, 0.40 + 0.1 * math.sin(t * 4 + j), 0.20); cr.set_line_width(14); cr.stroke()
+    E.outlined_text(cr, "2.000 W", sx, top + 650, 54, fill=(1.0, 0.55, 0.30), lw=8)
+    # contatore euro
+    euro = 5.0 * E.clamp(run)
+    E.rounded_rect(cr, cx + 70, top + 160, 300, 150, 24); cr.set_source_rgb(0.10, 0.11, 0.14); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    E.outlined_text(cr, f"€ {euro:.2f}".replace(".", ","), cx + 220, top + 260, 78, fill=E.YELLOW, lw=0)
+    hrs = 8 * E.clamp(run)
+    E.outlined_text(cr, f"{hrs:.0f} ore", cx + 220, top + 360, 50, fill=E.WHITE, lw=7)
+    # monete
+    for k in range(int(10 * E.clamp(run))):
+        E.circle(cr, cx + 140 + (k % 5) * 50, top + 560 - (k // 5) * 30, 26, (0.95, 0.78, 0.25), lw=4)
+    # confronto gas
+    if gas > 0.02:
+        gx = cx + 220; gy = top + 760
+        for i in range(5):
+            fl = 1 + 0.15 * math.sin(t * 8 + i)
+            x = gx - 80 + i * 40
+            cr.move_to(x - 16, gy); cr.curve_to(x - 18, gy - 40 * fl, x, gy - 70 * fl, x, gy - 70 * fl)
+            cr.curve_to(x, gy - 70 * fl, x + 18, gy - 40 * fl, x + 16, gy); cr.close_path()
+            cr.set_source_rgba(0.35, 0.60, 1.0, gas); cr.fill()
+        E.outlined_text(cr, "GAS: MENO DELLA METÀ", gx - 40, gy + 70, 46, fill=(0.55, 0.80, 1.0), lw=7, alpha=gas)
+
+
+def radiator_dust(cr, cx, base_y, t=0.0, smell=0.0, clean=0.0):
+    """Termosifone con polvere sulle lamelle che si abbrustolisce (fumo grigio, odore); poi phon e panno: pulito."""
+    top = base_y - 880; w, h = 640, 480
+    _rad_body(cr, cx, top, w, h, lambda f: (0.95, 0.95, 0.93))
+    dust = 1 - clean
+    rnd = random.Random(8)
+    for i in range(int(90 * dust)):
+        x = cx - w / 2 + 20 + rnd.uniform(0, w - 40); y = top + rnd.uniform(10, h - 10)
+        E.circle(cr, x, y, rnd.uniform(5, 12), (0.55, 0.52, 0.48), lw=0, alpha=0.85)
+    # coperta di polvere sopra
+    if dust > 0.05:
+        cr.rectangle(cx - w / 2, top - 18, w, 22); cr.set_source_rgba(0.55, 0.52, 0.48, 0.9 * dust); cr.fill()
+    # fumo/odore
+    for i in range(5):
+        ph = (t * 0.5 + i / 5) % 1.0
+        x = cx - 200 + i * 100 + 30 * math.sin(t + i)
+        E.circle(cr, x, top - 40 - 260 * ph, 24 + 30 * ph, (0.55, 0.55, 0.58), lw=0, alpha=0.6 * smell * dust * (1 - ph))
+    if smell * dust > 0.2:
+        E.outlined_text(cr, "ODORE DI BRUCIATO", cx, top + h + 80, 54, fill=(0.85, 0.85, 0.88), lw=8, alpha=smell * dust)
+    if clean > 0.05:
+        # phon
+        hx, hy = cx + 200, top - 160
+        cr.save(); cr.translate(hx, hy); cr.rotate(0.6)
+        E.rounded_rect(cr, -110, -45, 220, 90, 40); cr.set_source_rgb(0.30, 0.55, 0.95); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+        E.rounded_rect(cr, -40, 30, 60, 130, 20); cr.set_source_rgb(0.30, 0.55, 0.95); cr.fill()
+        cr.restore()
+        E.outlined_text(cr, "PULITO", cx, top + h + 80, 70, fill=(0.40, 0.85, 0.45), lw=9, alpha=clean)
