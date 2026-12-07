@@ -1182,6 +1182,30 @@
    "publish": "2026-12-04T21:00+01:00",
    "vidiq_post_id": "6e5523ac-f5de-401d-9988-e4ece33c75c3",
    "formato": "sintomo_causa_soluzione"
+  },
+  {
+   "id": "106_termosifone_fanghi",
+   "publish": "2026-12-07T18:00+01:00",
+   "vidiq_post_id": "bd31632a-091e-4c27-bde9-05988722ff10",
+   "formato": "meccanismo"
+  },
+  {
+   "id": "109_termosifone_polvere",
+   "publish": "2026-12-07T21:00+01:00",
+   "vidiq_post_id": "3edcbea9-d4db-400f-b10b-a6c510760f2e",
+   "formato": "meccanismo"
+  },
+  {
+   "id": "108_stufetta_costo",
+   "publish": "2026-12-08T11:00+01:00",
+   "vidiq_post_id": "80305814-fd1a-467a-8182-5516a611ee9c",
+   "formato": "meccanismo"
+  },
+  {
+   "id": "107_sifone_puzza",
+   "publish": "2026-12-08T14:00+01:00",
+   "vidiq_post_id": "9f04e49f-89cb-41b5-be0d-1b7d924ecaa3",
+   "formato": "meccanismo"
   }
  ],
  "lezioni": [
