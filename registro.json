@@ -1206,6 +1206,30 @@
    "publish": "2026-12-08T14:00+01:00",
    "vidiq_post_id": "9f04e49f-89cb-41b5-be0d-1b7d924ecaa3",
    "formato": "meccanismo"
+  },
+  {
+   "id": "100_prolunga_arrotolata",
+   "publish": "2026-12-12T11:00+01:00",
+   "vidiq_post_id": "438ffbf7-19ed-4f0c-af79-d53644412be5",
+   "formato": "ma_quindi_numero (riserva 4/12)"
+  },
+  {
+   "id": "101_crosta_parmigiano",
+   "publish": "2026-12-12T14:00+01:00",
+   "vidiq_post_id": "72b137a7-4f60-47b0-946a-f9c6e95a92c1",
+   "formato": "ma_quindi_numero (riserva 4/12)"
+  },
+  {
+   "id": "99_monossido_casa",
+   "publish": "2026-12-13T11:00+01:00",
+   "vidiq_post_id": "0704932c-102d-475d-8df4-ffb9b9b9d7ab",
+   "formato": "ma_quindi_numero (riserva 4/12)"
+  },
+  {
+   "id": "98_candele_tenda",
+   "publish": "2026-12-13T14:00+01:00",
+   "vidiq_post_id": "e600ec70-1e0b-49c1-b90c-d32f24666e1c",
+   "formato": "ma_quindi_numero (riserva 4/12)"
   }
  ],
  "lezioni": [
