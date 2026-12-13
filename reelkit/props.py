@@ -3632,3 +3632,77 @@ def overflow_plunger(cr, cx, base_y, t=0.0, push=1.0, cloth=0.0):
         for i in range(3):
             ph = (t * 1.5 + i / 3) % 1.0
             E.outlined_text(cr, "ARIA", hx - 40 - 120 * ph, hy - 40 - 40 * ph, 40, fill=(0.70, 0.85, 1.0), lw=6, alpha=leak * (1 - ph))
+
+
+def valve_knob(cr, cx, base_y, t=0.0, setting=5.0, room=0.0):
+    """Termosifone con valvola termostatica grande: manopola 0-5 con lancetta; termometro della stanza a fianco.
+    setting = numero indicato; room 0→1 = la stanza sale da 15 °C alla temperatura del numero."""
+    top = base_y - 1000
+    HOT = (0.95, 0.40, 0.25)
+    _rad_body(cr, cx - 120, top + 380, 460, 420, lambda f: HOT)
+    for i in range(3):
+        ph = (t * 0.7 + i / 3) % 1.0
+        x = cx - 260 + i * 140
+        cr.move_to(x, top + 360 - 80 * ph); cr.curve_to(x + 20, top + 330 - 80 * ph, x - 20, top + 300 - 80 * ph, x, top + 270 - 80 * ph)
+        cr.set_source_rgba(1.0, 0.55, 0.25, 0.8 * (1 - ph)); cr.set_line_width(8); cr.stroke()
+    # tubo e valvola a destra
+    vx, vy, r = cx + 250, top + 520, 120
+    cr.move_to(cx + 110, top + 760); cr.line_to(vx, top + 760); cr.line_to(vx, vy + r)
+    cr.set_source_rgb(*E.STEEL); cr.set_line_width(30); cr.stroke()
+    E.circle(cr, vx, vy, r, (0.97, 0.97, 0.98), lw=8)
+    for n in range(6):
+        a = math.radians(-210 + 48 * n)
+        E.outlined_text(cr, str(n), vx + (r - 38) * math.cos(a), vy + (r - 38) * math.sin(a) + 14, 40 if n != 5 else 48,
+                        fill=E.RED if n == 5 else E.INK, lw=0)
+    a = math.radians(-210 + 48 * setting)
+    cr.move_to(vx, vy); cr.line_to(vx + (r - 70) * math.cos(a), vy + (r - 70) * math.sin(a))
+    cr.set_source_rgb(*E.RED); cr.set_line_width(12); cr.stroke()
+    E.circle(cr, vx, vy, 14, E.INK, lw=0)
+    # termometro della stanza in alto a destra
+    target = 8.0 + 4.0 * setting
+    temp = 15.0 + (target - 15.0) * room
+    tx, ty = cx + 320, top + 40
+    E.rounded_rect(cr, tx - 110, ty, 220, 120, 24); cr.set_source_rgb(0.12, 0.13, 0.16); cr.fill()
+    col = (0.40, 0.75, 1.0) if temp < 18 else ((0.40, 0.85, 0.45) if temp <= 21 else (1.0, 0.55, 0.30))
+    E.outlined_text(cr, f"{temp:.0f} °C", tx, ty + 84, 60, fill=col, lw=0)
+    E.outlined_text(cr, "STANZA", tx, ty + 160, 36, fill=E.WHITE, lw=6)
+
+
+def fridge_paper(cr, cx, base_y, t=0.0, pull=0.0, worn=1.0):
+    """Frigorifero visto di lato con lo sportello socchiuso su un foglio di carta: con guarnizione usurata il foglio scivola via e il freddo esce."""
+    top = base_y - 1050
+    fx = cx - 60
+    # corpo
+    E.rounded_rect(cr, fx - 260, top, 400, 900, 40); cr.set_source_rgb(0.92, 0.94, 0.97); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # sportello (di profilo, a destra) con guarnizione
+    E.rounded_rect(cr, fx + 150, top - 10, 70, 920, 20); cr.set_source_rgb(0.98, 0.98, 1.0); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+    gap = 6 + 18 * worn
+    for y0 in (top + 30, top + 860):
+        E.rounded_rect(cr, fx + 140 - gap * 0.3, y0, 16, 30, 6); cr.set_source_rgb(0.30, 0.32, 0.36); cr.fill()
+    cr.move_to(fx + 146, top + 30); cr.line_to(fx + 146, top + 890)
+    cr.set_source_rgb(0.30, 0.32, 0.36); cr.set_line_width(10); cr.set_dash([28, 10] if worn > 0.5 else []); cr.stroke(); cr.set_dash([])
+    # foglio che esce e viene tirato a destra
+    py = top + 420
+    px = fx + 120 + 380 * pull
+    cr.save(); cr.translate(px, py); cr.rotate(-0.08 * pull)
+    E.rounded_rect(cr, 0, -90, 260, 180, 8); cr.set_source_rgb(1, 1, 1); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    for k in range(4):
+        cr.move_to(30, -50 + k * 32); cr.line_to(220, -50 + k * 32)
+        cr.set_source_rgba(0.55, 0.65, 0.85, 0.7); cr.set_line_width(4); cr.stroke()
+    cr.restore()
+    # mano stilizzata che tira
+    hx = px + 280
+    E.rounded_rect(cr, hx - 20, py - 70, 140, 140, 60); cr.set_source_rgb(0.98, 0.80, 0.65); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    # freddo che esce dalla fessura
+    if worn > 0.3:
+        for i in range(6):
+            ph = (t * 0.9 + i / 6) % 1.0
+            y = top + 120 + i * 130
+            E.circle(cr, fx + 230 + 160 * ph, y + 20 * math.sin(t * 2 + i), 16 + 10 * ph, (0.75, 0.88, 1.0), lw=0, alpha=0.8 * (1 - ph) * worn)
+    # motore/compressore in basso che vibra
+    shake = 4 * math.sin(t * 40) * worn
+    E.rounded_rect(cr, fx - 200 + shake, top + 760, 140, 100, 16); cr.set_source_rgb(0.40, 0.42, 0.48); cr.fill()

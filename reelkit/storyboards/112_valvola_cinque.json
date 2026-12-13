@@ -1,0 +1,82 @@
+{
+ "id": "112_valvola_cinque",
+ "paragraphs": [
+  {
+   "text": "Hai freddo e giri il termosifone sul cinque. Ma non scalda più in fretta: quel numero non è la potenza, è la temperatura che vuoi nella stanza.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "GIRI",
+     "SUL 5?"
+    ],
+    "title_size": 110,
+    "prop": {
+     "appliance": "valve"
+    },
+    "stamp": {
+     "text": "NON È POTENZA",
+     "at": "potenza"
+    }
+   }
+  },
+  {
+   "text": "Su molte valvole il tre vuol dire circa venti gradi. Quando la stanza è fredda la valvola è già tutta aperta, quindi il cinque non accelera niente. Ma non si chiude a venti gradi, quindi la stanza diventa un forno e consumi di più.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "IL 3",
+     "BASTA"
+    ],
+    "title_size": 120,
+    "card": {
+     "main": "3",
+     "sub": "circa 20 °C nella stanza",
+     "at": "tre"
+    },
+    "big": {
+     "text": "IL 5 NON ACCELERA",
+     "at": "accelera",
+     "size": 84
+    },
+    "labels": [
+     {
+      "text": "CONSUMI DI PIÙ",
+      "at": "consumi",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 58
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi gira tutto sul cinque.",
+   "scene": {
+    "type": "end",
+    "line": "LASCIALO SUL 3",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Hai freddo e giri la valvola del termosifone sul 5? Non scalda più in fretta 🔥 I numeri della valvola termostatica non sono la potenza: indicano la temperatura che vuoi nella stanza. Su molti modelli il 3 corrisponde a circa 20 °C.\n\nQuando la stanza è fredda la valvola è già tutta aperta, quindi il 5 non accelera niente. Semplicemente non si chiude ai 20 °C: la stanza si scalda troppo e consumi di più.\n\n• soggiorno: 3 (circa 20 °C)\n• camere e cucina: un po' sotto il 3\n• i valori esatti dipendono dal modello\n\nMandalo a chi gira tutto sul cinque 👇\n\nFonti:\n• https://www.greenme.it/?p=1496878\n• https://luce-gas.it/guida/riscaldamento/temperatura-acqua-termosifoni\n• https://www.comparasemplice.it/informazioni/come-risparmiare/valvola-termosifoni-numeri-0-5-che-numero-scegliere\n\n#casa #termosifoni #riscaldamento #risparmio #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "GreenMe: il 3 è circa 20 °C, il massimo non scalda più velocemente",
+   "url": "https://www.greenme.it/?p=1496878"
+  },
+  {
+   "titolo": "Luce-gas.it: livello 3 fino a 20 °C",
+   "url": "https://luce-gas.it/guida/riscaldamento/temperatura-acqua-termosifoni"
+  },
+  {
+   "titolo": "ComparaSemplice: numeri della valvola e temperatura",
+   "url": "https://www.comparasemplice.it/informazioni/come-risparmiare/valvola-termosifoni-numeri-0-5-che-numero-scegliere"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

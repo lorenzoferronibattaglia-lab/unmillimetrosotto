@@ -1,0 +1,71 @@
+{
+ "id": "113_frigo_foglio",
+ "paragraphs": [
+  {
+   "text": "Il frigo è sempre acceso e la bolletta sale. Ma prima di cambiarlo fai una prova da dieci secondi con un foglio di carta.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "FRIGO",
+     "SEMPRE ACCESO?"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "fridge_paper",
+     "pull_at": 30.0
+    },
+    "stamp": {
+     "text": "10 SECONDI",
+     "at": "dieci"
+    }
+   }
+  },
+  {
+   "text": "Chiudi lo sportello con il foglio in mezzo e tira. Se fa resistenza, la guarnizione tiene. Ma se scivola via senza sforzo, il freddo esce da lì, quindi il motore lavora di più. Prova sopra, sotto e ai lati.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "SE SCIVOLA,",
+     "PERDE FREDDO"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "fridge_paper",
+     "pull_at": "scivola"
+    },
+    "stamp": {
+     "text": "DA CAMBIARE",
+     "at": "scivola"
+    }
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha il frigo che non si spegne mai.",
+   "scene": {
+    "type": "end",
+    "line": "FAI LA PROVA DEL FOGLIO",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Frigo sempre acceso e bolletta che sale? Prima di cambiarlo fai la prova del foglio 🧊 Infila un foglio di carta tra la guarnizione e il frigo, chiudi lo sportello e tira. Se fa resistenza la guarnizione tiene; se scivola via senza attrito, non aderisce più e il freddo esce da lì, quindi il frigo consuma di più.\n\n• prova in più punti: sopra, sotto, lato maniglia e lato cerniere\n• a volte basta pulire la guarnizione per farla tornare a chiudere\n• se resta lenta, si cambia la guarnizione, non il frigo\n\nMandalo a chi ha il frigo che non si spegne mai 👇\n\nFonti:\n• https://www.greenme.it/casa-e-giardino/trucchi-e-consigli/frigorifero-che-consuma-troppo-prova-questo-test-in-meno-di-un-minuto/\n• https://www.cosedicasa.com/fai-da-te/cura-pulizia/guarnizioni-frigorifero-come-ogni-quanto-pulirle-93759\n• https://www.bosch-home.com/it/assistenza/servizio-assistenza/guarnizione-del-frigorifero\n\n#casa #frigorifero #risparmio #bolletta #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "GreenMe: test del foglio di carta sulla guarnizione",
+   "url": "https://www.greenme.it/casa-e-giardino/trucchi-e-consigli/frigorifero-che-consuma-troppo-prova-questo-test-in-meno-di-un-minuto/"
+  },
+  {
+   "titolo": "Cose di Casa: se il foglio si sfila senza resistenza la guarnizione è da cambiare",
+   "url": "https://www.cosedicasa.com/fai-da-te/cura-pulizia/guarnizioni-frigorifero-come-ogni-quanto-pulirle-93759"
+  },
+  {
+   "titolo": "Bosch: pulizia o sostituzione della guarnizione",
+   "url": "https://www.bosch-home.com/it/assistenza/servizio-assistenza/guarnizione-del-frigorifero"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}
