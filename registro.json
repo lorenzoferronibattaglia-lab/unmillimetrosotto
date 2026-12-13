@@ -1230,6 +1230,18 @@
    "publish": "2026-12-13T14:00+01:00",
    "vidiq_post_id": "e600ec70-1e0b-49c1-b90c-d32f24666e1c",
    "formato": "ma_quindi_numero (riserva 4/12)"
+  },
+  {
+   "id": "110_caldaia_pressione",
+   "publish": "2026-12-13T18:00+01:00",
+   "vidiq_post_id": "9dc00240-df53-4ec4-b077-c4299309ef51",
+   "formato": "meccanismo, voce Lopipo (clone Lorenzo)"
+  },
+  {
+   "id": "111_troppopieno_ventosa",
+   "publish": "2026-12-14T11:00+01:00",
+   "vidiq_post_id": "b718ec90-51e1-4b5b-8dac-43d6e7a5badc",
+   "formato": "meccanismo, voce Lopipo (clone Lorenzo)"
   }
  ],
  "lezioni": [
