@@ -3519,3 +3519,116 @@ def radiator_dust(cr, cx, base_y, t=0.0, smell=0.0, clean=0.0):
         E.rounded_rect(cr, -40, 30, 60, 130, 20); cr.set_source_rgb(0.30, 0.55, 0.95); cr.fill()
         cr.restore()
         E.outlined_text(cr, "PULITO", cx, top + h + 80, 70, fill=(0.40, 0.85, 0.45), lw=9, alpha=clean)
+
+
+def boiler_pressure(cr, cx, base_y, t=0.0, low=1.0, refill=0.0):
+    """Caldaia murale in blocco con manometro: ago sotto 1 bar, termosifone freddo; con refill l'ago sale a 1,3 e il termosifone si scalda."""
+    top = base_y - 1000
+    bx = cx - 150
+    # caldaia
+    E.rounded_rect(cr, bx - 200, top, 400, 560, 40); cr.set_source_rgb(0.96, 0.96, 0.97); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(8); cr.stroke()
+    # display: blocco rosso lampeggiante, poi OK verde
+    E.rounded_rect(cr, bx - 120, top + 50, 240, 100, 18); cr.set_source_rgb(0.10, 0.11, 0.14); cr.fill()
+    if refill < 0.5:
+        if (t * 2.0) % 1.0 < 0.65:
+            E.outlined_text(cr, "BLOCCO", bx, top + 120, 50, fill=E.RED, lw=0)
+    else:
+        E.outlined_text(cr, "OK", bx, top + 122, 60, fill=GREEN_OK, lw=0)
+    # manometro grande
+    gx, gy, r = bx, top + 330, 140
+    E.circle(cr, gx, gy, r, (1, 1, 1), lw=8)
+    # zona verde 1-1,5 bar su scala 0-4 (arco da 225° a -45°)
+    def ang(bar):
+        return math.radians(135 + 270 * bar / 4.0)
+    cr.arc(gx, gy, r - 26, ang(1.0), ang(1.5)); cr.set_source_rgb(*GREEN_OK); cr.set_line_width(22); cr.stroke()
+    cr.arc(gx, gy, r - 26, ang(0.0), ang(0.8)); cr.set_source_rgba(*E.RED, 0.85); cr.set_line_width(22); cr.stroke()
+    for b in range(5):
+        a = ang(b)
+        cr.move_to(gx + (r - 50) * math.cos(a), gy + (r - 50) * math.sin(a)); cr.line_to(gx + (r - 8) * math.cos(a), gy + (r - 8) * math.sin(a))
+        cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+        E.outlined_text(cr, str(b), gx + (r - 72) * math.cos(a), gy + (r - 72) * math.sin(a) + 14, 36, fill=E.INK, lw=0)
+    bar = E.lerp(1.6, 0.6, low) + E.lerp(0.0, 0.7, refill) + 0.03 * math.sin(t * 9)
+    a = ang(bar)
+    cr.move_to(gx, gy); cr.line_to(gx + (r - 30) * math.cos(a), gy + (r - 30) * math.sin(a))
+    cr.set_source_rgb(*E.RED); cr.set_line_width(10); cr.stroke()
+    E.circle(cr, gx, gy, 16, E.INK, lw=0)
+    E.outlined_text(cr, "bar", gx, gy + 80, 34, fill=E.INK, lw=0)
+    # tubi e rubinetto di carico sotto
+    for dx in (-110, 0, 110):
+        cr.move_to(bx + dx, top + 560); cr.line_to(bx + dx, top + 700)
+        cr.set_source_rgb(*E.STEEL); cr.set_line_width(26); cr.stroke()
+    kx, ky = bx, top + 660
+    cr.save(); cr.translate(kx, ky); cr.rotate(-1.2 * refill)
+    E.rounded_rect(cr, -70, -16, 140, 32, 14); cr.set_source_rgb(0.20, 0.45, 0.90); cr.fill_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke(); cr.restore()
+    if refill > 0.05:
+        for i in range(4):
+            ph = (t * 1.5 + i / 4) % 1.0
+            E.circle(cr, bx + 20 * math.sin(i), top + 560 - 200 * ph, 12, (0.40, 0.70, 1.0), lw=0, alpha=refill * (1 - ph))
+    # termosifone a destra: freddo, poi caldo
+    HOT = (0.95, 0.40, 0.25); COLD = (0.35, 0.60, 0.95)
+    _rad_body(cr, cx + 290, top + 350, 300, 380, lambda f: tuple(E.lerp(c, h, refill) for c, h in zip(COLD, HOT)))
+    if refill < 0.5:
+        E.outlined_text(cr, "FREDDO", cx + 290, top + 800, 54, fill=(0.40, 0.70, 1.0), lw=7, alpha=1 - 2 * refill)
+    else:
+        for i in range(3):
+            ph = (t * 0.7 + i / 3) % 1.0
+            x = cx + 200 + i * 90
+            cr.move_to(x, top + 330 - 70 * ph); cr.curve_to(x + 18, top + 300 - 70 * ph, x - 18, top + 270 - 70 * ph, x, top + 240 - 70 * ph)
+            cr.set_source_rgba(1.0, 0.55, 0.25, 0.8 * (1 - ph)); cr.set_line_width(8); cr.stroke()
+
+
+def overflow_plunger(cr, cx, base_y, t=0.0, push=1.0, cloth=0.0):
+    """Lavandino intasato in sezione: ventosa che spinge, l'aria scappa dal troppopieno; con il panno bagnato la spinta arriva allo scarico."""
+    top = base_y - 1000
+    # vasca in sezione
+    cr.move_to(cx - 360, top + 150); cr.line_to(cx - 330, top + 520); cr.curve_to(cx - 300, top + 600, cx + 300, top + 600, cx + 330, top + 520)
+    cr.line_to(cx + 360, top + 150)
+    cr.set_source_rgb(0.97, 0.97, 0.98); cr.set_line_width(40); cr.stroke_preserve()
+    cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    # acqua stagnante (scende quando il panno chiude il buco e la spinta funziona)
+    drain = E.clamp((cloth - 0.5) / 0.5) * (0.5 + 0.5 * math.sin(t * 2.0) ** 2)
+    wl = top + 330 + 180 * drain
+    cr.move_to(cx - 330, wl); cr.line_to(cx + 330, wl); cr.line_to(cx + 315, top + 540); cr.curve_to(cx + 280, top + 585, cx - 280, top + 585, cx - 315, top + 540); cr.close_path()
+    cr.set_source_rgba(0.45, 0.60, 0.55, 0.85); cr.fill()
+    # canale del troppopieno: dal buco in alto a destra giù fino al tubo di scarico
+    hx, hy = cx + 340, top + 220
+    cr.move_to(hx + 30, hy); cr.line_to(hx + 80, hy); cr.line_to(hx + 80, top + 700); cr.line_to(cx + 40, top + 700)
+    cr.set_source_rgb(*E.STEEL); cr.set_line_width(36); cr.stroke()
+    # scarico centrale con tappo di sporco
+    cr.move_to(cx, top + 590); cr.line_to(cx, top + 860)
+    cr.set_source_rgb(*E.STEEL); cr.set_line_width(70); cr.stroke()
+    E.rounded_rect(cr, cx - 34, top + 760, 68, 70, 16); cr.set_source_rgb(0.35, 0.28, 0.22); cr.fill()
+    E.outlined_text(cr, "INTASATO", cx - 230, top + 820, 46, fill=(0.65, 0.50, 0.38), lw=6)
+    # buco del troppopieno, coperto dal panno
+    E.circle(cr, hx, hy, 26, (0.15, 0.15, 0.18), lw=5)
+    if cloth > 0.02:
+        cr.save(); cr.translate(hx - 10, hy); cr.scale(cloth, cloth)
+        E.rounded_rect(cr, -60, -55, 100, 110, 22); cr.set_source_rgb(0.95, 0.80, 0.30); cr.fill_preserve()
+        cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke(); cr.restore()
+        E.outlined_text(cr, "PANNO BAGNATO", hx - 150, hy - 80, 40, fill=E.YELLOW, lw=6, alpha=cloth)
+    # ventosa che spinge su e giù
+    bob = 30 * math.sin(t * 7.0) * push
+    py = top + 470 + bob
+    cr.move_to(cx, py - 520); cr.line_to(cx, py - 60)
+    cr.set_source_rgb(0.75, 0.55, 0.32); cr.set_line_width(30); cr.stroke()
+    cr.move_to(cx - 130, py + 20); cr.curve_to(cx - 120, py - 90, cx + 120, py - 90, cx + 130, py + 20); cr.close_path()
+    cr.set_source_rgb(*E.RED); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(6); cr.stroke()
+    # spinta: frecce d'aria verso il troppopieno (prima) o verso lo scarico (dopo)
+    leak = 1 - cloth
+    for i in range(5):
+        ph = (t * 1.3 + i / 5) % 1.0
+        if leak > 0.05:
+            # dentro il tubo, su per il canale e fuori dal buco
+            if ph < 0.5:
+                x = cx + (hx + 80 - cx) * (ph / 0.5); y = top + 700
+            else:
+                x = hx + 80 - 80 * max(0.0, (ph - 0.9) / 0.1); y = top + 700 - (top + 700 - hy) * min(1.0, (ph - 0.5) / 0.4)
+            E.circle(cr, x, y, 14, (0.85, 0.92, 1.0), lw=3, alpha=leak * 0.9)
+        if cloth > 0.5:
+            E.circle(cr, cx, top + 620 + 140 * ph, 14, (0.85, 0.92, 1.0), lw=3, alpha=(cloth - 0.5) * 2 * (1 - ph))
+    if leak > 0.3:
+        for i in range(3):
+            ph = (t * 1.5 + i / 3) % 1.0
+            E.outlined_text(cr, "ARIA", hx - 40 - 120 * ph, hy - 40 - 40 * ph, 40, fill=(0.70, 0.85, 1.0), lw=6, alpha=leak * (1 - ph))

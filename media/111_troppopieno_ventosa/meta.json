@@ -1,0 +1,27 @@
+{
+ "id": "111_troppopieno_ventosa",
+ "titolo": null,
+ "durata_s": 24.0,
+ "caratteri_voce": 387,
+ "didascalia": "La ventosa spinge e non succede niente? Il colpevole è il buchino in alto nel lavandino: il troppopieno 🚰 Serve a far defluire l'acqua prima che trabocchi, ed è collegato allo stesso tubo dello scarico. Quindi quando spingi con la ventosa l'aria scappa da lì e la pressione non arriva all'ingorgo.\n\n• tappa il troppopieno con un panno bagnato, premendolo bene\n• lascia un po' d'acqua nel lavandino, fino a coprire la gomma della ventosa\n• spingi e tira con decisione più volte\n\nMandalo a chi combatte con la ventosa 👇\n\nFonti: TCS, Geopop, Areasosta/Deghishop\n\n#casa #bagno #idraulica #lifehack #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "TCS: coprire il troppopieno con un panno umido, altrimenti l'effetto della ventosa viene meno",
+   "url": "https://www.tcs.ch/it/prodotti/soccorso-stradale-protezione-viaggi/soccorso-stradale-incidente/sturare-scarico.php"
+  },
+  {
+   "titolo": "Geopop: cos'è e come funziona il troppopieno",
+   "url": "https://www.geopop.it/perche-lavabi-e-bidet-hanno-un-doppio-buco-di-scarico-cose-e-come-funziona-il-troppopieno/"
+  },
+  {
+   "titolo": "Areasosta: sigillare il troppopieno con un panno umido per lo sturalavandino",
+   "url": "https://areasosta.com/faq/come-chiudere-il-troppo-pieno-del-lavandino"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 21.2
+ }
+}

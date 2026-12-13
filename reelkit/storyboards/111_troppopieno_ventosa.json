@@ -1,0 +1,83 @@
+{
+ "id": "111_troppopieno_ventosa",
+ "paragraphs": [
+  {
+   "text": "Il lavandino è intasato, usi la ventosa e non succede niente. Ma il colpevole è quel buco in alto: il troppopieno.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "LA VENTOSA",
+     "NON FUNZIONA?"
+    ],
+    "title_size": 100,
+    "prop": {
+     "appliance": "overflow",
+     "cloth_at": 30.0
+    },
+    "stamp": {
+     "text": "IL BUCO IN ALTO",
+     "at": "troppopieno"
+    }
+   }
+  },
+  {
+   "text": "Serve a far uscire l'acqua prima che trabocchi, quindi è collegato allo stesso tubo. Ma quando spingi con la ventosa l'aria scappa da lì, e la spinta si perde. Quindi tappalo con un panno bagnato: adesso la ventosa funziona.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "L'ARIA",
+     "SCAPPA DA LÌ"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "1",
+     "sub": "tubo per troppopieno e scarico",
+     "at": "tubo"
+    },
+    "big": {
+     "text": "TAPPALO CON UN PANNO",
+     "at": "tappalo",
+     "size": 70
+    },
+    "labels": [
+     {
+      "text": "LA SPINTA SI PERDE",
+      "at": "perde",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi combatte con la ventosa.",
+   "scene": {
+    "type": "end",
+    "line": "PRIMA TAPPA IL TROPPOPIENO",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "La ventosa spinge e non succede niente? Il colpevole è il buchino in alto nel lavandino: il troppopieno 🚰 Serve a far defluire l'acqua prima che trabocchi, ed è collegato allo stesso tubo dello scarico. Quindi quando spingi con la ventosa l'aria scappa da lì e la pressione non arriva all'ingorgo.\n\n• tappa il troppopieno con un panno bagnato, premendolo bene\n• lascia un po' d'acqua nel lavandino, fino a coprire la gomma della ventosa\n• spingi e tira con decisione più volte\n\nMandalo a chi combatte con la ventosa 👇\n\nFonti: TCS, Geopop, Areasosta/Deghishop\n\n#casa #bagno #idraulica #lifehack #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "TCS: coprire il troppopieno con un panno umido, altrimenti l'effetto della ventosa viene meno",
+   "url": "https://www.tcs.ch/it/prodotti/soccorso-stradale-protezione-viaggi/soccorso-stradale-incidente/sturare-scarico.php"
+  },
+  {
+   "titolo": "Geopop: cos'è e come funziona il troppopieno",
+   "url": "https://www.geopop.it/perche-lavabi-e-bidet-hanno-un-doppio-buco-di-scarico-cose-e-come-funziona-il-troppopieno/"
+  },
+  {
+   "titolo": "Areasosta: sigillare il troppopieno con un panno umido per lo sturalavandino",
+   "url": "https://areasosta.com/faq/come-chiudere-il-troppo-pieno-del-lavandino"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

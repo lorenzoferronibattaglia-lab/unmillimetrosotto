@@ -1,0 +1,83 @@
+{
+ "id": "110_caldaia_pressione",
+ "paragraphs": [
+  {
+   "text": "La caldaia va in blocco e i termosifoni restano freddi. Ma prima di chiamare il tecnico guarda il manometro: se l'ago è sotto uno, manca solo acqua.",
+   "scene": {
+    "type": "hook",
+    "mode": "payoff",
+    "title": [
+     "CALDAIA",
+     "IN BLOCCO?"
+    ],
+    "title_size": 104,
+    "prop": {
+     "appliance": "boiler_bar",
+     "refill_at": 30.0
+    },
+    "stamp": {
+     "text": "SOTTO 1 BAR",
+     "at": "sotto"
+    }
+   }
+  },
+  {
+   "text": "A freddo deve stare tra uno e uno e mezzo. Sotto zero virgola otto molte caldaie si bloccano, quindi apri piano il rubinetto di carico sotto la caldaia. Ma chiudilo a uno e mezzo, e se cala spesso chiama il tecnico: c'è una perdita.",
+   "scene": {
+    "type": "number",
+    "title": [
+     "MANCA",
+     "SOLO ACQUA"
+    ],
+    "title_size": 110,
+    "card": {
+     "main": "1–1,5 bar",
+     "sub": "pressione giusta a freddo",
+     "at": "freddo"
+    },
+    "big": {
+     "text": "RUBINETTO DI CARICO",
+     "at": "rubinetto",
+     "size": 80
+    },
+    "labels": [
+     {
+      "text": "SE CALA SPESSO: PERDITA",
+      "at": "perdita",
+      "pos": [
+       540,
+       1220
+      ],
+      "size": 54
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi chiama il tecnico al primo blocco.",
+   "scene": {
+    "type": "end",
+    "line": "PRIMA GUARDA IL MANOMETRO",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Caldaia in blocco e termosifoni freddi? Prima di chiamare il tecnico guarda il manometro 🔧 Nella maggior parte delle caldaie domestiche, a impianto freddo, la pressione deve stare tra 1 e 1,5 bar. Sotto 0,8 bar la caldaia può andare in blocco per sicurezza.\n\n• apri piano il rubinetto di carico (di solito sotto la caldaia) e guarda l'ago salire\n• richiudi appena arrivi a 1–1,5 bar: oltre, la valvola di sicurezza può scaricare acqua\n• poi premi reset\n• se la pressione cala spesso, c'è una perdita: lì serve il tecnico\n\nIl valore esatto è nel manuale del tuo modello.\n\nMandalo a chi chiama il tecnico al primo blocco 👇\n\nFonti: Altroconsumo, Bosch Home Comfort, Edilizia.com (link in bio/commenti)\n\n#casa #caldaia #riscaldamento #inverno #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Altroconsumo: a freddo 1–1,5 bar, sotto 0,8 bar la caldaia può bloccarsi",
+   "url": "https://www.altroconsumo.it/casa-energia/caldaie-condensazione/consigli/malfunzionamenti-caldaia"
+  },
+  {
+   "titolo": "Bosch Home Comfort: il manometro dovrebbe indicare tra 1 e 1,5 bar",
+   "url": "https://www.bosch-homecomfort.com/it/it/residenziale/informazioni/lo-sapevi-che/consigli-e-manutenzione/come-resettare-la-caldaia/"
+  },
+  {
+   "titolo": "Edilizia.com: pressione caldaia, valori corretti e cosa fare",
+   "url": "https://www.edilizia.com/approfondimenti/pressione-caldaia-valori-corretti-alta-bassa-cosa-fare/"
+  }
+ ],
+ "hook_test": "meccanismo",
+ "theme": "cucina_notte"
+}

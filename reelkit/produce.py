@@ -21,7 +21,7 @@ import engine as E  # noqa: E402
 import scenes as S  # noqa: E402
 
 VOICE_CFG = {
-    "voice_id": "PJucOeN3PPVPnud4XocS",  # Francesco - Natural, Warm and Confident (scelta 11/11/2026)
+    "voice_id": "2EKCGpB9AuJfkiByTlwA",  # Lopipo (clone della voce di Lorenzo, scelta 13/12/2026)
     "model_id": "eleven_v3",
     "language_code": "it",
     "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
