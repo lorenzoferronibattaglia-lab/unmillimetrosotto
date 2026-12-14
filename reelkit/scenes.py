@@ -1825,3 +1825,40 @@ def two_hands(cr, t, ctx, par, spec):
 
 
 TYPES = {"hook": hook, "lens": lens, "pot": pot_scene, "number": number, "checklist": checklist, "end": end, "section": section, "real": real, "egg": egg_scene, "table_sum": table_sum, "snap": snap, "filter": filter_scene, "splash": splash_scene, "virus": virus_scene, "eggs": eggs_scene, "cuticle": cuticle_scene, "radar": radar_scene, "two_hands": two_hands}
+
+
+def micro(cr, t, ctx, par, spec):
+    """Scena "un millimetro sotto": titolo, icona dell'oggetto in alto e grande lente con il mondo microscopico."""
+    s = scene_start(ctx, par)
+    E.background(cr)
+    E.title(cr, spec["title"], t, s - (1.0 if par == 0 else 0.0), size=spec.get("title_size", 96))
+    cx, cy, r = 540, 860, 380
+    p_open = 1.0 if par == 0 else E.ease(E.prog(t, s, s + 0.45))
+    rr = E.lerp(40, r, p_open)
+    cr.save()
+    cr.arc(cx, cy, rr, 0, 2 * math.pi); cr.clip()
+    cr.set_source_rgb(*[int(spec.get("bg", "#1d2b44").lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]); cr.paint()
+    def anchor(key, dur=1.0, default=None):
+        v = spec.get(key, default)
+        if v is None:
+            return 0.0
+        if v == "start":
+            return 1.0
+        return E.ease(E.clamp((t - ctx.at(par, v)) / dur))
+    kind = spec["micro"]
+    if kind == "onion":
+        P.onion_cells(cr, cx, cy, r, t=t, cut=anchor("cut_at", 2.0), cold=anchor("cold_at", 1.0))
+    elif kind == "starch":
+        P.starch_chains(cr, cx, cy, r, t=t, swell=1.0, cold=anchor("cold_at", 1.6))
+    cr.restore()
+    E.lens_frame(cr, cx, cy, rr)
+    # badge scala
+    if p_open > 0.9:
+        E.label(cr, spec.get("scale", "× 1000"), cx + r - 90, cy + r - 20, t, s + 0.2, size=40, bg=E.INK)
+    st = spec.get("stamp")
+    if st:
+        E.stamp(cr, st["text"], 540, cy - 40, t, ctx.at(par, st["at"]), size=st.get("size", 96))
+    labels(cr, t, ctx, par, spec.get("labels"))
+
+
+TYPES["micro"] = micro

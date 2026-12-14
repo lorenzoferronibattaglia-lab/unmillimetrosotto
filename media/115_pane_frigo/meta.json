@@ -1,0 +1,31 @@
+{
+ "id": "115_pane_frigo",
+ "titolo": null,
+ "durata_s": 26.3,
+ "caratteri_voce": 429,
+ "didascalia": "Il pane in frigo dura di più? No: diventa duro più in fretta 🍞 Il motivo è un millimetro sotto. In cottura le molecole di amido assorbono acqua e si aprono, ed è per questo che la mollica è morbida. Col freddo si richiudono su sé stesse, espellono l'acqua e si riorganizzano in una struttura cristallina e rigida: si chiama retrogradazione dell'amido.\n\n• a temperatura ambiente, in un sacchetto di carta, per un paio di giorni\n• per più tempo: congelalo a fette e scongelalo a temperatura ambiente\n• il frigo solo se fa molto caldo e umido, contro la muffa\n\nMandalo a chi mette il pane in frigo 👇\n\nFonti:\n• https://www.idealista.it/news/node/421281\n• https://www.geopop.it/perche-il-pane-diventa-duro-se-lasciato-allaria-colpa-di-umidita-e-retrogradazione-dellamido/\n• https://www.altroconsumo.it/alimentazione/pane/consigli/scongelare-il-pane\n• https://www.liebherr.com/it-ch/frigoriferi-congelatori/freshmag/idee-per-la-freschezza/conservazione-del-pane-8274884\n\n#scienza #cucina #pane #unmillimetrosotto #chimica",
+ "fonti": [
+  {
+   "titolo": "Idealista: il freddo indurisce il pane più in fretta (retrogradazione)",
+   "url": "https://www.idealista.it/news/node/421281"
+  },
+  {
+   "titolo": "Geopop: retrogradazione dell'amido, struttura cristallina",
+   "url": "https://www.geopop.it/perche-il-pane-diventa-duro-se-lasciato-allaria-colpa-di-umidita-e-retrogradazione-dellamido/"
+  },
+  {
+   "titolo": "Altroconsumo: congelare a fette, scongelare a temperatura ambiente",
+   "url": "https://www.altroconsumo.it/alimentazione/pane/consigli/scongelare-il-pane"
+  },
+  {
+   "titolo": "Liebherr: frigo solo con caldo e umidità elevati",
+   "url": "https://www.liebherr.com/it-ch/frigoriferi-congelatori/freshmag/idee-per-la-freschezza/conservazione-del-pane-8274884"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 24.0
+ }
+}

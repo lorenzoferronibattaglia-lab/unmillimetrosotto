@@ -3706,3 +3706,91 @@ def fridge_paper(cr, cx, base_y, t=0.0, pull=0.0, worn=1.0):
     # motore/compressore in basso che vibra
     shake = 4 * math.sin(t * 40) * worn
     E.rounded_rect(cr, fx - 200 + shake, top + 760, 140, 100, 16); cr.set_source_rgb(0.40, 0.42, 0.48); cr.fill()
+
+
+# ------------------------------------------------------------------ microscopio (linea "un millimetro sotto")
+def onion_cells(cr, cx, cy, r, t=0.0, cut=0.0, cold=0.0):
+    """Cellule di cipolla viste al microscopio: vacuoli con enzimi (verdi) separati dalle molecole di zolfo (gialle).
+    cut 0→1: la lama rompe le pareti, enzimi e zolfo si incontrano e nasce il gas (nuvolette viola che salgono).
+    cold 0→1: tutto rallenta e il gas è meno."""
+    rnd = random.Random(21)
+    cw, ch = 230, 170
+    speed = E.lerp(1.0, 0.25, cold)
+    # pareti cellulari
+    for row in range(-3, 4):
+        for col in range(-3, 4):
+            x0 = cx + col * cw + (cw / 2 if row % 2 else 0) - cw / 2
+            y0 = cy + row * ch - ch / 2
+            broken = cut > 0.05 and abs((x0 + cw / 2) - cx) < cw * (0.6 + 1.6 * cut)
+            E.rounded_rect(cr, x0 + 6, y0 + 6, cw - 12, ch - 12, 26)
+            cr.set_source_rgb(0.96, 0.92, 0.98); cr.fill_preserve()
+            cr.set_source_rgba(0.55, 0.35, 0.65, 0.35 if broken else 1.0)
+            cr.set_line_width(8); cr.set_dash([22, 18] if broken else []); cr.stroke(); cr.set_dash([])
+            mx, my = x0 + cw / 2, y0 + ch / 2
+            k = E.clamp(cut * 1.6) if broken else 0.0
+            # vacuolo con enzimi
+            vx = mx - 45 + 35 * k; vy = my
+            if k < 0.9:
+                E.circle(cr, vx, vy, 34, (0.85, 0.95, 0.85), stroke=(0.25, 0.55, 0.30), lw=4, alpha=1 - k)
+            for j in range(3):
+                a = t * 2 * speed + j * 2.1
+                E.circle(cr, vx + 14 * math.cos(a) * (1 + k), vy + 14 * math.sin(a), 9, (0.30, 0.75, 0.40), lw=3)
+            # molecole di zolfo
+            for j in range(3):
+                a = -t * 1.6 * speed + j * 2.1 + mx
+                sx = mx + 50 - 40 * k + 18 * math.cos(a); sy = my + 18 * math.sin(a)
+                E.circle(cr, sx, sy, 10, E.YELLOW, lw=3)
+    # lama
+    if 0.0 < cut < 1.0 or cut >= 1.0:
+        bx = cx + 30 * math.sin(t * 3)
+        by = cy - r - 120 + (r * 2 + 240) * E.clamp(cut * 1.3)
+        cr.move_to(bx - 26, by - 300); cr.line_to(bx + 26, by - 300); cr.line_to(bx + 4, by); cr.close_path()
+        cr.set_source_rgb(*E.STEEL); cr.fill_preserve(); cr.set_source_rgb(*E.INK); cr.set_line_width(5); cr.stroke()
+    # gas lacrimogeno che sale
+    gas = E.clamp((cut - 0.3) / 0.5) * E.lerp(1.0, 0.3, cold)
+    if gas > 0.02:
+        n = int(22 * gas)
+        for i in range(n):
+            ph = (t * 0.35 * speed + i / max(n, 1)) % 1.0
+            x = cx + rnd.uniform(-r * 0.7, r * 0.7) + 25 * math.sin(t + i)
+            y = cy + r * 0.5 - (r * 1.6) * ph
+            E.circle(cr, x, y, 16 + 14 * ph, (0.70, 0.45, 0.95), lw=0, alpha=0.75 * gas * (1 - ph))
+    if cold > 0.05:
+        for i in range(10):
+            ph = (t * 0.2 + i / 10) % 1.0
+            E.outlined_text(cr, "❄", cx - r + 60 + (i * 97) % int(2 * r - 120), cy - r + 80 + (2 * r - 160) * ph, 38,
+                            fill=(0.80, 0.92, 1.0), lw=0, alpha=0.8 * cold)
+
+
+def starch_chains(cr, cx, cy, r, t=0.0, swell=1.0, cold=0.0):
+    """Amido nel pane: catene (perline) aperte e gonfie d'acqua (gocce blu) quando è fresco;
+    col freddo le catene si richiudono in fasci paralleli (cristallo) e l'acqua esce."""
+    rnd = random.Random(33)
+    n = 9
+    water = []
+    for i in range(n):
+        base_y = cy - r + 120 + i * (2 * r - 240) / (n - 1)
+        for j in range(11):
+            u = j / 10.0
+            # forma aperta: onde ampie e sfasate; forma chiusa: righe dritte e strette al centro
+            open_x = cx - r + 80 + u * (2 * r - 160)
+            open_y = base_y + 55 * math.sin(u * 6.0 + i * 1.7 + 0.6 * math.sin(t * 1.5 + i)) * swell
+            tight_y = cy - 150 + i * 38 + 3 * math.sin(t * 4 + j)
+            x = open_x
+            y = E.lerp(open_y, tight_y, cold)
+            if j:
+                cr.move_to(px, py); cr.line_to(x, y)
+                cr.set_source_rgb(0.85, 0.68, 0.35); cr.set_line_width(8); cr.stroke()
+            px, py = x, y
+            E.circle(cr, x, y, 14, (0.98, 0.88, 0.60), stroke=(0.55, 0.40, 0.18), lw=4)
+            if j % 3 == 1:
+                water.append((x + rnd.uniform(-30, 30), y + rnd.uniform(25, 45)))
+    # acqua: dentro tra le catene quando fresco, espulsa verso il bordo col freddo
+    for k, (wx, wy) in enumerate(water):
+        ang = math.atan2(wy - cy, wx - cx)
+        ox = cx + (r - 60) * math.cos(ang); oy = cy + (r - 60) * math.sin(ang)
+        x = E.lerp(wx, ox, cold) + 4 * math.sin(t * 3 + k); y = E.lerp(wy, oy, cold)
+        cr.move_to(x, y - 16); cr.curve_to(x + 12, y, x + 10, y + 12, x, y + 12); cr.curve_to(x - 10, y + 12, x - 12, y, x, y - 16)
+        cr.set_source_rgb(0.40, 0.70, 1.0); cr.fill()
+    if cold > 0.05:
+        E.outlined_text(cr, "CRISTALLO", cx, cy + 260, 70, fill=(0.80, 0.92, 1.0), lw=9, alpha=cold)

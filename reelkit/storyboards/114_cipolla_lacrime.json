@@ -1,0 +1,75 @@
+{
+ "id": "114_cipolla_lacrime",
+ "paragraphs": [
+  {
+   "text": "Prima di tagliare la cipolla mettila dieci minuti in freezer: piangerai molto meno. Ma il motivo è un millimetro sotto, dentro le sue cellule.",
+   "scene": {
+    "type": "micro",
+    "micro": "onion",
+    "title": [
+     "PERCHÉ LA CIPOLLA",
+     "TI FA PIANGERE"
+    ],
+    "title_size": 92,
+    "scale": "cellule × 400",
+    "stamp": {
+     "text": "10 MINUTI",
+     "at": "dieci"
+    }
+   }
+  },
+  {
+   "text": "Nella cipolla intera gli enzimi e le molecole di zolfo stanno separati. Ma il coltello rompe le cellule, quindi si incontrano e producono un gas che vola fino ai tuoi occhi. Il freddo rallenta gli enzimi, quindi esce meno gas.",
+   "scene": {
+    "type": "micro",
+    "micro": "onion",
+    "title": [
+     "IL COLTELLO",
+     "LI FA INCONTRARE"
+    ],
+    "title_size": 92,
+    "scale": "cellule × 400",
+    "cut_at": "coltello",
+    "cold_at": "freddo",
+    "labels": [
+     {
+      "text": "GAS IRRITANTE",
+      "at": "gas",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 56,
+      "color": "#8a4fd1"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi piange ogni volta che fa il soffritto.",
+   "scene": {
+    "type": "end",
+    "line": "10 MINUTI IN FREEZER",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché la cipolla ti fa piangere? Il motivo è un millimetro sotto, dentro le sue cellule 🧅 Nella cipolla intera gli enzimi e le molecole di zolfo stanno in compartimenti separati. Quando il coltello rompe le cellule si incontrano e producono un gas volatile, il fattore lacrimogeno (propantial-S-ossido), che arriva agli occhi e fa partire le lacrime.\n\n• 10 minuti in freezer prima di tagliarla ne riducono l'effetto\n• coltello ben affilato: rompe meno cellule\n• se devi tagliarne tante, gli occhialini funzionano davvero\n\nMandalo a chi piange ogni volta che fa il soffritto 👇\n\nFonti:\n• https://www.focus.it/scienza/scienze/perche-le-cipolle-fanno-piangere\n• https://www.geopop.it/perche-piangiamo-quando-tagliamo-le-cipolle-e-colpa-del-fattore-lacrimogeno/\n• https://www.nature.com/articles/419685a\n\n#scienza #cucina #cipolla #unmillimetrosotto #chimica",
+ "sources": [
+  {
+   "titolo": "Focus: perché le cipolle fanno piangere (freezer 10 minuti)",
+   "url": "https://www.focus.it/scienza/scienze/perche-le-cipolle-fanno-piangere"
+  },
+  {
+   "titolo": "Geopop: il fattore lacrimogeno si forma dopo il taglio",
+   "url": "https://www.geopop.it/perche-piangiamo-quando-tagliamo-le-cipolle-e-colpa-del-fattore-lacrimogeno/"
+  },
+  {
+   "titolo": "Nature 2002: lachrymatory-factor synthase",
+   "url": "https://www.nature.com/articles/419685a"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}
