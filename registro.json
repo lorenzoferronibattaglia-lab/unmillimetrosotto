@@ -1258,6 +1258,20 @@
    "publish": "2026-12-14T18:00+01:00",
    "vidiq_post_id": "ef3e1716-c53f-49e9-baa5-850a73862c99",
    "formato": "meccanismo, voce Lopipo"
+  },
+  {
+   "id": "114_cipolla_lacrime",
+   "publish": null,
+   "vidiq_post_id": "18f526fe-0d29-4915-b1de-d00f0f69ea6d",
+   "formato": "micro (lente), voce Lopipo",
+   "stato": "bozza, attesa ok"
+  },
+  {
+   "id": "115_pane_frigo",
+   "publish": null,
+   "vidiq_post_id": "542e295e-9441-42c8-9d3b-afee34f9b187",
+   "formato": "micro (lente), voce Lopipo",
+   "stato": "bozza, attesa ok"
   }
  ],
  "lezioni": [
@@ -1299,7 +1313,8 @@
   "4/12: CORREZIONE: le share arrivano tardi (scaldabagno 0 a 15h -> 9 a 39h): giudicare share solo dopo >=24h. A 36-48h: pasta TMC 10,1/1k, lavatrice notte 8,7/1k, scaldabagno 4,9/1k, Mpemba 0. 3/12 provvisori: monopattino 13/1k (record), termostato 5,5, carne 0 share ma 66% visione media. Pericolo concreto incendio/elettrico = formato più condiviso; curiosità pure (Mpemba, dita) 0 share.",
   "4/12 (Lorenzo: 'abbiamo fatto schifo'): outlier search -> concorrente diretto @casaspiegata_ (2D animato, 7k follower) fa 190k-880k con hook SINTOMO->causa->soluzione ('Termosifone caldo sotto e freddo sopra?', 'Perché la lavatrice puzza?', 'L'asciugamano non asciuga più?'). Altro formato virale: 'a cosa serve questo dettaglio' (buco della molletta 3,1M). Nuovo formato 'sintomo_causa_soluzione' da testare (reel 102-105); 98-101 tenuti in riserva.",
   "7/12: outlier search -> @casaspiegata_ 7,1k->45,1k follower in ~3 settimane con 'come funziona dentro' l'elettrodomestico + errore (lavatrice va lenta apposta 864k, lavastoviglie 966k, termosifone 884k). Termosifoni dominano (3,3M/1,7M). Costi in euro (stufetta 1,80€ 271k). Lorenzo 'Vai': prodotti 106-109 (fanghi termosifone, sifone puzza, stufetta costo, polvere termosifone), hook_test 'meccanismo'.",
-  "11/12: reel 106-109 (formato meccanismo) i peggiori di sempre: fanghi 210 views 1 share, polvere 211 (skip 73%, visione 15%), stufetta 239, sifone 212 (skip 70%). Reach giornaliera in calo continuo: 5,2k (5/12) -> 0,8k (9/12). Follower comunque +59 in 6 giorni (1.138 -> 1.197), da reel vecchi. Pausa produzione in corso; ipotesi: problema di esecuzione video / distribuzione account, non di tema."
+  "11/12: reel 106-109 (formato meccanismo) i peggiori di sempre: fanghi 210 views 1 share, polvere 211 (skip 73%, visione 15%), stufetta 239, sifone 212 (skip 70%). Reach giornaliera in calo continuo: 5,2k (5/12) -> 0,8k (9/12). Follower comunque +59 in 6 giorni (1.138 -> 1.197), da reel vecchi. Pausa produzione in corso; ipotesi: problema di esecuzione video / distribuzione account, non di tema.",
+  "14/12: Lorenzo cambia linea: video sul livello microscopico ('un millimetro sotto'). Scena 'micro' creata."
  ],
  "voce_attuale": {
   "nome": "Francesco - Natural, Warm and Confident",
