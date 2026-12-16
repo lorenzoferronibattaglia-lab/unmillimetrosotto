@@ -1,0 +1,27 @@
+{
+ "id": "116_fiocco_sei_punte",
+ "titolo": null,
+ "durata_s": 34.9,
+ "caratteri_voce": 480,
+ "didascalia": "Perché ogni fiocco di neve ha 6 punte? ❄️ Il motivo è un millimetro sotto. Quando l'acqua gela, le sue molecole (due idrogeni e un ossigeno) si dispongono a esagono: ogni cristallo di neve parte da un piccolo cuore a sei lati e i bracci crescono dai sei angoli.\n\nPrecipitando tra le nuvole il cristallo incontra temperature e umidità sempre diverse, e ogni cambiamento fa crescere i bracci in modo leggermente diverso: per questo non ne trovi due uguali.\n\nCuriosità: Keplero se lo chiese nel 1611, quando un fiocco gli cadde sulla manica.\n\nMandalo a chi aspetta la neve a Natale 👇\n\nFonti:\n• https://www.artribune.com/?p=1051280\n• https://www.montagna.tv/?p=212202\n• https://www.geopop.it/quanti-tipi-diversi-di-fiocchi-di-neve-esistono/\n\n#neve #inverno #scienza #unmillimetrosotto #natale",
+ "fonti": [
+  {
+   "titolo": "Artribune / Royal Society: molecole d'acqua disposte a esagono, Keplero 1611",
+   "url": "https://www.artribune.com/?p=1051280"
+  },
+  {
+   "titolo": "Montagna.tv: nucleo esagonale e bracci diversi",
+   "url": "https://www.montagna.tv/?p=212202"
+  },
+  {
+   "titolo": "Geopop: struttura esagonale dei cristalli",
+   "url": "https://www.geopop.it/quanti-tipi-diversi-di-fiocchi-di-neve-esistono/"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 0,
+  "istante_s": 0
+ }
+}

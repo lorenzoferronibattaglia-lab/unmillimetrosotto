@@ -3794,3 +3794,153 @@ def starch_chains(cr, cx, cy, r, t=0.0, swell=1.0, cold=0.0):
         cr.set_source_rgb(0.40, 0.70, 1.0); cr.fill()
     if cold > 0.05:
         E.outlined_text(cr, "CRISTALLO", cx, cy + 260, 70, fill=(0.80, 0.92, 1.0), lw=9, alpha=cold)
+
+
+def snowflake_grow(cr, cx, cy, r, t=0.0, order=0.0, grow=0.0):
+    """Molecole d'acqua: da sparse e in movimento (order=0) a reticolo esagonale (order=1);
+    grow 0→1 fa crescere sei bracci di fiocco dal centro."""
+    rnd = random.Random(7)
+    # reticolo a nido d'ape
+    d = 80
+    pts = []
+    for i in range(-7, 8):
+        for j in range(-7, 8):
+            x = cx + d * (i + 0.5 * j)
+            y = cy + d * (math.sqrt(3) / 2) * j
+            if math.hypot(x - cx, y - cy) < r - 40:
+                pts.append((x, y))
+    # legami del reticolo
+    if order > 0.3:
+        for (x1, y1) in pts:
+            for (x2, y2) in pts:
+                if x1 < x2 or (x1 == x2 and y1 < y2):
+                    if abs(math.hypot(x2 - x1, y2 - y1) - d) < 2:
+                        cr.move_to(x1, y1); cr.line_to(x2, y2)
+        cr.set_source_rgba(0.75, 0.88, 1.0, 0.6 * E.clamp((order - 0.3) / 0.7)); cr.set_line_width(4); cr.set_dash([8, 8]); cr.stroke(); cr.set_dash([])
+    for k, (x, y) in enumerate(pts):
+        jx, jy = rnd.uniform(-60, 60), rnd.uniform(-60, 60)
+        x0 = x + jx * (1 - order) + 18 * (1 - order) * math.sin(t * 5 + k)
+        y0 = y + jy * (1 - order) + 18 * (1 - order) * math.cos(t * 4 + k)
+        ang = (1 - order) * (rnd.uniform(-3, 3) + t) + order * (k % 6) * math.pi / 3
+        water_molecule(cr, x0, y0, 0.75, ang)
+    # sei bracci che crescono
+    if grow > 0.02:
+        L = (r - 70) * grow
+        for a in range(6):
+            ang = a * math.pi / 3 - math.pi / 2
+            ex, ey = cx + L * math.cos(ang), cy + L * math.sin(ang)
+            cr.move_to(cx, cy); cr.line_to(ex, ey)
+            cr.set_source_rgba(1, 1, 1, 0.95); cr.set_line_width(18); cr.stroke()
+            for s in (0.45, 0.7):
+                if grow > s:
+                    bx, by = cx + L * s * math.cos(ang), cy + L * s * math.sin(ang)
+                    for side in (-1, 1):
+                        b2 = ang + side * math.pi / 3
+                        ll = 70 * (grow - s) / (1 - s) + 20
+                        cr.move_to(bx, by); cr.line_to(bx + ll * math.cos(b2), by + ll * math.sin(b2))
+                        cr.set_line_width(12); cr.stroke()
+        E.outlined_text(cr, "6", cx, cy + 30, 90, fill=E.YELLOW, lw=10, alpha=E.clamp((grow - 0.5) * 2))
+
+
+def salt_ice(cr, cx, cy, r, t=0.0, salt=0.0):
+    """Ghiaccio (molecole in fila) che si forma; con il sale gli ioni (Na+ viola, Cl- verdi) si infilano e la fila si rompe: resta liquido."""
+    rnd = random.Random(12)
+    d = 86
+    rows = []
+    for j in range(-5, 6):
+        for i in range(-5, 6):
+            x = cx + i * d + (d / 2 if j % 2 else 0); y = cy + j * d * 0.87
+            if math.hypot(x - cx, y - cy) < r - 40:
+                rows.append((x, y, rnd.uniform(-3, 3), rnd.uniform(0, 6.28)))
+    freeze = 1.0 - salt
+    for k, (x, y, a0, ph) in enumerate(rows):
+        dx = (1 - freeze) * (40 * math.sin(t * 4 + ph))
+        dy = (1 - freeze) * (40 * math.cos(t * 3.4 + ph))
+        ang = freeze * 0.0 + (1 - freeze) * (a0 + t * 2)
+        water_molecule(cr, x + dx, y + dy, 0.8, ang)
+    if freeze > 0.5:
+        cr.rectangle(cx - r, cy - r, 2 * r, 2 * r); cr.set_source_rgba(0.80, 0.92, 1.0, 0.18 * (freeze - 0.5) * 2); cr.fill()
+    # ioni del sale
+    n = int(16 * salt)
+    for i in range(n):
+        ang = i * 2.4 + t * 0.6
+        rr = (r - 90) * ((i * 37) % 100) / 100.0
+        x = cx + rr * math.cos(ang) + 20 * math.sin(t * 3 + i); y = cy + rr * math.sin(ang)
+        na = i % 2 == 0
+        E.circle(cr, x, y, 24 if na else 30, (0.62, 0.40, 0.92) if na else (0.30, 0.78, 0.45), lw=4)
+        E.outlined_text(cr, "+" if na else "−", x, y + 12, 34, fill=E.WHITE, lw=0)
+
+
+def tree_trunk(cr, cx, cy, r, t=0.0, seal=0.0, heat=0.0):
+    """Sezione del tronco: canali verticali con acqua che sale (gocce blu); seal 0→1 la base si chiude (strato ambra)
+    e l'acqua si ferma; heat fa uscire vapore dagli aghi in alto."""
+    n = 7
+    w = (2 * r - 120) / n
+    base = cy + r - 60
+    for i in range(n):
+        x = cx - r + 60 + i * w + w / 2
+        E.rounded_rect(cr, x - w * 0.32, cy - r + 40, w * 0.64, 2 * r - 100, w * 0.3)
+        cr.set_source_rgb(0.80, 0.62, 0.40); cr.fill_preserve()
+        cr.set_source_rgb(0.45, 0.30, 0.16); cr.set_line_width(5); cr.stroke()
+        flow = 1 - seal
+        for k in range(4):
+            ph = (t * 0.5 * (0.3 + flow) + k / 5 + i * 0.13) % 1.0
+            y = base - (2 * r - 160) * ph * (0.25 + 0.75 * flow)
+            cr.move_to(x, y - 30); cr.curve_to(x + 22, y, x + 18, y + 22, x, y + 22); cr.curve_to(x - 18, y + 22, x - 22, y, x, y - 30)
+            cr.set_source_rgba(0.40, 0.70, 1.0, 0.95 * (0.35 + 0.65 * flow)); cr.fill()
+    # acqua del supporto in basso e sigillo
+    cr.rectangle(cx - r, base + 10, 2 * r, 60); cr.set_source_rgba(0.40, 0.70, 1.0, 0.7 * (1 - seal)); cr.fill()
+    if seal > 0.02:
+        cr.rectangle(cx - r, base - 10, 2 * r, 30 * seal); cr.set_source_rgb(0.85, 0.60, 0.15); cr.fill()
+        E.outlined_text(cr, "SIGILLATO", cx, base - 40, 56, fill=(0.95, 0.70, 0.25), lw=8, alpha=seal)
+    if heat > 0.02:
+        for i in range(8):
+            ph = (t * 0.6 + i / 8) % 1.0
+            x = cx - r + 100 + i * (2 * r - 200) / 7
+            E.circle(cr, x + 15 * math.sin(t + i), cy - r + 80 - 90 * ph, 14 + 10 * ph, (0.90, 0.95, 1.0), lw=0, alpha=0.7 * heat * (1 - ph))
+
+
+def tongue_pole(cr, cx, cy, r, t=0.0, contact=0.0, freeze=0.0, warm=0.0):
+    """Sezione lingua (rosa, in basso) e metallo (grigio, in alto); saliva in mezzo (gocce blu);
+    freccette di calore verso il metallo; freeze trasforma la saliva in cristalli che agganciano entrambe le superfici."""
+    gap = E.lerp(160, 50, contact)
+    mtop = cy - r; my = cy - gap / 2
+    cr.rectangle(cx - r, mtop, 2 * r, my - mtop); cr.set_source_rgb(0.62, 0.67, 0.74); cr.fill()
+    for i in range(12):
+        x = cx - r + i * 70
+        cr.move_to(x, my); cr.line_to(x + 35, my + 10); cr.line_to(x + 70, my)
+    cr.set_source_rgb(0.45, 0.50, 0.58); cr.set_line_width(5); cr.stroke()
+    E.outlined_text(cr, "METALLO −10 °C", cx, mtop + 120, 50, fill=E.WHITE, lw=8)
+    ty = cy + gap / 2
+    cr.rectangle(cx - r, ty, 2 * r, cy + r - ty); cr.set_source_rgb(0.95, 0.55, 0.60); cr.fill()
+    for i in range(10):
+        x = cx - r + 40 + i * 80
+        E.circle(cr, x, ty + 24 + 6 * math.sin(i), 26, (0.98, 0.65, 0.70), stroke=(0.80, 0.35, 0.42), lw=4)
+    E.outlined_text(cr, "LINGUA 37 °C", cx, cy + r - 80, 50, fill=E.WHITE, lw=8)
+    # saliva / ghiaccio
+    for i in range(12):
+        x = cx - r + 60 + i * 66
+        y = cy + 6 * math.sin(t * 3 + i) * (1 - freeze)
+        if freeze < 0.5:
+            cr.move_to(x, y - 18); cr.curve_to(x + 14, y, x + 12, y + 14, x, y + 14); cr.curve_to(x - 12, y + 14, x - 14, y, x, y - 18)
+            cr.set_source_rgba(0.40, 0.70, 1.0, 1 - freeze); cr.fill()
+        if freeze > 0.3:
+            k = E.clamp((freeze - 0.3) / 0.7)
+            for a in range(3):
+                ang = a * math.pi / 3
+                L = gap / 2 * k + 6
+                cr.move_to(x - L * math.cos(ang + math.pi / 2), y - L * math.sin(ang + math.pi / 2))
+                cr.line_to(x + L * math.cos(ang + math.pi / 2), y + L * math.sin(ang + math.pi / 2))
+            cr.set_source_rgba(0.85, 0.95, 1.0, k); cr.set_line_width(7); cr.stroke()
+    # calore che sale verso il metallo
+    if contact > 0.3 and warm < 0.5:
+        for i in range(6):
+            ph = (t * 1.4 + i / 6) % 1.0
+            x = cx - r + 120 + i * 120
+            y = ty + 60 - (gap + 120) * ph
+            cr.move_to(x, y + 30); cr.line_to(x, y); cr.line_to(x - 14, y + 16); cr.move_to(x, y); cr.line_to(x + 14, y + 16)
+            cr.set_source_rgba(1.0, 0.45, 0.25, 0.9 * (1 - ph)); cr.set_line_width(7); cr.stroke()
+    if warm > 0.02:
+        for i in range(10):
+            ph = (t * 0.8 + i / 10) % 1.0
+            E.circle(cr, cx - r + 60 + i * 76, cy - 40 + 80 * ph, 12, (0.55, 0.80, 1.0), lw=0, alpha=warm * (1 - ph))

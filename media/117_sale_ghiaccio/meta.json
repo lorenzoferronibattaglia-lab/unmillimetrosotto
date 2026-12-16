@@ -1,0 +1,27 @@
+{
+ "id": "117_sale_ghiaccio",
+ "titolo": null,
+ "durata_s": 26.4,
+ "caratteri_voce": 423,
+ "didascalia": "Perché si butta il sale sulle strade? 🧂❄️ Il sale non \"scioglie\" il ghiaccio come il fuoco: abbassa la temperatura a cui l'acqua gela. Per diventare ghiaccio le molecole d'acqua devono ordinarsi in un cristallo; gli ioni del sale si mettono in mezzo e interferiscono con la crescita dei cristalli. Si chiama abbassamento crioscopico.\n\n• funziona meglio se lo spargi prima che si formi il ghiaccio\n• riduce il rischio, non lo annulla\n• il sale fa male a piante, suolo e falde: usalo con giudizio\n\nMandalo a chi spala la neve davanti a casa 👇\n\nFonti:\n• https://www.geopop.it/perche-in-inverno-si-sparge-il-sale-sulle-strade/\n• https://www.ilmeteo.net/notizie/divulgazione/gelate-e-salatura-strade-limiti-e-problemi.html\n• https://www.geopop.it/il-sale-antigelo-e-dannoso-per-lambiente-i-motivi-e-le-soluzioni/\n\n#neve #ghiaccio #inverno #scienza #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Geopop: il sale abbassa il punto di congelamento",
+   "url": "https://www.geopop.it/perche-in-inverno-si-sparge-il-sale-sulle-strade/"
+  },
+  {
+   "titolo": "iLMeteo: la salatura riduce ma non annulla il rischio",
+   "url": "https://www.ilmeteo.net/notizie/divulgazione/gelate-e-salatura-strade-limiti-e-problemi.html"
+  },
+  {
+   "titolo": "Geopop: il sale antigelo danneggia l'ambiente",
+   "url": "https://www.geopop.it/il-sale-antigelo-e-dannoso-per-lambiente-i-motivi-e-le-soluzioni/"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 23.8
+ }
+}

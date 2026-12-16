@@ -1,0 +1,27 @@
+{
+ "id": "118_albero_aghi",
+ "titolo": null,
+ "durata_s": 25.2,
+ "caratteri_voce": 434,
+ "didascalia": "Il tuo albero di Natale vero perde gli aghi? 🎄 Un abete in casa beve parecchio: anche uno piccolo può richiedere uno o due litri d'acqua. Il motivo per cui si spoglia è un millimetro sotto: se l'acqua nel supporto finisce, la base del tronco si secca e si forma una specie di sigillo che impedisce di assorbire altra acqua, anche quando poi la rabbocchi.\n\n• controlla e rabbocca l'acqua almeno a giorni alterni\n• tienilo lontano da termosifoni e fonti di calore\n• scegli una stanza fresca\n\nMandalo a chi ha l'albero vero accanto al termosifone 👇\n\nFonti:\n• https://www.greenme.it/?p=987298\n• https://www.greenme.it/?p=1328062\n• https://www.altroconsumo.it/casa-energia/pulizie/consigli/albero-di-natale\n\n#natale #alberodinatale #scienza #casa #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "GreenMe: 1-2 litri d'acqua, lontano dal termosifone",
+   "url": "https://www.greenme.it/?p=987298"
+  },
+  {
+   "titolo": "GreenMe: se la base si secca si forma un sigillo",
+   "url": "https://www.greenme.it/?p=1328062"
+  },
+  {
+   "titolo": "Altroconsumo: col caldo perde gli aghi",
+   "url": "https://www.altroconsumo.it/casa-energia/pulizie/consigli/albero-di-natale"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 22.1
+ }
+}

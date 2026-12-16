@@ -1,0 +1,77 @@
+{
+ "id": "118_albero_aghi",
+ "paragraphs": [
+  {
+   "text": "Un abete vero in casa può bere uno o due litri d'acqua. Ma se il supporto resta asciutto perde gli aghi, e il motivo è un millimetro sotto, nel tronco.",
+   "scene": {
+    "type": "micro",
+    "micro": "trunk",
+    "title": [
+     "L'ALBERO VERO",
+     "PERDE GLI AGHI?"
+    ],
+    "title_size": 96,
+    "scale": "tronco × 200",
+    "bg": "#2a3a22",
+    "stamp": {
+     "text": "1-2 LITRI",
+     "at": "litri"
+    }
+   }
+  },
+  {
+   "text": "Il tronco beve dai suoi canali, come tante cannucce. Ma se la base si secca si forma un sigillo, quindi l'acqua non entra più nemmeno quando riempi il supporto. E vicino al termosifone gli aghi si seccano ancora prima.",
+   "scene": {
+    "type": "micro",
+    "micro": "trunk",
+    "title": [
+     "SE SI SECCA,",
+     "SI SIGILLA"
+    ],
+    "title_size": 96,
+    "scale": "tronco × 200",
+    "bg": "#2a3a22",
+    "seal_at": "sigillo",
+    "heat_at": "termosifone",
+    "labels": [
+     {
+      "text": "ACQUA SEMPRE NEL SUPPORTO",
+      "at": "riempi",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 48,
+      "color": "#2f7ad1"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha l'albero vero accanto al termosifone.",
+   "scene": {
+    "type": "end",
+    "line": "MAI A SECCO, MAI AL CALDO",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Il tuo albero di Natale vero perde gli aghi? 🎄 Un abete in casa beve parecchio: anche uno piccolo può richiedere uno o due litri d'acqua. Il motivo per cui si spoglia è un millimetro sotto: se l'acqua nel supporto finisce, la base del tronco si secca e si forma una specie di sigillo che impedisce di assorbire altra acqua, anche quando poi la rabbocchi.\n\n• controlla e rabbocca l'acqua almeno a giorni alterni\n• tienilo lontano da termosifoni e fonti di calore\n• scegli una stanza fresca\n\nMandalo a chi ha l'albero vero accanto al termosifone 👇\n\nFonti:\n• https://www.greenme.it/?p=987298\n• https://www.greenme.it/?p=1328062\n• https://www.altroconsumo.it/casa-energia/pulizie/consigli/albero-di-natale\n\n#natale #alberodinatale #scienza #casa #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "GreenMe: 1-2 litri d'acqua, lontano dal termosifone",
+   "url": "https://www.greenme.it/?p=987298"
+  },
+  {
+   "titolo": "GreenMe: se la base si secca si forma un sigillo",
+   "url": "https://www.greenme.it/?p=1328062"
+  },
+  {
+   "titolo": "Altroconsumo: col caldo perde gli aghi",
+   "url": "https://www.altroconsumo.it/casa-energia/pulizie/consigli/albero-di-natale"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

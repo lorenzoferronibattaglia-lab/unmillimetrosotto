@@ -1850,6 +1850,14 @@ def micro(cr, t, ctx, par, spec):
         P.onion_cells(cr, cx, cy, r, t=t, cut=anchor("cut_at", 2.0), cold=anchor("cold_at", 1.0))
     elif kind == "starch":
         P.starch_chains(cr, cx, cy, r, t=t, swell=1.0, cold=anchor("cold_at", 1.6))
+    elif kind == "snowflake":
+        P.snowflake_grow(cr, cx, cy, r, t=t, order=anchor("order_at", 1.5), grow=anchor("grow_at", 2.5))
+    elif kind == "salt":
+        P.salt_ice(cr, cx, cy, r, t=t, salt=anchor("salt_at", 1.5))
+    elif kind == "trunk":
+        P.tree_trunk(cr, cx, cy, r, t=t, seal=anchor("seal_at", 1.2), heat=anchor("heat_at", 1.0))
+    elif kind == "tongue":
+        P.tongue_pole(cr, cx, cy, r, t=t, contact=anchor("contact_at", 0.8), freeze=anchor("freeze_at", 1.0), warm=anchor("warm_at", 1.0))
     cr.restore()
     E.lens_frame(cr, cx, cy, rr)
     # badge scala

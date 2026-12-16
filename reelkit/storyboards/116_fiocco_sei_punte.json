@@ -1,0 +1,77 @@
+{
+ "id": "116_fiocco_sei_punte",
+ "paragraphs": [
+  {
+   "text": "Ogni fiocco di neve ha sei punte, sempre. Ma il motivo è un millimetro sotto: nel modo in cui si incastrano le molecole d'acqua.",
+   "scene": {
+    "type": "micro",
+    "micro": "snowflake",
+    "title": [
+     "PERCHÉ SEMPRE",
+     "6 PUNTE?"
+    ],
+    "title_size": 96,
+    "scale": "molecole × 10 milioni",
+    "bg": "#16324f",
+    "stamp": {
+     "text": "SEMPRE 6",
+     "at": "sei"
+    }
+   }
+  },
+  {
+   "text": "Ogni molecola ha due idrogeni e un ossigeno, quindi quando gela si aggancia alle vicine sempre con lo stesso angolo. Ma l'unico modo di incastrarsi tutte è a esagono, quindi il cristallo cresce da sei angoli. E ogni braccio cambia con il freddo e l'umidità che incontra, quindi non ne trovi due uguali.",
+   "scene": {
+    "type": "micro",
+    "micro": "snowflake",
+    "title": [
+     "L'ACQUA GELA",
+     "A ESAGONO"
+    ],
+    "title_size": 96,
+    "scale": "molecole × 10 milioni",
+    "bg": "#16324f",
+    "order_at": "aggancia",
+    "grow_at": "cresce",
+    "labels": [
+     {
+      "text": "NESSUNO UGUALE",
+      "at": "uguali",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 54,
+      "color": "#2f7ad1"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi aspetta la neve a Natale.",
+   "scene": {
+    "type": "end",
+    "line": "6 PUNTE, MAI UGUALI",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché ogni fiocco di neve ha 6 punte? ❄️ Il motivo è un millimetro sotto. Quando l'acqua gela, le sue molecole (due idrogeni e un ossigeno) si dispongono a esagono: ogni cristallo di neve parte da un piccolo cuore a sei lati e i bracci crescono dai sei angoli.\n\nPrecipitando tra le nuvole il cristallo incontra temperature e umidità sempre diverse, e ogni cambiamento fa crescere i bracci in modo leggermente diverso: per questo non ne trovi due uguali.\n\nCuriosità: Keplero se lo chiese nel 1611, quando un fiocco gli cadde sulla manica.\n\nMandalo a chi aspetta la neve a Natale 👇\n\nFonti:\n• https://www.artribune.com/?p=1051280\n• https://www.montagna.tv/?p=212202\n• https://www.geopop.it/quanti-tipi-diversi-di-fiocchi-di-neve-esistono/\n\n#neve #inverno #scienza #unmillimetrosotto #natale",
+ "sources": [
+  {
+   "titolo": "Artribune / Royal Society: molecole d'acqua disposte a esagono, Keplero 1611",
+   "url": "https://www.artribune.com/?p=1051280"
+  },
+  {
+   "titolo": "Montagna.tv: nucleo esagonale e bracci diversi",
+   "url": "https://www.montagna.tv/?p=212202"
+  },
+  {
+   "titolo": "Geopop: struttura esagonale dei cristalli",
+   "url": "https://www.geopop.it/quanti-tipi-diversi-di-fiocchi-di-neve-esistono/"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

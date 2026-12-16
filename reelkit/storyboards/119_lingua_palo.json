@@ -1,0 +1,82 @@
+{
+ "id": "119_lingua_palo",
+ "paragraphs": [
+  {
+   "text": "La saliva è acqua al novantanove per cento. Ma è proprio per questo che la lingua resta incollata a un palo ghiacciato, e il motivo è un millimetro sotto.",
+   "scene": {
+    "type": "micro",
+    "micro": "tongue",
+    "title": [
+     "LINGUA SUL",
+     "PALO GELATO"
+    ],
+    "title_size": 96,
+    "scale": "superficie × 1000",
+    "bg": "#1d2b44",
+    "stamp": {
+     "text": "99% ACQUA",
+     "at": "novantanove"
+    }
+   }
+  },
+  {
+   "text": "Il metallo ti porta via il calore più in fretta di quanto il sangue riesca a scaldare la lingua. Quindi la saliva gela in un attimo, e il ghiaccio si aggrappa alla lingua e al metallo come una colla. Ma non tirare: versa acqua tiepida e si stacca da sola.",
+   "scene": {
+    "type": "micro",
+    "micro": "tongue",
+    "title": [
+     "IL GHIACCIO",
+     "FA DA COLLA"
+    ],
+    "title_size": 96,
+    "scale": "superficie × 1000",
+    "bg": "#1d2b44",
+    "contact_at": "metallo",
+    "freeze_at": "gela",
+    "warm_at": "tiepida",
+    "labels": [
+     {
+      "text": "NON TIRARE: ACQUA TIEPIDA",
+      "at": "tirare",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#e63946"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ha bambini che leccano tutto.",
+   "scene": {
+    "type": "end",
+    "line": "ACQUA TIEPIDA, NON STRAPPARE",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché la lingua resta incollata a un palo ghiacciato? 🥶 La saliva è acqua al 99,5%. Il metallo conduce il calore benissimo: assorbe il calore della lingua più in fretta di quanto il corpo riesca a fornirlo, la saliva gela quasi all'istante e il ghiaccio si aggrappa sia alla lingua sia al metallo.\n\n• non strappare: si rischiano lesioni\n• versa acqua tiepida per sciogliere il ghiaccio\n• legno e plastica conducono meno il calore, per questo non succede\n\nMandalo a chi ha bambini che leccano tutto 👇\n\nFonti:\n• https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843\n• https://gizmodo.com.au/?p=843651\n• https://www.yahoo.com/news/articles/tongue-really-stuck-pole-christmas-211039078.html\n• https://www.tecnoandroid.it/news/metallo-freddo-se-lo-lecchi-la-lingua-resta-attaccata-ecco-perche-1842548/\n\n#inverno #scienza #ghiaccio #curiosità #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Gizmodo: il metallo assorbe calore più in fretta di quanto il corpo lo fornisca",
+   "url": "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843"
+  },
+  {
+   "titolo": "Gizmodo AU: saliva 99,5% acqua",
+   "url": "https://gizmodo.com.au/?p=843651"
+  },
+  {
+   "titolo": "Yahoo News: acqua tiepida, non forzare",
+   "url": "https://www.yahoo.com/news/articles/tongue-really-stuck-pole-christmas-211039078.html"
+  },
+  {
+   "titolo": "Tecnoandroid: studi norvegesi sulle lesioni",
+   "url": "https://www.tecnoandroid.it/news/metallo-freddo-se-lo-lecchi-la-lingua-resta-attaccata-ecco-perche-1842548/"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}
