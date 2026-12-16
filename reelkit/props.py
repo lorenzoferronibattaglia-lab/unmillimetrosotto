@@ -3944,3 +3944,53 @@ def tongue_pole(cr, cx, cy, r, t=0.0, contact=0.0, freeze=0.0, warm=0.0):
         for i in range(10):
             ph = (t * 0.8 + i / 10) % 1.0
             E.circle(cr, cx - r + 60 + i * 76, cy - 40 + 80 * ph, 12, (0.55, 0.80, 1.0), lw=0, alpha=warm * (1 - ph))
+
+
+def windshield_frost(cr, cx, cy, r, t=0.0, rad=0.0, frost=0.0, crack=0.0):
+    """Sezione del parabrezza di notte: cielo stellato sopra, vetro (fascia azzurra) in basso.
+    rad: il vetro irraggia calore verso il cielo (frecce rosse che salgono) e diventa blu;
+    frost: le molecole d'acqua dell'aria scendono, si posano e formano cristalli; crack: crepa da shock termico."""
+    gy = cy + 120
+    rnd = random.Random(4)
+    for i in range(30):
+        E.circle(cr, cx + rnd.uniform(-r, r), cy - r + rnd.uniform(20, 300), rnd.uniform(2, 5), (1, 1, 0.9), lw=0,
+                 alpha=0.5 + 0.5 * math.sin(t * 3 + i))
+    E.outlined_text(cr, "ARIA +2 °C", cx, cy - r + 150, 44, fill=E.WHITE, lw=7)
+    # vetro: da grigio-azzurro a blu freddo
+    col = (E.lerp(0.70, 0.45, rad), E.lerp(0.82, 0.65, rad), E.lerp(0.90, 1.0, rad))
+    cr.rectangle(cx - r, gy, 2 * r, cy + r - gy); cr.set_source_rgb(*col); cr.fill()
+    cr.move_to(cx - r, gy); cr.line_to(cx + r, gy); cr.set_source_rgb(1, 1, 1); cr.set_line_width(4); cr.stroke()
+    temp = E.lerp(2.0, -2.0, rad)
+    E.outlined_text(cr, f"VETRO {temp:+.0f} °C", cx, gy + 140, 52, fill=E.WHITE if rad < 0.5 else (0.75, 0.90, 1.0), lw=8)
+    # calore che scappa verso il cielo
+    if rad > 0.02:
+        for i in range(6):
+            ph = (t * 0.9 + i / 6) % 1.0
+            x = cx - r + 110 + i * (2 * r - 220) / 5
+            y = gy - 20 - 330 * ph
+            cr.move_to(x, y + 34); cr.line_to(x, y); cr.move_to(x - 14, y + 16); cr.line_to(x, y); cr.line_to(x + 14, y + 16)
+            cr.set_source_rgba(1.0, 0.45, 0.25, rad * (1 - ph)); cr.set_line_width(7); cr.stroke()
+    # molecole d'acqua nell'aria che scendono e si attaccano al vetro
+    n = 14
+    for i in range(n):
+        x = cx - r + 80 + i * (2 * r - 160) / (n - 1)
+        start = cy - 180 + 60 * math.sin(i * 1.7)
+        land = E.clamp(frost * 1.4 - (i % 4) * 0.1)
+        y = E.lerp(start + 25 * math.sin(t * 2 + i), gy - 26, land)
+        water_molecule(cr, x, y, 0.7, (1 - land) * (t + i) + land * 0.0)
+        if land > 0.95:
+            for a in range(3):
+                ang = a * math.pi / 3
+                L = 26 + 18 * frost
+                cr.move_to(x - L * math.cos(ang), gy - 60 - L * math.sin(ang)); cr.line_to(x + L * math.cos(ang), gy - 60 + L * math.sin(ang))
+            cr.set_source_rgba(0.92, 0.97, 1.0, 0.9); cr.set_line_width(6); cr.stroke()
+    if frost > 0.6:
+        E.outlined_text(cr, "BRINA", cx + 200, gy - 140, 56, fill=(0.85, 0.95, 1.0), lw=8, alpha=(frost - 0.6) / 0.4)
+    if crack > 0.02:
+        pts = [(cx - 40, gy), (cx + 10, gy + 70), (cx - 30, gy + 130), (cx + 40, gy + 200), (cx + 5, gy + 260)]
+        k = int(1 + crack * (len(pts) - 1))
+        cr.move_to(*pts[0])
+        for p in pts[1:k + 1]:
+            cr.line_to(*p)
+        cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
+        E.outlined_text(cr, "SHOCK TERMICO", cx + 150, gy + 70, 46, fill=E.RED, lw=8, alpha=crack)

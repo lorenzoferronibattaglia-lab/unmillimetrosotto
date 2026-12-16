@@ -1856,6 +1856,8 @@ def micro(cr, t, ctx, par, spec):
         P.salt_ice(cr, cx, cy, r, t=t, salt=anchor("salt_at", 1.5))
     elif kind == "trunk":
         P.tree_trunk(cr, cx, cy, r, t=t, seal=anchor("seal_at", 1.2), heat=anchor("heat_at", 1.0))
+    elif kind == "frost":
+        P.windshield_frost(cr, cx, cy, r, t=t, rad=anchor("rad_at", 1.5), frost=anchor("frost_at", 2.0), crack=anchor("crack_at", 0.8))
     elif kind == "tongue":
         P.tongue_pole(cr, cx, cy, r, t=t, contact=anchor("contact_at", 0.8), freeze=anchor("freeze_at", 1.0), warm=anchor("warm_at", 1.0))
     cr.restore()

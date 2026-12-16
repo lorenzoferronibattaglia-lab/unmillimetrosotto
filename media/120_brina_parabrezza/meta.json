@@ -1,0 +1,31 @@
+{
+ "id": "120_brina_parabrezza",
+ "titolo": null,
+ "durata_s": 27.0,
+ "caratteri_voce": 438,
+ "didascalia": "Stanotte non è sceso sotto zero, eppure il parabrezza è ghiacciato? ❄️🚗 Il motivo è un millimetro sotto. Con il cielo sereno il vetro perde calore per irraggiamento verso il cielo e diventa più freddo dell'aria intorno: l'umidità si deposita sulla sua superficie e gela. Per questo sotto una tettoia o in garage non succede.\n\n• mai acqua calda o bollente: lo shock termico può crepare il vetro, soprattutto se ha già una scheggiatura\n• motore acceso, aria calda sul parabrezza e un po' di pazienza\n• raschietto di plastica, mai oggetti di metallo\n• di notte puoi coprirlo con un telo o un asciugamano\n\nMandalo a chi butta l'acqua calda sul parabrezza 👇\n\nFonti:\n• https://www.focus.it/scienza/scienze/perche-si-ghiaccia-vetro-automobile\n• https://www.skuola.net/guide/parabrezza-ghiacciato-sbrinare-senza-acqua-calda.html\n• https://moveo.telepass.com/sbrinare-parabrezza-tergicristalli/\n• https://motori.quotidiano.net/comefare/tergicristallo-ghiacciato-intervenire.htm\n\n#inverno #auto #ghiaccio #scienza #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Focus: il vetro si ghiaccia anche sopra zero, irraggiamento",
+   "url": "https://www.focus.it/scienza/scienze/perche-si-ghiaccia-vetro-automobile"
+  },
+  {
+   "titolo": "Skuola.net: acqua bollente, shock termico, raschietto di plastica",
+   "url": "https://www.skuola.net/guide/parabrezza-ghiacciato-sbrinare-senza-acqua-calda.html"
+  },
+  {
+   "titolo": "Telepass Moveo: stress termico e crepe",
+   "url": "https://moveo.telepass.com/sbrinare-parabrezza-tergicristalli/"
+  },
+  {
+   "titolo": "Quotidiano Motori: motore e aria calda, no acqua calda",
+   "url": "https://motori.quotidiano.net/comefare/tergicristallo-ghiacciato-intervenire.htm"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 24.6
+ }
+}
