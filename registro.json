@@ -1272,6 +1272,36 @@
    "vidiq_post_id": "542e295e-9441-42c8-9d3b-afee34f9b187",
    "formato": "micro (lente), voce Lopipo",
    "stato": "bozza, attesa ok"
+  },
+  {
+   "id": "120_brina_parabrezza",
+   "publish": "2026-12-16T06:45+01:00",
+   "vidiq_post_id": "c6caaf15-98bd-4938-b47d-639f541b124a",
+   "formato": "micro, voce Lopipo"
+  },
+  {
+   "id": "118_albero_aghi",
+   "publish": "2026-12-16T11:30+01:00",
+   "vidiq_post_id": "e08c7a17-6f85-4304-b47f-f13ee28445e2",
+   "formato": "micro, voce Lopipo"
+  },
+  {
+   "id": "117_sale_ghiaccio",
+   "publish": "2026-12-16T18:30+01:00",
+   "vidiq_post_id": "ea3afff7-c30b-4443-98e5-a1d2d2d579a3",
+   "formato": "micro, voce Lopipo"
+  },
+  {
+   "id": "116_fiocco_sei_punte",
+   "publish": null,
+   "formato": "micro, 36 s (lungo)",
+   "stato": "pronto, non programmato"
+  },
+  {
+   "id": "119_lingua_palo",
+   "publish": null,
+   "formato": "micro",
+   "stato": "pronto, non programmato"
   }
  ],
  "lezioni": [
