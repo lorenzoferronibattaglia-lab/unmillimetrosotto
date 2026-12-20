@@ -1,0 +1,77 @@
+{
+ "id": "124_panettone_alveoli",
+ "paragraphs": [
+  {
+   "text": "Prima del panettone, il lievito madre resta sedici ore al caldo e triplica di volume. Il motivo è un millimetro sotto: è vivo.",
+   "scene": {
+    "type": "micro",
+    "micro": "dough",
+    "title": [
+     "PERCHÉ IL PANETTONE",
+     "È COSÌ SOFFICE?"
+    ],
+    "title_size": 88,
+    "scale": "impasto × 500",
+    "bg": "#3a2a1c",
+    "stamp": {
+     "text": "16 ORE, × 3",
+     "at": "sedici"
+    }
+   }
+  },
+  {
+   "text": "È pieno di lieviti e batteri che mangiano gli zuccheri della farina e liberano anidride carbonica. Ma il gas resta intrappolato nella rete di glutine, quindi si formano migliaia di bollicine. In forno si fissano, e quei buchi sono gli alveoli della fetta.",
+   "scene": {
+    "type": "micro",
+    "micro": "dough",
+    "title": [
+     "MIGLIAIA",
+     "DI BOLLICINE"
+    ],
+    "title_size": 96,
+    "scale": "impasto × 500",
+    "bg": "#3a2a1c",
+    "grow_at": "anidride",
+    "bake_at": "forno",
+    "labels": [
+     {
+      "text": "SENZA ALVEOLI NON È PANETTONE",
+      "at": "alveoli",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#c9971c"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi toglie l'uvetta dal panettone.",
+   "scene": {
+    "type": "end",
+    "line": "È TUTTO GAS INTRAPPOLATO",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché il panettone è così soffice? 🎄🍞 Alla base c'è il lievito madre, un ecosistema vivo di lieviti e batteri lattici che mangiano gli zuccheri della farina e producono anidride carbonica. In una produzione descritta da Focus, il lievito resta 16 ore a circa 20 °C e triplica il volume.\n\nIl gas resta intrappolato nella rete di glutine: la struttura alveolare della fetta è data dalle migliaia di bollicine di anidride carbonica formate dentro l'impasto. Come dicono i maestri pasticceri: se non ha alveoli, non è un vero panettone.\n\nMandalo a chi toglie l'uvetta dal panettone 👇\n\nFonti:\n• https://focus.it/cultura/curiosita/panettone-il-dolce-impossibile\n• https://www.gamberorosso.it/notizie/il-decalogo-del-panettone-perfetto-secondo-laccademia-dei-maestri-del-lievito-madre-e-del-panettone-italiano/\n• https://www.geopop.it/come-e-fatto-il-panettone-tradizionale-le-fasi-di-produzione-del-dolce-del-natale-italiano/\n\n#natale #scienza #cucina #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Focus: lievito madre, 16 ore a 20 °C, triplica",
+   "url": "https://focus.it/cultura/curiosita/panettone-il-dolce-impossibile"
+  },
+  {
+   "titolo": "Gambero Rosso: gli alveoli sono bollicine di CO2",
+   "url": "https://www.gamberorosso.it/notizie/il-decalogo-del-panettone-perfetto-secondo-laccademia-dei-maestri-del-lievito-madre-e-del-panettone-italiano/"
+  },
+  {
+   "titolo": "Geopop: lieviti e batteri producono anidride carbonica",
+   "url": "https://www.geopop.it/come-e-fatto-il-panettone-tradizionale-le-fasi-di-produzione-del-dolce-del-natale-italiano/"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

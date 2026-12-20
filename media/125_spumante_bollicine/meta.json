@@ -1,0 +1,27 @@
+{
+ "id": "125_spumante_bollicine",
+ "titolo": null,
+ "durata_s": 31.9,
+ "caratteri_voce": 482,
+ "didascalia": "Da dove nascono le bollicine dello spumante? 🥂 Le bollicine sono anidride carbonica prodotta dai lieviti durante la seconda fermentazione. Quando stappi, la pressione crolla e nel vino resta circa cinque volte la CO₂ che riuscirebbe a trattenere.\n\nMa per formare una bolla serve una minuscola sacca di gas da cui partire: nel bicchiere si nascondono in filamenti di cellulosa che arrivano dall'aria o si staccano dallo strofinaccio usato per asciugarlo. Da ogni fibra esce una bollicina dopo l'altra: è il perlage. Le ha studiate per vent'anni il fisico Gérard Liger-Belair.\n\nMandalo a chi asciuga i calici per il brindisi 👇\n\nFonti:\n• https://www.geopop.it/perche-spumante-bollicine-cosa-sono-come-si-formano/\n• https://www.ilpost.it/2021/12/31/champagne-scienza-universita-di-reims/\n• https://www.libero.it/tecnologia/bollicine-nello-champagne-come-si-formano-96695\n\n#natale #scienza #cucina #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Geopop: 5 volte la CO2, fibre di cellulosa dallo strofinaccio",
+   "url": "https://www.geopop.it/perche-spumante-bollicine-cosa-sono-come-si-formano/"
+  },
+  {
+   "titolo": "Il Post: Gérard Liger-Belair",
+   "url": "https://www.ilpost.it/2021/12/31/champagne-scienza-universita-di-reims/"
+  },
+  {
+   "titolo": "Libero: seconda fermentazione",
+   "url": "https://www.libero.it/tecnologia/bollicine-nello-champagne-come-si-formano-96695"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 28.8
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "id": "121_neve_silenzio",
+ "paragraphs": [
+  {
+   "text": "La neve fresca pesa fino a dieci volte meno dell'acqua. Ma è proprio per questo che quando nevica tutto diventa silenzioso: il motivo è un millimetro sotto.",
+   "scene": {
+    "type": "micro",
+    "micro": "snow_pores",
+    "title": [
+     "PERCHÉ LA NEVE",
+     "FA SILENZIO?"
+    ],
+    "title_size": 96,
+    "scale": "cristalli × 500",
+    "bg": "#16324f",
+    "stamp": {
+     "text": "10 VOLTE PIÙ LEGGERA",
+     "at": "dieci",
+     "size": 80
+    }
+   }
+  },
+  {
+   "text": "I cristalli si incastrano lasciando tanti buchi pieni d'aria, quindi il suono ci entra e non riesce più a uscire. Ma quando la neve si schiaccia i buchi spariscono, quindi il ghiaccio rimanda indietro i rumori.",
+   "scene": {
+    "type": "micro",
+    "micro": "snow_pores",
+    "title": [
+     "L'ARIA",
+     "MANGIA IL SUONO"
+    ],
+    "title_size": 96,
+    "scale": "cristalli × 500",
+    "bg": "#16324f",
+    "press_at": "schiaccia",
+    "labels": [
+     {
+      "text": "NEVE SCHIACCIATA = ECO",
+      "at": "schiaccia",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#e63946"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi ama il silenzio della neve.",
+   "scene": {
+    "type": "end",
+    "line": "LA NEVE È QUASI TUTTA ARIA",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché quando nevica c'è silenzio? 🤫❄️ La neve fresca è sofficissima: ha una densità da 1/5 a 1/10 di quella dell'acqua. I fiocchi sono strutture porose, piene di spazi vuoti tra i cristalli, e quegli spazi pieni d'aria assorbono il suono invece di farlo rimbalzare.\n\nQuando la neve si compatta o diventa ghiaccio i pori diminuiscono drasticamente: già nella neve compatta il volume dei pori cala di oltre il 30%, e il ghiaccio fa da superficie riflettente.\n\nMandalo a chi ama il silenzio della neve 👇\n\nFonti:\n• https://www.focus.it/ambiente/natura/e-vero-che-nevica-solo-a-o-c\n• https://www.geopop.it/perche-lambiente-sembra-piu-silenzioso-quando-cade-la-neve/\n• https://www.montagna.tv/212202/la-scienza-dei-fiocchi-di-neve/amp\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Focus: densità 1/5-1/10 dell'acqua",
+   "url": "https://www.focus.it/ambiente/natura/e-vero-che-nevica-solo-a-o-c"
+  },
+  {
+   "titolo": "Geopop: porosità e assorbimento del suono",
+   "url": "https://www.geopop.it/perche-lambiente-sembra-piu-silenzioso-quando-cade-la-neve/"
+  },
+  {
+   "titolo": "Montagna.tv: l'aria nei fiocchi attutisce il suono",
+   "url": "https://www.montagna.tv/212202/la-scienza-dei-fiocchi-di-neve/amp"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

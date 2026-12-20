@@ -3994,3 +3994,184 @@ def windshield_frost(cr, cx, cy, r, t=0.0, rad=0.0, frost=0.0, crack=0.0):
             cr.line_to(*p)
         cr.set_source_rgb(*E.INK); cr.set_line_width(7); cr.stroke()
         E.outlined_text(cr, "SHOCK TERMICO", cx + 150, gy + 70, 46, fill=E.RED, lw=8, alpha=crack)
+
+
+def _crystal(cr, x, y, s, ang, col=(0.92, 0.97, 1.0), lw=6, alpha=1.0):
+    cr.save(); cr.translate(x, y); cr.rotate(ang)
+    for a in range(3):
+        t = a * math.pi / 3
+        cr.move_to(-s * math.cos(t), -s * math.sin(t)); cr.line_to(s * math.cos(t), s * math.sin(t))
+    cr.set_source_rgba(*col, alpha); cr.set_line_width(lw); cr.stroke(); cr.restore()
+
+
+def snow_pores(cr, cx, cy, r, t=0.0, press=0.0):
+    """Neve fresca: cristalli sparsi con tanta aria; onde sonore (archi gialli) entrano e si spengono.
+    press 0→1: la neve si compatta, i cristalli si stringono e le onde rimbalzano indietro."""
+    rnd = random.Random(5)
+    pts = [(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0, 3)) for _ in range(46)]
+    pts = [(x, y, a) for x, y, a in pts if x * x + y * y < 0.8]
+    for x, y, a in pts:
+        sc = E.lerp(1.0, 0.55, press)
+        px = cx + x * (r - 60) * sc; py = cy + 60 + y * (r - 80) * sc * E.lerp(1.0, 0.6, press) + press * 120
+        _crystal(cr, px, py, E.lerp(46, 40, press), a + 0.2 * math.sin(t + a))
+    # onde sonore dall'alto a sinistra
+    for i in range(4):
+        ph = (t * 0.6 + i / 4) % 1.0
+        d = ph * r * 1.2
+        alpha_in = (1 - ph) * (1 - press)
+        cr.arc(cx - r + 40, cy - r + 40, 60 + d, 0.1, 1.4)
+        cr.set_source_rgba(1.0, 0.85, 0.30, max(0.0, 0.9 * alpha_in)); cr.set_line_width(9); cr.stroke()
+        if press > 0.3:
+            # onda che torna indietro
+            cr.arc(cx - r + 40, cy - r + 40, 60 + r * 1.2 - d, 0.1, 1.4)
+            cr.set_source_rgba(1.0, 0.55, 0.25, 0.9 * (press - 0.3) / 0.7 * (1 - ph)); cr.set_line_width(9); cr.stroke()
+    E.outlined_text(cr, "ARIA" if press < 0.5 else "GHIACCIO", cx + 160, cy - r + 130, 50, fill=E.WHITE, lw=7)
+
+
+def breath_condense(cr, cx, cy, r, t=0.0, cold=0.0):
+    """Aria espirata: molecole d'acqua sparse e veloci (vapore invisibile, a sinistra caldo arancio);
+    cold 0→1: sul lato freddo si raggruppano in goccioline bianche (la nuvoletta)."""
+    cr.rectangle(cx - r, cy - r, r, 2 * r); cr.set_source_rgba(1.0, 0.55, 0.25, 0.18); cr.fill()
+    cr.rectangle(cx, cy - r, r, 2 * r); cr.set_source_rgba(0.45, 0.70, 1.0, 0.25 * cold + 0.08); cr.fill()
+    E.outlined_text(cr, "37 °C", cx - r / 2, cy - r + 120, 52, fill=(1.0, 0.75, 0.50), lw=7)
+    E.outlined_text(cr, "−2 °C", cx + r / 2, cy - r + 120, 52, fill=(0.75, 0.88, 1.0), lw=7)
+    rnd = random.Random(9)
+    for i in range(26):
+        ph = (t * 0.25 + i / 26) % 1.0
+        y0 = cy + rnd.uniform(-r * 0.55, r * 0.55)
+        x = cx - r + 40 + ph * (2 * r - 80)
+        y = y0 + 30 * math.sin(t * 5 + i)
+        on_cold = x > cx
+        k = cold if on_cold else 0.0
+        # verso il gruppo più vicino
+        gx = cx + r * 0.45; gy = cy + (-0.3 + 0.3 * (i % 3)) * r
+        x2 = E.lerp(x, gx + 50 * math.cos(i), k * 0.8); y2 = E.lerp(y, gy + 50 * math.sin(i), k * 0.8)
+        water_molecule(cr, x2, y2, 0.55, t * 3 + i if k < 0.5 else 0.3)
+    if cold > 0.3:
+        for j in range(3):
+            gy = cy + (-0.3 + 0.3 * j) * r
+            E.circle(cr, cx + r * 0.45, gy, 70 * cold, (1, 1, 1), lw=0, alpha=0.35 * cold)
+        E.outlined_text(cr, "GOCCIOLINE", cx + r * 0.45, cy + r - 90, 46, fill=E.WHITE, lw=7, alpha=cold)
+
+
+def snow_light(cr, cx, cy, r, t=0.0, pile=0.0):
+    """pile 0: un blocco di ghiaccio trasparente, il raggio colorato lo attraversa dritto.
+    pile 1: tanti cristalli e aria, i raggi rimbalzano e tornano indietro bianchi."""
+    cols = [(1, 0.25, 0.25), (1, 0.75, 0.2), (0.3, 0.85, 0.35), (0.3, 0.6, 1.0), (0.7, 0.4, 1.0)]
+    if pile < 0.5:
+        a = 1 - pile * 2
+        E.rounded_rect(cr, cx - 170, cy - 130, 340, 300, 30); cr.set_source_rgba(0.80, 0.92, 1.0, 0.35 * a); cr.fill_preserve()
+        cr.set_source_rgba(1, 1, 1, 0.8 * a); cr.set_line_width(5); cr.stroke()
+        for k, c in enumerate(cols):
+            y = cy - 60 + k * 26
+            cr.move_to(cx - r, y - 120); cr.line_to(cx + r, y + 120)
+            cr.set_source_rgba(*c, a); cr.set_line_width(7); cr.stroke()
+        E.outlined_text(cr, "GHIACCIO: PASSA", cx, cy + r - 90, 50, fill=E.WHITE, lw=7, alpha=a)
+    else:
+        a = (pile - 0.5) * 2
+        rnd = random.Random(14)
+        for i in range(40):
+            x = cx + rnd.uniform(-r + 70, r - 70); y = cy + rnd.uniform(-r + 140, r - 120)
+            if math.hypot(x - cx, y - cy) < r - 60:
+                _crystal(cr, x, y, 30, rnd.uniform(0, 3), alpha=a)
+        # percorso a zig-zag
+        path = [(cx - r, cy - r + 60), (cx - 120, cy - 60), (cx + 60, cy + 40), (cx - 40, cy + 160), (cx + 140, cy - 40), (cx + 40, cy - 180), (cx + r, cy - r + 40)]
+        prog = (t * 0.5) % 1.0
+        n = len(path) - 1
+        upto = prog * n
+        for k, c in enumerate(cols):
+            off = (k - 2) * 8
+            cr.move_to(path[0][0], path[0][1] + off)
+            for j in range(1, n + 1):
+                if j <= upto + 1:
+                    cr.line_to(path[j][0] + off, path[j][1] + off)
+            cr.set_source_rgba(*c, a * 0.9); cr.set_line_width(6); cr.stroke()
+        if prog > 0.8:
+            E.circle(cr, cx + r - 80, cy - r + 70, 50, (1, 1, 1), lw=0, alpha=a)
+        E.outlined_text(cr, "NEVE: RIMBALZA", cx, cy + r - 90, 50, fill=E.WHITE, lw=7, alpha=a)
+
+
+def dough_bubbles(cr, cx, cy, r, t=0.0, grow=0.0, bake=0.0):
+    """Impasto: rete di glutine (linee beige), lieviti (ovali verdi) che mangiano zuccheri (puntini) e liberano CO2;
+    grow 0→1 le bolle crescono intrappolate; bake 0→1 tutto si fissa (dorato)."""
+    rnd = random.Random(31)
+    base = (E.lerp(0.95, 0.90, bake), E.lerp(0.88, 0.70, bake), E.lerp(0.70, 0.40, bake))
+    cr.rectangle(cx - r, cy - r, 2 * r, 2 * r); cr.set_source_rgb(*base); cr.fill()
+    bubbles = [(cx + rnd.uniform(-r + 90, r - 90), cy + rnd.uniform(-r + 140, r - 110), rnd.uniform(0.5, 1.2)) for _ in range(16)]
+    for (bx, by, s) in bubbles:
+        rr = 10 + 70 * s * grow
+        E.circle(cr, bx, by, rr, (1.0, 0.98, 0.92), stroke=(0.75, 0.62, 0.40), lw=5)
+        if grow > 0.2 and bake < 0.5:
+            E.outlined_text(cr, "CO₂", bx, by + 12, 30 * min(1.0, rr / 50), fill=(0.55, 0.45, 0.30), lw=0)
+    for i in range(14):
+        y = cy - r + 60 + i * (2 * r - 120) / 13
+        cr.move_to(cx - r, y)
+        for k in range(1, 9):
+            cr.line_to(cx - r + k * 2 * r / 8, y + 25 * math.sin(k * 1.3 + i + t * 0.6 * (1 - bake)))
+        cr.set_source_rgba(0.80, 0.60, 0.30, 0.5); cr.set_line_width(4); cr.stroke()
+    if bake < 0.8:
+        for i in range(8):
+            ang = t * 0.4 + i * 0.8
+            x = cx + (r - 140) * math.cos(ang + i) * 0.7; y = cy + 80 + (r - 200) * math.sin(ang * 1.3 + i) * 0.6
+            cr.save(); cr.translate(x, y); cr.scale(1.4, 1.0); cr.arc(0, 0, 20, 0, 2 * math.pi); cr.restore()
+            cr.set_source_rgb(0.35, 0.70, 0.35); cr.fill()
+            for j in range(3):
+                E.circle(cr, x + 40 + 14 * math.cos(t * 3 + j * 2), y + 14 * math.sin(t * 3 + j * 2), 6, (1, 1, 1), lw=0)
+    if bake > 0.3:
+        E.outlined_text(cr, "ALVEOLI", cx, cy + r - 90, 56, fill=(0.95, 0.75, 0.30), lw=8, alpha=bake)
+
+
+def champagne_fiber(cr, cx, cy, r, t=0.0, show=1.0):
+    """Parete del bicchiere (a sinistra, azzurra) con una fibra di cellulosa attaccata; dalla fibra parte una fila di bollicine che salgono."""
+    cr.rectangle(cx - r, cy - r, 2 * r, 2 * r); cr.set_source_rgb(0.98, 0.88, 0.55); cr.fill()
+    cr.rectangle(cx - r, cy - r, 140, 2 * r); cr.set_source_rgba(0.80, 0.92, 1.0, 0.9); cr.fill()
+    E.outlined_text(cr, "VETRO", cx - r + 70, cy - r + 160, 34, fill=(0.30, 0.45, 0.60), lw=0)
+    # fibra: tubicino
+    fx, fy = cx - r + 150, cy + 120
+    cr.save(); cr.translate(fx, fy); cr.rotate(-0.25)
+    E.rounded_rect(cr, -10, -18, 210, 36, 18); cr.set_source_rgb(0.85, 0.72, 0.50); cr.fill_preserve()
+    cr.set_source_rgb(0.55, 0.42, 0.25); cr.set_line_width(5); cr.stroke()
+    E.circle(cr, 190, 0, 14, (1, 1, 1), stroke=(0.55, 0.42, 0.25), lw=4)
+    cr.restore()
+    ox, oy = fx + 190 * math.cos(-0.25), fy + 190 * math.sin(-0.25)
+    for i in range(9):
+        ph = (t * 0.7 + i / 9) % 1.0
+        y = oy - ph * (oy - (cy - r + 40))
+        rad = 8 + 30 * ph
+        E.circle(cr, ox + 10 * math.sin(ph * 6), y, rad, (1, 1, 1), stroke=(0.85, 0.70, 0.30), lw=4, alpha=show)
+    E.outlined_text(cr, "FIBRA", fx + 40, fy + 90, 44, fill=(0.55, 0.40, 0.20), lw=0, alpha=show)
+    # CO2 sciolta: puntini
+    rnd = random.Random(2)
+    for i in range(40):
+        x = cx + rnd.uniform(-r + 180, r - 40); y = cy + rnd.uniform(-r + 60, r - 60)
+        E.circle(cr, x + 6 * math.sin(t * 2 + i), y, 5, (1, 1, 1), lw=0, alpha=0.6)
+
+
+def chestnut_steam(cr, cx, cy, r, t=0.0, heat=0.0, cut=0.0):
+    """Castagna in sezione: buccia marrone spessa, polpa con molecole d'acqua; heat le fa muovere veloci e la pressione sale;
+    senza taglio la buccia si crepa; con cut il vapore esce dall'incisione."""
+    shake = 6 * heat * (1 - cut) * math.sin(t * 40)
+    cr.save(); cr.translate(cx + shake, cy + 40)
+    cr.move_to(-260, 60); cr.curve_to(-280, -160, -80, -300, 0, -300); cr.curve_to(80, -300, 280, -160, 260, 60)
+    cr.curve_to(220, 220, -220, 220, -260, 60); cr.close_path()
+    cr.set_source_rgb(0.45, 0.25, 0.12); cr.fill_preserve(); cr.set_source_rgb(0.25, 0.13, 0.05); cr.set_line_width(8); cr.stroke()
+    cr.move_to(-220, 50); cr.curve_to(-235, -130, -70, -255, 0, -255); cr.curve_to(70, -255, 235, -130, 220, 50)
+    cr.curve_to(185, 185, -185, 185, -220, 50); cr.close_path()
+    cr.set_source_rgb(0.96, 0.86, 0.62); cr.fill()
+    rnd = random.Random(8)
+    for i in range(16):
+        x0, y0 = rnd.uniform(-170, 170), rnd.uniform(-190, 120)
+        sp = E.lerp(4, 40, heat)
+        water_molecule(cr, x0 + sp * math.sin(t * 9 + i), y0 + sp * math.cos(t * 8 + i), 0.6, t * (2 + 8 * heat) + i)
+    if cut > 0.02:
+        cr.move_to(-60, -290); cr.line_to(60, -290); cr.set_source_rgb(0.15, 0.08, 0.03); cr.set_line_width(14); cr.stroke()
+        for i in range(6):
+            ph = (t * 0.9 + i / 6) % 1.0
+            E.circle(cr, 20 * math.sin(i + t), -300 - 200 * ph, 18 + 16 * ph, (1, 1, 1), lw=0, alpha=0.7 * cut * (1 - ph))
+    elif heat > 0.7:
+        k = (heat - 0.7) / 0.3
+        cr.move_to(-30, -300); cr.line_to(10, -240); cr.line_to(-20, -190); cr.line_to(20, -140)
+        cr.set_source_rgba(0.1, 0.05, 0.0, k); cr.set_line_width(7); cr.stroke()
+    cr.restore()
+    if heat > 0.3:
+        E.outlined_text(cr, "100 °C = VAPORE", cx, cy - r + 110, 48, fill=(1.0, 0.70, 0.40), lw=7, alpha=min(1.0, heat * 1.5))

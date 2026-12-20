@@ -1,0 +1,72 @@
+{
+ "id": "122_fiato_nuvola",
+ "paragraphs": [
+  {
+   "text": "D'inverno il tuo fiato diventa una nuvoletta, a trenta gradi no. Ma il vapore che espiri è sempre lo stesso: il motivo è un millimetro sotto.",
+   "scene": {
+    "type": "micro",
+    "micro": "breath",
+    "title": [
+     "PERCHÉ SI VEDE",
+     "IL FIATO?"
+    ],
+    "title_size": 96,
+    "scale": "aria × 1 milione",
+    "bg": "#16324f",
+    "stamp": {
+     "text": "30 °C: NIENTE",
+     "at": "trenta"
+    }
+   }
+  },
+  {
+   "text": "L'aria che espiri è calda e piena di vapore acqueo, che è invisibile. Ma quando incontra l'aria fredda si raffredda di colpo, quindi le molecole si uniscono in goccioline minuscole. È una nuvola vera, solo piccolissima.",
+   "scene": {
+    "type": "micro",
+    "micro": "breath",
+    "title": [
+     "IL FREDDO",
+     "FA LE GOCCE"
+    ],
+    "title_size": 96,
+    "scale": "aria × 1 milione",
+    "bg": "#16324f",
+    "cold_at": "fredda",
+    "labels": [
+     {
+      "text": "UNA NUVOLA IN MINIATURA",
+      "at": "nuvola",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#2f7ad1"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi fa finta di fumare col fiato.",
+   "scene": {
+    "type": "end",
+    "line": "È UNA NUVOLA VERA",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Perché d'inverno si vede il fiato? 💨 L'aria che espiriamo è calda e umida. Il vapore acqueo che contiene è invisibile, ma a contatto con l'aria fredda esterna condensa in minuscole goccioline d'acqua liquida: è la nuvoletta che vediamo. È lo stesso meccanismo di nebbia e nuvole.\n\nCon il naso succede di rado, a meno che non faccia molto freddo; e quando fuori non fa freddo non si vede affatto.\n\nMandalo a chi fa finta di fumare col fiato 👇\n\nFonti:\n• https://www.geopop.it/perche-nelle-giornate-piu-fredde-vediamo-il-nostro-respiro/\n• https://www.focusjunior.it/?p=137598\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Geopop: il vapore dell'alito condensa in goccioline",
+   "url": "https://www.geopop.it/perche-nelle-giornate-piu-fredde-vediamo-il-nostro-respiro/"
+  },
+  {
+   "titolo": "Focus Junior: goccioline di pochi micron rendono visibile la nebbia",
+   "url": "https://www.focusjunior.it/?p=137598"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

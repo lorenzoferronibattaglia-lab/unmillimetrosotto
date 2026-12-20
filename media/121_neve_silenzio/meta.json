@@ -1,0 +1,27 @@
+{
+ "id": "121_neve_silenzio",
+ "titolo": null,
+ "durata_s": 28.6,
+ "caratteri_voce": 418,
+ "didascalia": "Perché quando nevica c'è silenzio? 🤫❄️ La neve fresca è sofficissima: ha una densità da 1/5 a 1/10 di quella dell'acqua. I fiocchi sono strutture porose, piene di spazi vuoti tra i cristalli, e quegli spazi pieni d'aria assorbono il suono invece di farlo rimbalzare.\n\nQuando la neve si compatta o diventa ghiaccio i pori diminuiscono drasticamente: già nella neve compatta il volume dei pori cala di oltre il 30%, e il ghiaccio fa da superficie riflettente.\n\nMandalo a chi ama il silenzio della neve 👇\n\nFonti:\n• https://www.focus.it/ambiente/natura/e-vero-che-nevica-solo-a-o-c\n• https://www.geopop.it/perche-lambiente-sembra-piu-silenzioso-quando-cade-la-neve/\n• https://www.montagna.tv/212202/la-scienza-dei-fiocchi-di-neve/amp\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Focus: densità 1/5-1/10 dell'acqua",
+   "url": "https://www.focus.it/ambiente/natura/e-vero-che-nevica-solo-a-o-c"
+  },
+  {
+   "titolo": "Geopop: porosità e assorbimento del suono",
+   "url": "https://www.geopop.it/perche-lambiente-sembra-piu-silenzioso-quando-cade-la-neve/"
+  },
+  {
+   "titolo": "Montagna.tv: l'aria nei fiocchi attutisce il suono",
+   "url": "https://www.montagna.tv/212202/la-scienza-dei-fiocchi-di-neve/amp"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 26.0
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "126_castagne_scoppiano",
+ "titolo": null,
+ "durata_s": 31.7,
+ "caratteri_voce": 447,
+ "didascalia": "Perché le castagne scoppiano se non le incidi? 🌰🔥 Dentro la castagna c'è acqua. In cottura si trasforma in vapore, aumenta il volume della polpa e la pressione interna. La buccia è spessa e quasi impermeabile: succede qualcosa di simile a una pentola a pressione senza valvola, e se non c'è una via d'uscita la castagna può esplodere.\n\n• taglio orizzontale o a croce sulla parte bombata, senza affondare troppo nella polpa\n• a fine cottura avvolgile 5-10 minuti in un panno: il vapore stacca buccia e pellicina\n• sbucciale ancora calde\n\nMandalo a chi fa le caldarroste senza tagliarle 👇\n\nFonti:\n• https://www.ilmeteo.net/notizie/tempo-libero/la-scienza-della-caldarrosta-perfetta-perche-si-incide-la-buccia.html\n• https://www.idealista.it/news/node/465692\n• https://www.centrometeoitaliano.it/attualita/i-6-errori-piu-frequenti-che-non-vanno-commessi-nella-preparazione-delle-castagne-184362/amp/\n\n#natale #scienza #cucina #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "iLMeteo: vapore, volume e pressione interna",
+   "url": "https://www.ilmeteo.net/notizie/tempo-libero/la-scienza-della-caldarrosta-perfetta-perche-si-incide-la-buccia.html"
+  },
+  {
+   "titolo": "Idealista: buccia quasi impermeabile, pentola senza valvola",
+   "url": "https://www.idealista.it/news/node/465692"
+  },
+  {
+   "titolo": "CentroMeteoItaliano: taglio e riposo nel panno",
+   "url": "https://www.centrometeoitaliano.it/attualita/i-6-errori-piu-frequenti-che-non-vanno-commessi-nella-preparazione-delle-castagne-184362/amp/"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 0,
+  "istante_s": 0
+ }
+}

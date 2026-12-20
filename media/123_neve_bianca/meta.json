@@ -1,0 +1,27 @@
+{
+ "id": "123_neve_bianca",
+ "titolo": null,
+ "durata_s": 26.2,
+ "caratteri_voce": 414,
+ "didascalia": "Il ghiaccio è trasparente: perché la neve è bianca? ❄️ Ogni cristallo, da solo, è trasparente. Ma la neve è un mix poroso di cristalli e aria: ogni raggio di luce attraversa un cristallo, viene leggermente deviato, poi un altro e un altro ancora, finché riemerge e torna verso di noi con tutti i colori di partenza. E la somma di tutti i colori è il bianco.\n\nPer questo la neve è abbagliante: restituisce quasi tutta la luce che riceve, circa il 90%.\n\nMandalo a chi guarda la neve dalla finestra 👇\n\nFonti:\n• https://www.geopop.it/perche-la-neve-e-bianca/\n• https://www.focus.it/ambiente/natura/perche-la-neve-e-bianca\n• https://www.my-personaltrainer.it/benessere/perche-la-neve-e-bianca.html\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Geopop: struttura porosa, luce diffusa in tutte le direzioni",
+   "url": "https://www.geopop.it/perche-la-neve-e-bianca/"
+  },
+  {
+   "titolo": "Focus: di cristallo in cristallo, tutti i colori tornano",
+   "url": "https://www.focus.it/ambiente/natura/perche-la-neve-e-bianca"
+  },
+  {
+   "titolo": "My-personaltrainer: riflette il 90% della luce",
+   "url": "https://www.my-personaltrainer.it/benessere/perche-la-neve-e-bianca.html"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 23.9
+ }
+}

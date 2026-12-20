@@ -1,0 +1,76 @@
+{
+ "id": "123_neve_bianca",
+ "paragraphs": [
+  {
+   "text": "Il ghiaccio è trasparente, ma la neve rimanda indietro circa il novanta per cento della luce. Eppure è la stessa acqua: il motivo è un millimetro sotto.",
+   "scene": {
+    "type": "micro",
+    "micro": "snow_light",
+    "title": [
+     "GHIACCIO TRASPARENTE,",
+     "NEVE BIANCA?"
+    ],
+    "title_size": 86,
+    "scale": "cristalli × 200",
+    "bg": "#1d2b44",
+    "stamp": {
+     "text": "90% DELLA LUCE",
+     "at": "novanta"
+    }
+   }
+  },
+  {
+   "text": "Ogni cristallo da solo è trasparente. Ma la neve è un mucchio di cristalli e aria, quindi la luce rimbalza da uno all'altro e torna indietro con tutti i suoi colori. E tutti i colori insieme fanno il bianco.",
+   "scene": {
+    "type": "micro",
+    "micro": "snow_light",
+    "title": [
+     "LA LUCE",
+     "RIMBALZA"
+    ],
+    "title_size": 96,
+    "scale": "cristalli × 200",
+    "bg": "#1d2b44",
+    "pile_at": "mucchio",
+    "labels": [
+     {
+      "text": "TUTTI I COLORI = BIANCO",
+      "at": "bianco",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#2f7ad1"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi guarda la neve dalla finestra.",
+   "scene": {
+    "type": "end",
+    "line": "TUTTI I COLORI INSIEME",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Il ghiaccio è trasparente: perché la neve è bianca? ❄️ Ogni cristallo, da solo, è trasparente. Ma la neve è un mix poroso di cristalli e aria: ogni raggio di luce attraversa un cristallo, viene leggermente deviato, poi un altro e un altro ancora, finché riemerge e torna verso di noi con tutti i colori di partenza. E la somma di tutti i colori è il bianco.\n\nPer questo la neve è abbagliante: restituisce quasi tutta la luce che riceve, circa il 90%.\n\nMandalo a chi guarda la neve dalla finestra 👇\n\nFonti:\n• https://www.geopop.it/perche-la-neve-e-bianca/\n• https://www.focus.it/ambiente/natura/perche-la-neve-e-bianca\n• https://www.my-personaltrainer.it/benessere/perche-la-neve-e-bianca.html\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Geopop: struttura porosa, luce diffusa in tutte le direzioni",
+   "url": "https://www.geopop.it/perche-la-neve-e-bianca/"
+  },
+  {
+   "titolo": "Focus: di cristallo in cristallo, tutti i colori tornano",
+   "url": "https://www.focus.it/ambiente/natura/perche-la-neve-e-bianca"
+  },
+  {
+   "titolo": "My-personaltrainer: riflette il 90% della luce",
+   "url": "https://www.my-personaltrainer.it/benessere/perche-la-neve-e-bianca.html"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

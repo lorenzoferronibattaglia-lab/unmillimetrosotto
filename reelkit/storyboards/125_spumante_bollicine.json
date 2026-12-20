@@ -1,0 +1,78 @@
+{
+ "id": "125_spumante_bollicine",
+ "paragraphs": [
+  {
+   "text": "Quando stappi lo spumante, dentro c'è circa cinque volte più gas di quanto riesca a trattenere. Ma le bollicine non nascono a caso: il motivo è un millimetro sotto.",
+   "scene": {
+    "type": "micro",
+    "micro": "champagne",
+    "title": [
+     "DA DOVE NASCONO",
+     "LE BOLLICINE?"
+    ],
+    "title_size": 96,
+    "scale": "bicchiere × 1000",
+    "bg": "#2a2410",
+    "stamp": {
+     "text": "5 VOLTE TROPPO GAS",
+     "at": "cinque",
+     "size": 80
+    },
+    "fiber_at": 30.0
+   }
+  },
+  {
+   "text": "Per formarsi, una bolla ha bisogno di una sacca d'aria da cui partire. Ma il vetro è liscio, quindi le bolle nascono da minuscole fibre di cellulosa attaccate al bicchiere, quelle dello strofinaccio. Da ogni fibra parte una fila di bollicine, una dopo l'altra.",
+   "scene": {
+    "type": "micro",
+    "micro": "champagne",
+    "title": [
+     "NASCONO",
+     "DA UNA FIBRA"
+    ],
+    "title_size": 96,
+    "scale": "bicchiere × 1000",
+    "bg": "#2a2410",
+    "fiber_at": "fibre",
+    "labels": [
+     {
+      "text": "LA FIBRA DELLO STROFINACCIO",
+      "at": "strofinaccio",
+      "pos": [
+       540,
+       1320
+      ],
+      "size": 50,
+      "color": "#c9971c"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Quindi mandalo a chi asciuga i calici per il brindisi.",
+   "scene": {
+    "type": "end",
+    "line": "OGNI FILA È UNA FIBRA",
+    "follow_at": "mandalo",
+    "stamp": "MANDALO!"
+   }
+  }
+ ],
+ "caption": "Da dove nascono le bollicine dello spumante? 🥂 Le bollicine sono anidride carbonica prodotta dai lieviti durante la seconda fermentazione. Quando stappi, la pressione crolla e nel vino resta circa cinque volte la CO₂ che riuscirebbe a trattenere.\n\nMa per formare una bolla serve una minuscola sacca di gas da cui partire: nel bicchiere si nascondono in filamenti di cellulosa che arrivano dall'aria o si staccano dallo strofinaccio usato per asciugarlo. Da ogni fibra esce una bollicina dopo l'altra: è il perlage. Le ha studiate per vent'anni il fisico Gérard Liger-Belair.\n\nMandalo a chi asciuga i calici per il brindisi 👇\n\nFonti:\n• https://www.geopop.it/perche-spumante-bollicine-cosa-sono-come-si-formano/\n• https://www.ilpost.it/2021/12/31/champagne-scienza-universita-di-reims/\n• https://www.libero.it/tecnologia/bollicine-nello-champagne-come-si-formano-96695\n\n#natale #scienza #cucina #unmillimetrosotto",
+ "sources": [
+  {
+   "titolo": "Geopop: 5 volte la CO2, fibre di cellulosa dallo strofinaccio",
+   "url": "https://www.geopop.it/perche-spumante-bollicine-cosa-sono-come-si-formano/"
+  },
+  {
+   "titolo": "Il Post: Gérard Liger-Belair",
+   "url": "https://www.ilpost.it/2021/12/31/champagne-scienza-universita-di-reims/"
+  },
+  {
+   "titolo": "Libero: seconda fermentazione",
+   "url": "https://www.libero.it/tecnologia/bollicine-nello-champagne-come-si-formano-96695"
+  }
+ ],
+ "hook_test": "micro",
+ "theme": "cucina_notte"
+}

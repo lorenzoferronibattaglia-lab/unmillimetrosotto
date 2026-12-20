@@ -1,0 +1,23 @@
+{
+ "id": "122_fiato_nuvola",
+ "titolo": null,
+ "durata_s": 26.3,
+ "caratteri_voce": 414,
+ "didascalia": "Perché d'inverno si vede il fiato? 💨 L'aria che espiriamo è calda e umida. Il vapore acqueo che contiene è invisibile, ma a contatto con l'aria fredda esterna condensa in minuscole goccioline d'acqua liquida: è la nuvoletta che vediamo. È lo stesso meccanismo di nebbia e nuvole.\n\nCon il naso succede di rado, a meno che non faccia molto freddo; e quando fuori non fa freddo non si vede affatto.\n\nMandalo a chi fa finta di fumare col fiato 👇\n\nFonti:\n• https://www.geopop.it/perche-nelle-giornate-piu-fredde-vediamo-il-nostro-respiro/\n• https://www.focusjunior.it/?p=137598\n\n#inverno #neve #scienza #unmillimetrosotto",
+ "fonti": [
+  {
+   "titolo": "Geopop: il vapore dell'alito condensa in goccioline",
+   "url": "https://www.geopop.it/perche-nelle-giornate-piu-fredde-vediamo-il-nostro-respiro/"
+  },
+  {
+   "titolo": "Focus Junior: goccioline di pochi micron rendono visibile la nebbia",
+   "url": "https://www.focusjunior.it/?p=137598"
+  }
+ ],
+ "verifiche": [],
+ "anti_lampeggio": {
+  "esito": "ok",
+  "max_lampi_al_secondo": 1,
+  "istante_s": 23.4
+ }
+}
