@@ -1302,15 +1302,17 @@
   },
   {
    "id": "116_fiocco_sei_punte",
-   "publish": null,
+   "publish": "2026-12-20T11:30+01:00",
    "formato": "micro, 36 s (lungo)",
-   "stato": "pronto, non programmato"
+   "stato": "programmato",
+   "vidiq_post_id": "40ad35e2-ed30-4db3-979a-1f6e29152c35"
   },
   {
    "id": "119_lingua_palo",
-   "publish": null,
+   "publish": "2026-12-20T18:30+01:00",
    "formato": "micro",
-   "stato": "pronto, non programmato"
+   "stato": "programmato",
+   "vidiq_post_id": "855ac0a8-25cd-4067-9fb2-2835adfe5a9e"
   }
  ],
  "lezioni": [
