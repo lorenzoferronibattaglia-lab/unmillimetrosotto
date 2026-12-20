@@ -1313,6 +1313,48 @@
    "formato": "micro",
    "stato": "programmato",
    "vidiq_post_id": "855ac0a8-25cd-4067-9fb2-2835adfe5a9e"
+  },
+  {
+   "id": "121_neve_silenzio",
+   "publish": "2026-12-21T06:45+01:00",
+   "vidiq_post_id": "4984f4f6-e681-40d6-8715-52de1d3960bc",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
+  },
+  {
+   "id": "122_fiato_nuvola",
+   "publish": "2026-12-21T11:30+01:00",
+   "vidiq_post_id": "bdf7306e-8c3c-45c1-8ac2-9c0d9682f772",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
+  },
+  {
+   "id": "123_neve_bianca",
+   "publish": "2026-12-21T18:30+01:00",
+   "vidiq_post_id": "dae046a7-dc20-478a-9ffc-123edf674d89",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
+  },
+  {
+   "id": "124_panettone_alveoli",
+   "publish": "2026-12-22T06:45+01:00",
+   "vidiq_post_id": "237c764a-3199-404d-8971-f444c52b2815",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
+  },
+  {
+   "id": "125_spumante_bollicine",
+   "publish": "2026-12-22T11:30+01:00",
+   "vidiq_post_id": "f430fe92-ccc4-4150-b60a-6fabf553223f",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
+  },
+  {
+   "id": "126_castagne_scoppiano",
+   "publish": "2026-12-22T18:30+01:00",
+   "vidiq_post_id": "6ea86efb-c530-44c8-8410-66e975863405",
+   "formato": "micro, voce Lopipo",
+   "stato": "programmato"
   }
  ],
  "lezioni": [
